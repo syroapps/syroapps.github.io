@@ -101,7 +101,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 kbd{font:600 14px/1 var(--display);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:3px 7px;white-space:nowrap}
 .gallery{display:flex;flex-direction:column;gap:12px;min-width:0}
 /* сцена: сама программа прямо на фоне страницы, без рамки; картинку меняют шаги слева */
-.stage{min-width:0;align-self:center}
+.stage{min-width:0}
 .stage img{width:100%;height:auto;transition:opacity .35s ease}
 .steps.pick{gap:6px}
 .steps.pick li{display:block}
@@ -111,6 +111,22 @@ kbd{font:600 14px/1 var(--display);border:1px solid var(--line-2);border-bottom-
 .steps.pick button:hover{color:var(--fg)}
 .steps.pick button[aria-pressed="true"]{color:var(--fg);border-color:var(--line);background:var(--bg-2)}
 .steps.pick button[aria-pressed="true"]::before{background:var(--fg);color:var(--ink);border-color:var(--fg)}
+.steps.pick.feats button{grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:3px;padding:11px 14px}
+.steps.pick.feats button::before{grid-row:1/3;align-self:start;margin-top:1px}
+.steps.pick.feats b{font:600 17px/1.35 var(--display);color:var(--fg)}
+.steps.pick.feats span{grid-column:2;font-size:15px;line-height:1.5;color:var(--muted)}
+.facts{font:500 15px/1.6 var(--display);letter-spacing:.02em;color:var(--muted);margin:0}
+.stage{position:relative}
+@media (min-width:901px){.app .wrap:has(.stage){align-items:start}.app .wrap:has(.stage) .text{position:static}.stage{position:sticky;top:90px;align-self:start}}
+@media (max-width:900px){.app .wrap:has(.stage){display:flex;flex-direction:column}.stage{order:-1;margin:-8px -10px 0}.stage img,.stage .fx{aspect-ratio:25/24;object-fit:cover}}
+.stage .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fx-ring{clip-path:circle(0% at 50% 50%);transition:clip-path .8s cubic-bezier(.25,.8,.25,1)}
+.fx-ring.on{clip-path:circle(72% at 50% 50%)}
+.fx-wave{position:absolute;left:50%;top:50%;width:12%;aspect-ratio:1;margin:-6% 0 0 -6%;border-radius:50%;border:2px solid rgba(244,244,246,.55);box-shadow:0 0 24px 4px rgba(244,244,246,.25),inset 0 0 18px rgba(244,244,246,.18);pointer-events:none;opacity:0}
+.fx-wave.on{animation:wave .85s cubic-bezier(.25,.8,.25,1) forwards}
+@keyframes wave{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(9)}}
+.fx-soft{opacity:0;filter:blur(14px);transform:scale(1.04);transition:opacity .6s ease,filter .65s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.fx-soft.on{opacity:1;filter:blur(0);transform:none}
 .steps.pick button::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--fg);opacity:.5;transform:scaleX(0);transform-origin:left}
 .steps.pick.auto button[aria-pressed="true"]::after{animation:stepbar var(--step,5s) linear forwards}
 @keyframes stepbar{to{transform:scaleX(1)}}
@@ -330,19 +346,20 @@ footer .cols a:hover{color:var(--fg)}
         <div class="name">SYRO<i></i><em>HALO</em></div>
         <h2 id="halo-h">Всё нужное — в одном круге вокруг курсора</h2>
         <p class="sky">Гало — светящееся кольцо вокруг Солнца или Луны.</p>
-        <p>Нажмите колесо мыши на рабочем столе — вокруг курсора появится круг из ваших программ, папок и сайтов. Не нужно искать ярлыки и сворачивать окна.</p>
-        <ol class="steps pick" data-steps="halo">
-          <li><button type="button" aria-pressed="true" data-img="img/halo-1.webp" data-alt="SYRO Halo: круговое меню вокруг курсора"><span>Нажмите колесо мыши на рабочем столе.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-img="img/halo-2.webp" data-alt="Halo: наведите на пункт меню и нажмите"><span>Наведите на пункт и нажмите — или зажмите колесо, потяните к пункту и отпустите.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-img="img/halo-3.webp" data-alt="Halo: окно «Что открывать?» — приложение, папка или сайт"><span>Пункты меню выбираете сами: приложения, папки, сайты, разделы Windows.</span></button></li>
+        <ol class="steps pick feats" data-steps="halo">
+          <li><button type="button" aria-pressed="true" data-img="img/halo-1.webp" data-alt="SYRO Halo: круговое меню вокруг курсора"><b>Всё нужное — вокруг курсора</b><span>Нажмите колесо мыши на рабочем столе — круг откроется там, где курсор. Не нужно сворачивать окна и искать ярлыки.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-img="img/halo-2.webp" data-alt="Halo: наведите на пункт и нажмите"><b>Открыть одним движением</b><span>Наведите и нажмите. Или быстрее: зажмите колесо, потяните к пункту и отпустите. Цифры 1–5 работают без мыши.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-img="img/halo-3.webp" data-alt="Halo: окно «Что открывать?»"><b>Что угодно в меню</b><span>Программы, папки, файлы, сайты, разделы Windows — найдите в списке или просто перетащите файл.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-img="img/halo-4.webp" data-alt="Halo: меню с цветными значками"><b>Значки находятся сами</b><span>У сайтов — настоящие значки. Меню можно сделать строгим серым или цветным.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-img="img/halo-5.webp" data-alt="Halo: окно настроек с живым превью круга"><b>Настройка за минуту</b><span>Живое превью круга, порядок пунктов — стрелками, изменения применяются сразу.</span></button></li>
         </ol>
         <div class="row">
           <a class="btn primary" href="https://github.com/syroapps/syroapps.github.io/releases/download/site/SYRO-Halo-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Скачать бесплатно</a>
-          <span class="chip">Установщик · Windows 10 и 11</span>
         </div>
+        <p class="facts">Бесплатно · Без&nbsp;рекламы · Без&nbsp;регистрации · Windows&nbsp;10&nbsp;и&nbsp;11 · Запускается вместе с&nbsp;Windows</p>
         <a class="pro-link" href="#pro-halo">Что даёт Pro</a>
       </div>
-      <div class="stage" data-stage="halo"><img src="img/halo-1.webp" width="1600" height="1200" alt="SYRO Halo: круговое меню вокруг курсора"></div>
+      <div class="stage" data-stage="halo" data-fx="ring"><img src="img/halo-1.webp" width="1600" height="1200" alt="SYRO Halo: круговое меню вокруг курсора"></div>
     </div>
   </section>
 
@@ -576,12 +593,23 @@ document.querySelectorAll('[data-steps]').forEach(function(ol){
   var img=document.querySelector('[data-stage="'+ol.dataset.steps+'"] img');
   var bs=[].slice.call(ol.querySelectorAll('button')),cur=0,timer=null,STEP=5000;
   bs.forEach(function(b){var i=new Image();i.src=b.dataset.img});
+  var stage=img.parentNode,fx=stage.dataset.fx||'soft';
   function show(i){
+    if(i===cur&&img.getAttribute('src')===bs[i].dataset.img)return;
     cur=i;
     bs.forEach(function(x,k){x.setAttribute('aria-pressed',k===i?'true':'false')});
-    if(calm){img.src=bs[i].dataset.img;img.alt=bs[i].dataset.alt;return}
-    img.style.opacity=0;
-    setTimeout(function(){img.onload=function(){img.style.opacity=1};img.src=bs[i].dataset.img;img.alt=bs[i].dataset.alt;if(img.complete)img.style.opacity=1},220);
+    var src=bs[i].dataset.img,alt=bs[i].dataset.alt;
+    if(calm){img.src=src;img.alt=alt;return}
+    [].slice.call(stage.querySelectorAll('.fx,.fx-wave')).forEach(function(n){n.remove()});
+    var top=new Image();top.className='fx fx-'+fx;top.alt='';top.src=src;
+    function go(){
+      stage.appendChild(top);
+      var w=null;
+      if(fx==='ring'){w=document.createElement('span');w.className='fx-wave';stage.appendChild(w)}
+      void top.offsetWidth;top.classList.add('on');if(w)w.classList.add('on');
+      setTimeout(function(){img.src=src;img.alt=alt;setTimeout(function(){top.remove();if(w)w.remove()},80)},fx==='ring'?820:700);
+    }
+    if(top.complete)go();else top.onload=go;
   }
   function stop(){clearInterval(timer);timer=null;ol.classList.remove('auto')}
   function play(){
