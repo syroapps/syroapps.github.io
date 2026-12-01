@@ -159,6 +159,12 @@ kbd{font:600 14px/1 var(--display);border:1px solid var(--line-2);border-bottom-
 .pm-tabs button{font:600 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:none;border:1px solid transparent;border-radius:999px;padding:10px 14px;cursor:pointer;min-height:40px}
 .pm-tabs button:hover{color:var(--fg)}
 .pm-tabs button[aria-selected="true"]{color:var(--fg);border-color:var(--line-2);background:var(--bg-3)}
+/* «Цены» — отдельно справа, в белой обводке: не программа, а покупка */
+.pm-tabs{align-items:center}
+.pm-sep{margin-left:auto;width:1px;height:22px;background:var(--line-2);margin-right:8px}
+.pm-tabs .pm-price-tab{color:var(--fg);border-color:var(--fg)}
+.pm-tabs .pm-price-tab[aria-selected="true"]{background:var(--fg);color:var(--ink);border-color:var(--fg)}
+@media (max-width:620px){.pm-price-tab span{display:none}.pm-sep{margin-right:2px}}
 .pm-x{width:44px;height:44px;display:grid;place-items:center;background:none;border:1px solid var(--line);border-radius:50%;color:var(--fg);cursor:pointer}
 .pm-x:hover{border-color:var(--fg)}
 .pm-x svg{width:18px;height:18px}
@@ -497,7 +503,8 @@ footer .cols a:hover{color:var(--fg)}
         <button type="button" role="tab" data-go="halo">Halo</button>
         <button type="button" role="tab" data-go="aurora">Aurora</button>
         <button type="button" role="tab" data-go="pulsar">Pulsar</button>
-        <button type="button" role="tab" data-go="all">Цены</button>
+        <span class="pm-sep" aria-hidden="true"></span>
+        <button type="button" role="tab" data-go="all" class="pm-price-tab">Цены<span> · от 199 ₽</span></button>
       </div>
       <button type="button" class="pm-x" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
