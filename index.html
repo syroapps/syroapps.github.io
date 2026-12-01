@@ -100,6 +100,20 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .steps li::before{counter-increment:s;content:counter(s);font:600 14px/1 var(--display);color:var(--ink);background:var(--fg);width:22px;height:22px;border-radius:6px;display:grid;place-items:center}
 kbd{font:600 14px/1 var(--display);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:3px 7px;white-space:nowrap}
 .gallery{display:flex;flex-direction:column;gap:12px;min-width:0}
+/* сцена: сама программа прямо на фоне страницы, без рамки; картинку меняют шаги слева */
+.stage{min-width:0;align-self:center}
+.stage img{width:100%;height:auto;transition:opacity .35s ease}
+.steps.pick{gap:6px}
+.steps.pick li{display:block}
+.steps.pick li::before{content:none}
+.steps.pick button{position:relative;width:100%;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:baseline;text-align:left;font:inherit;color:var(--muted);background:none;border:1px solid transparent;border-radius:12px;padding:12px 14px;margin-left:-15px;cursor:pointer;overflow:hidden;transition:color .2s,border-color .2s,background-color .2s}
+.steps.pick button::before{counter-increment:s;content:counter(s);font:600 14px/1 var(--display);color:var(--fg);border:1px solid var(--line-2);width:22px;height:22px;border-radius:6px;display:grid;place-items:center;transition:background-color .2s,color .2s}
+.steps.pick button:hover{color:var(--fg)}
+.steps.pick button[aria-pressed="true"]{color:var(--fg);border-color:var(--line);background:var(--bg-2)}
+.steps.pick button[aria-pressed="true"]::before{background:var(--fg);color:var(--ink);border-color:var(--fg)}
+.steps.pick button::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--fg);opacity:.5;transform:scaleX(0);transform-origin:left}
+.steps.pick.auto button[aria-pressed="true"]::after{animation:stepbar var(--step,5s) linear forwards}
+@keyframes stepbar{to{transform:scaleX(1)}}
 .shot{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
 .shot img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -317,10 +331,10 @@ footer .cols a:hover{color:var(--fg)}
         <h2 id="halo-h">Всё нужное — в одном круге вокруг курсора</h2>
         <p class="sky">Гало — светящееся кольцо вокруг Солнца или Луны.</p>
         <p>Нажмите колесо мыши на рабочем столе — вокруг курсора появится круг из ваших программ, папок и сайтов. Не нужно искать ярлыки и сворачивать окна.</p>
-        <ol class="steps">
-          <li><span>Нажмите колесо мыши на рабочем столе.</span></li>
-          <li><span>Наведите на пункт и нажмите — или зажмите колесо, потяните к пункту и отпустите.</span></li>
-          <li><span>Пункты меню выбираете сами: приложения, папки, сайты, разделы Windows.</span></li>
+        <ol class="steps pick" data-steps="halo">
+          <li><button type="button" aria-pressed="true" data-img="img/halo-1.webp" data-alt="SYRO Halo: круговое меню вокруг курсора"><span>Нажмите колесо мыши на рабочем столе.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-img="img/halo-2.webp" data-alt="Halo: наведите на пункт меню и нажмите"><span>Наведите на пункт и нажмите — или зажмите колесо, потяните к пункту и отпустите.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-img="img/halo-3.webp" data-alt="Halo: окно «Что открывать?» — приложение, папка или сайт"><span>Пункты меню выбираете сами: приложения, папки, сайты, разделы Windows.</span></button></li>
         </ol>
         <div class="row">
           <a class="btn primary" href="https://github.com/syroapps/syroapps.github.io/releases/download/site/SYRO-Halo-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Скачать бесплатно</a>
@@ -328,15 +342,7 @@ footer .cols a:hover{color:var(--fg)}
         </div>
         <a class="pro-link" href="#pro-halo">Что даёт Pro</a>
       </div>
-      <div class="gallery" data-gallery>
-        <div class="shot"><img src="img/halo-1.webp" width="1600" height="1200" alt="SYRO Halo: круговое меню на рабочем столе" data-main></div>
-        <div class="thumbs">
-          <button type="button" aria-pressed="true" data-src="img/halo-1.webp" data-alt="SYRO Halo: круговое меню на рабочем столе"><img src="img/halo-1.webp" alt="" loading="lazy"></button>
-          <button type="button" aria-pressed="false" data-src="img/halo-2.webp" data-alt="Halo: выбор, что открывать — приложение, папка или сайт"><img src="img/halo-2.webp" alt="" loading="lazy"></button>
-          <button type="button" aria-pressed="false" data-src="img/halo-3.webp" data-alt="Halo: настройки пунктов меню"><img src="img/halo-3.webp" alt="" loading="lazy"></button>
-          <button type="button" aria-pressed="false" data-src="img/halo-4.webp" data-alt="Halo: меню с цветными значками"><img src="img/halo-4.webp" alt="" loading="lazy"></button>
-        </div>
-      </div>
+      <div class="stage" data-stage="halo"><img src="img/halo-1.webp" width="1600" height="1200" alt="SYRO Halo: круговое меню вокруг курсора"></div>
     </div>
   </section>
 
@@ -563,6 +569,33 @@ document.querySelectorAll('[data-gallery]').forEach(function(g){
       setTimeout(function(){main.onload=function(){main.style.opacity=1};main.src=b.dataset.src;main.alt=b.dataset.alt;if(main.complete)main.style.opacity=1},200);
     });
   });
+});
+
+// шаги слева переключают картинку справа; пока человек не нажал сам — листаются по кругу
+document.querySelectorAll('[data-steps]').forEach(function(ol){
+  var img=document.querySelector('[data-stage="'+ol.dataset.steps+'"] img');
+  var bs=[].slice.call(ol.querySelectorAll('button')),cur=0,timer=null,STEP=5000;
+  bs.forEach(function(b){var i=new Image();i.src=b.dataset.img});
+  function show(i){
+    cur=i;
+    bs.forEach(function(x,k){x.setAttribute('aria-pressed',k===i?'true':'false')});
+    if(calm){img.src=bs[i].dataset.img;img.alt=bs[i].dataset.alt;return}
+    img.style.opacity=0;
+    setTimeout(function(){img.onload=function(){img.style.opacity=1};img.src=bs[i].dataset.img;img.alt=bs[i].dataset.alt;if(img.complete)img.style.opacity=1},220);
+  }
+  function stop(){clearInterval(timer);timer=null;ol.classList.remove('auto')}
+  function play(){
+    if(calm||timer)return;
+    ol.style.setProperty('--step',STEP/1000+'s');ol.classList.add('auto');
+    var b=bs[cur];b.setAttribute('aria-pressed','false');void b.offsetWidth;b.setAttribute('aria-pressed','true');
+    timer=setInterval(function(){show((cur+1)%bs.length)},STEP);
+  }
+  bs.forEach(function(b,i){b.addEventListener('click',function(){ol.dataset.user='1';stop();show(i)})});
+  if(!calm&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting&&!ol.dataset.user)play();else if(!e.isIntersecting)stop();
+    })},{threshold:.4}).observe(img);
+  }
 });
 
 // программы как вкладки
