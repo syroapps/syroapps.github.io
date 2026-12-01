@@ -118,15 +118,23 @@ kbd{font:600 14px/1 var(--display);border:1px solid var(--line-2);border-bottom-
 .facts{font:500 15px/1.6 var(--display);letter-spacing:.02em;color:var(--muted);margin:0}
 .stage{position:relative}
 @media (min-width:901px){.app .wrap:has(.stage){align-items:start}.app .wrap:has(.stage) .text{position:static}.stage{position:sticky;top:90px;align-self:start}}
-@media (max-width:900px){.app .wrap:has(.stage){display:flex;flex-direction:column}.stage{order:-1;margin:-8px -10px 0}.stage img,.stage .fx{aspect-ratio:25/24;object-fit:cover}}
-.stage .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.fx-ring{clip-path:circle(0% at 50% 50%);transition:clip-path .8s cubic-bezier(.25,.8,.25,1)}
-.fx-ring.on{clip-path:circle(72% at 50% 50%)}
+@media (max-width:900px){.app .wrap:has(.stage){display:flex;flex-direction:column}.stage{order:-1;margin:-8px -10px 0}.stage img{aspect-ratio:25/24;object-fit:cover}}
+.stage .fx{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+/* Halo: новое меню «заполняется» по часовой стрелке, как стрелка по кругу */
+.stage .fx-sweep{--a:0deg;-webkit-mask-image:conic-gradient(from 0deg,#000 calc(var(--a) - 28deg),transparent var(--a));mask-image:conic-gradient(from 0deg,#000 calc(var(--a) - 28deg),transparent var(--a));transition:--a 1.05s cubic-bezier(.55,.05,.25,1)}
+.stage .fx-sweep.on{--a:390deg}
+/* Halo: круг раскрывается с поворотом — как само меню */
+.stage .fx-spin{opacity:0;transform:scale(.8) rotate(-30deg);transition:opacity .45s ease .1s,transform 1s cubic-bezier(.16,1,.3,1) .1s}
+.stage .fx-spin.on{opacity:1;transform:none}
+/* окна и сцены: выплывают снизу из лёгкой размытости */
+.stage .fx-rise{opacity:0;transform:translateY(26px) scale(.94);filter:blur(12px);transition:opacity .6s ease .15s,transform .9s cubic-bezier(.16,1,.3,1) .15s,filter .65s ease .15s}
+.stage .fx-rise.on{opacity:1;transform:none;filter:blur(0)}
+.stage>img.out{opacity:0;transform:scale(.95);filter:blur(10px);transition:opacity .4s ease,transform .5s ease,filter .4s ease}
+.stage>img.reset{transition:none!important}
 .fx-wave{position:absolute;left:50%;top:50%;width:12%;aspect-ratio:1;margin:-6% 0 0 -6%;border-radius:50%;border:2px solid rgba(244,244,246,.55);box-shadow:0 0 24px 4px rgba(244,244,246,.25),inset 0 0 18px rgba(244,244,246,.18);pointer-events:none;opacity:0}
-.fx-wave.on{animation:wave .85s cubic-bezier(.25,.8,.25,1) forwards}
+.fx-wave.on{animation:wave .9s cubic-bezier(.25,.8,.25,1) forwards}
 @keyframes wave{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(9)}}
-.fx-soft{opacity:0;filter:blur(14px);transform:scale(1.04);transition:opacity .6s ease,filter .65s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.fx-soft.on{opacity:1;filter:blur(0);transform:none}
 .steps.pick button::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--fg);opacity:.5;transform:scaleX(0);transform-origin:left}
 .steps.pick.auto button[aria-pressed="true"]::after{animation:stepbar var(--step,5s) linear forwards}
 @keyframes stepbar{to{transform:scaleX(1)}}
@@ -347,11 +355,11 @@ footer .cols a:hover{color:var(--fg)}
         <h2 id="halo-h">Всё нужное — в одном круге вокруг курсора</h2>
         <p class="sky">Гало — светящееся кольцо вокруг Солнца или Луны.</p>
         <ol class="steps pick feats" data-steps="halo">
-          <li><button type="button" aria-pressed="true" data-img="img/halo-1.webp" data-alt="SYRO Halo: круговое меню вокруг курсора"><b>Всё нужное — вокруг курсора</b><span>Нажмите колесо мыши на рабочем столе — круг откроется там, где курсор. Не нужно сворачивать окна и искать ярлыки.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-img="img/halo-2.webp" data-alt="Halo: наведите на пункт и нажмите"><b>Открыть одним движением</b><span>Наведите и нажмите. Или быстрее: зажмите колесо, потяните к пункту и отпустите. Цифры 1–5 работают без мыши.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-img="img/halo-3.webp" data-alt="Halo: окно «Что открывать?»"><b>Что угодно в меню</b><span>Программы, папки, файлы, сайты, разделы Windows — найдите в списке или просто перетащите файл.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-img="img/halo-4.webp" data-alt="Halo: меню с цветными значками"><b>Значки находятся сами</b><span>У сайтов — настоящие значки. Меню можно сделать строгим серым или цветным.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-img="img/halo-5.webp" data-alt="Halo: окно настроек с живым превью круга"><b>Настройка за минуту</b><span>Живое превью круга, порядок пунктов — стрелками, изменения применяются сразу.</span></button></li>
+          <li><button type="button" aria-pressed="true" data-kind="ring" data-img="img/halo-1.webp" data-alt="SYRO Halo: круговое меню вокруг курсора"><b>Всё нужное — вокруг курсора</b><span>Нажмите колесо мыши на рабочем столе — круг откроется там, где курсор. Не нужно сворачивать окна и искать ярлыки.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="ring" data-img="img/halo-2.webp" data-alt="Halo: наведите на пункт и нажмите"><b>Открыть одним движением</b><span>Наведите и нажмите. Или быстрее: зажмите колесо, потяните к пункту и отпустите. Цифры 1–5 работают без мыши.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/halo-3.webp" data-alt="Halo: окно «Что открывать?»"><b>Что угодно в меню</b><span>Программы, папки, файлы, сайты, разделы Windows — найдите в списке или просто перетащите файл.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/halo-4.webp" data-alt="Halo: настройки внешнего вида"><b>Внешний вид — как вам нравится</b><span>Серые значки, которые оживают при наведении, или всегда цветные. Три размера круга.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/halo-5.webp" data-alt="Halo: окно настроек с живым превью круга"><b>Настройка за минуту</b><span>Живое превью круга, порядок пунктов — стрелками, изменения применяются сразу.</span></button></li>
         </ol>
         <div class="row">
           <a class="btn primary" href="https://github.com/syroapps/syroapps.github.io/releases/download/site/SYRO-Halo-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Скачать бесплатно</a>
@@ -369,27 +377,20 @@ footer .cols a:hover{color:var(--fg)}
         <div class="name">SYRO<i></i><em>AURORA</em></div>
         <h2 id="aurora-h">Папки, которые находишь с первого взгляда</h2>
         <p class="sky">Аврора — полярное сияние, разноцветный свет в ночном небе.</p>
-        <p>Дайте папке цвет и значок: видео, фото, музыка, проекты. Жёлтые одинаковые папки превращаются в понятную карту — нужное видно сразу.</p>
-        <ol class="steps">
-          <li><span>Наведите курсор на папку, зажмите <kbd>Alt</kbd> и нажмите колесо мыши.</span></li>
-          <li><span>Или щёлкните папку правой кнопкой и выберите SYRO Aurora.</span></li>
-          <li><span>Выберите цвет и значок — 11 цветов и 32 значка в 8 наборах.</span></li>
+        <ol class="steps pick feats" data-steps="aurora">
+          <li><button type="button" aria-pressed="true" data-kind="win" data-img="img/aurora-1.webp" data-alt="SYRO Aurora: цветные папки со значками в проводнике"><b>Нужное видно с первого взгляда</b><span>Видео, фото, музыка, работа — у каждой папки свой цвет и значок.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/aurora-2.webp" data-alt="Aurora: окно выбора цвета и значка"><b>Два движения</b><span>Наведите на папку, зажмите <kbd>Alt</kbd> и нажмите колесо мыши. Или щёлкните правой кнопкой и выберите SYRO Aurora.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/aurora-3.webp" data-alt="Aurora: подсказка по содержимому папки"><b>Подскажет сама</b><span>Aurora смотрит, что внутри папки, и предлагает подходящий набор значков.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/aurora-4.webp" data-alt="Aurora: 32 значка и 11 цветов"><b>11 цветов и 32 значка</b><span>Восемь готовых наборов — можно сразу для нескольких папок.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/aurora-5.webp" data-alt="Aurora: стандартные жёлтые папки"><b>Вернуть как было — одна кнопка</b><span>Папка снова станет стандартной жёлтой.</span></button></li>
         </ol>
         <div class="row">
           <a class="btn primary" href="https://github.com/syroapps/syroapps.github.io/releases/download/site/SYRO-Aurora-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Скачать бесплатно</a>
-          <span class="chip">Установщик · Windows 10 и 11</span>
         </div>
+        <p class="facts">Бесплатно · Без&nbsp;рекламы · Без&nbsp;регистрации · Windows&nbsp;10&nbsp;и&nbsp;11 · Работает прямо в&nbsp;проводнике</p>
         <a class="pro-link" href="#pro-aurora">Что даёт Pro</a>
       </div>
-      <div class="gallery" data-gallery>
-        <div class="shot"><img src="img/aurora-1.webp" width="1600" height="1200" alt="SYRO Aurora: цветные папки со значками в проводнике" data-main></div>
-        <div class="thumbs">
-          <button type="button" aria-pressed="true" data-src="img/aurora-1.webp" data-alt="SYRO Aurora: цветные папки со значками в проводнике"><img src="img/aurora-1.webp" alt="" loading="lazy"></button>
-          <button type="button" aria-pressed="false" data-src="img/aurora-2.webp" data-alt="Aurora: окно выбора цвета и значка"><img src="img/aurora-2.webp" alt="" loading="lazy"></button>
-          <button type="button" aria-pressed="false" data-src="img/aurora-3.webp" data-alt="Aurora: 32 значка и 11 цветов"><img src="img/aurora-3.webp" alt="" loading="lazy"></button>
-          <button type="button" aria-pressed="false" data-src="img/aurora-4.webp" data-alt="Aurora: папки разных цветов"><img src="img/aurora-4.webp" alt="" loading="lazy"></button>
-        </div>
-      </div>
+      <div class="stage" data-stage="aurora" data-fx="soft"><img src="img/aurora-1.webp" width="1600" height="1200" alt="SYRO Aurora: цветные папки со значками в проводнике"></div>
     </div>
   </section>
 
@@ -399,27 +400,20 @@ footer .cols a:hover{color:var(--fg)}
         <div class="name">SYRO<i></i><em>PULSAR</em></div>
         <h2 id="pulsar-h">Календарь дел на каждый день</h2>
         <p class="sky">Пульсар — звезда, которая подаёт сигналы с точностью часов.</p>
-        <p>Работа, учёба, дом — свои проекты, задачи по дням и напоминания в одном календаре. Утром Pulsar сам покажет, что сегодня по плану.</p>
-        <ol class="steps">
-          <li><span>Создайте свои проекты — «Работа», «Учёба», «Ремонт» — и добавляйте задачи по дням.</span></li>
-          <li><span>Поставьте время — Pulsar напомнит, когда пора приступать.</span></li>
-          <li><span>Отмечайте сделанное галочкой — в календаре видно, что уже готово.</span></li>
+        <ol class="steps pick feats" data-steps="pulsar">
+          <li><button type="button" aria-pressed="true" data-kind="win" data-img="img/pulsar-1.webp" data-alt="SYRO Pulsar: календарь дел на месяц"><b>Месяц на одном экране</b><span>Все дела по дням, у каждого проекта свой цвет.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/pulsar-2.webp" data-alt="Pulsar: новая задача"><b>Задача за полминуты</b><span>Нажмите на день, напишите коротко, что сделать, и при желании поставьте время.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/pulsar-3.webp" data-alt="Pulsar: окно дня"><b>День — в одном окне</b><span>Все задачи дня и цвет дня, чтобы важное было видно издалека.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/pulsar-4.webp" data-alt="Pulsar: сводка дня"><b>Ничего не забудется</b><span>Напомнит заранее, а при включении компьютера покажет, что сегодня по плану.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/pulsar-5.webp" data-alt="Pulsar: свои проекты в настройках"><b>Свои проекты</b><span>«Работа», «Учёба», «Ремонт» — назовите как удобно; бесплатно до трёх.</span></button></li>
         </ol>
         <div class="row">
           <a class="btn primary" href="https://github.com/syroapps/syroapps.github.io/releases/download/site/SYRO-Pulsar-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Скачать бесплатно</a>
-          <span class="chip">Установщик · Windows 10 и 11</span>
         </div>
+        <p class="facts">Бесплатно · Без&nbsp;рекламы · Без&nbsp;регистрации · Windows&nbsp;10&nbsp;и&nbsp;11 · Календарь хранится только на&nbsp;вашем компьютере</p>
         <a class="pro-link" href="#pro-pulsar">Что даёт Pro</a>
       </div>
-      <div class="gallery" data-gallery>
-        <div class="shot"><img src="img/pulsar-1.webp" width="1600" height="1200" alt="SYRO Pulsar: календарь дел на месяц" data-main></div>
-        <div class="thumbs">
-          <button type="button" aria-pressed="true" data-src="img/pulsar-1.webp" data-alt="SYRO Pulsar: календарь дел на месяц"><img src="img/pulsar-1.webp" alt="" loading="lazy"></button>
-          <button type="button" aria-pressed="false" data-src="img/pulsar-2.webp" data-alt="Pulsar: новая задача"><img src="img/pulsar-2.webp" alt="" loading="lazy"></button>
-          <button type="button" aria-pressed="false" data-src="img/pulsar-3.webp" data-alt="Pulsar: сводка дня — что сегодня по плану"><img src="img/pulsar-3.webp" alt="" loading="lazy"></button>
-          <button type="button" aria-pressed="false" data-src="img/pulsar-4.webp" data-alt="Pulsar: свои проекты и напоминания"><img src="img/pulsar-4.webp" alt="" loading="lazy"></button>
-        </div>
-      </div>
+      <div class="stage" data-stage="pulsar" data-fx="soft"><img src="img/pulsar-1.webp" width="1600" height="1200" alt="SYRO Pulsar: календарь дел на месяц"></div>
     </div>
   </section>
 
@@ -593,21 +587,31 @@ document.querySelectorAll('[data-steps]').forEach(function(ol){
   var img=document.querySelector('[data-stage="'+ol.dataset.steps+'"] img');
   var bs=[].slice.call(ol.querySelectorAll('button')),cur=0,timer=null,STEP=5000;
   bs.forEach(function(b){var i=new Image();i.src=b.dataset.img});
-  var stage=img.parentNode,fx=stage.dataset.fx||'soft';
+  var stage=img.parentNode,fx=stage.dataset.fx||'soft',busy=null;
   function show(i){
     if(i===cur&&img.getAttribute('src')===bs[i].dataset.img)return;
+    var from=bs[cur].dataset.kind,kind=bs[i].dataset.kind||'win';
     cur=i;
     bs.forEach(function(x,k){x.setAttribute('aria-pressed',k===i?'true':'false')});
     var src=bs[i].dataset.img,alt=bs[i].dataset.alt;
     if(calm){img.src=src;img.alt=alt;return}
+    if(busy){clearTimeout(busy);busy=null}
     [].slice.call(stage.querySelectorAll('.fx,.fx-wave')).forEach(function(n){n.remove()});
-    var top=new Image();top.className='fx fx-'+fx;top.alt='';top.src=src;
+    img.classList.remove('out');
+    var mode=(fx==='ring'&&kind==='ring')?(from==='ring'?'sweep':'spin'):'rise';
+    var top=new Image();top.className='fx fx-'+mode;top.alt='';top.src=src;
     function go(){
+      if(mode!=='sweep')img.classList.add('out');
       stage.appendChild(top);
       var w=null;
-      if(fx==='ring'){w=document.createElement('span');w.className='fx-wave';stage.appendChild(w)}
+      if(mode!=='rise'){w=document.createElement('span');w.className='fx-wave';stage.appendChild(w)}
       void top.offsetWidth;top.classList.add('on');if(w)w.classList.add('on');
-      setTimeout(function(){img.src=src;img.alt=alt;setTimeout(function(){top.remove();if(w)w.remove()},80)},fx==='ring'?820:700);
+      busy=setTimeout(function(){
+        img.classList.add('reset');img.classList.remove('out');img.src=src;img.alt=alt;
+        var done=function(){top.remove();if(w)w.remove();void img.offsetWidth;img.classList.remove('reset')};
+        if(img.complete)setTimeout(done,40);else img.onload=done;
+        busy=null;
+      },mode==='sweep'?1100:1050);
     }
     if(top.complete)go();else top.onload=go;
   }
