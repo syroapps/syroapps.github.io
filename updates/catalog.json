@@ -1,5 +1,5 @@
 {
-  "issued": "2026-12-01T21:10:29Z",
+  "issued": "2026-12-01T21:11:56Z",
   "apps": {
     "halo": {
       "version": "1.3.3",
@@ -13,13 +13,13 @@
       ]
     },
     "aurora": {
-      "version": "1.2.0",
-      "url": "https://github.com/syroapps/syroapps.github.io/releases/download/aurora-1.2.0/SYRO-Aurora-Setup-1.2.0.exe",
-      "sha256": "ed8f5d2909d3ff80e2e37c3a2d2f94233b9a2d2690af55e6ce39b6a1b610e60c",
-      "size": 2751906,
+      "version": "1.3.2",
+      "url": "https://github.com/syroapps/syroapps.github.io/releases/download/aurora-1.3.2/SYRO-Aurora-Setup-1.3.2.exe",
+      "sha256": "ce918605acb344868bd9ff6db5f50c3e51d1f925eda8e77080d1d6c1c8056984",
+      "size": 2934502,
       "notes": [
-        "Обновления приходят сами: раз в день программа проверяет новую версию",
-        "Меню SYRO: «О программе», «Активировать Pro», «Сообщить об ошибке»"
+        "Pro: все папки внутри за раз, любой цвет, надпись, эмодзи или картинка на папке, 6 новых наборов, «Мои наборы», своя кнопка вызова",
+        "Окно «Что даёт Pro» — по нажатию на плашку PRO"
       ]
     },
     "pulsar": {
