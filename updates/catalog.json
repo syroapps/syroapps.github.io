@@ -1,14 +1,15 @@
 {
-  "issued": "2026-11-14T21:54:49Z",
+  "issued": "2026-12-01T21:10:29Z",
   "apps": {
     "halo": {
-      "version": "1.2.0",
-      "url": "https://github.com/syroapps/syroapps.github.io/releases/download/halo-1.2.0/SYRO-Halo-Setup-1.2.0.exe",
-      "sha256": "c264d26b16b8e3299d0ea72cc0ffd6859b2ff2a5c863268ed47c78c85bc13d91",
-      "size": 2710707,
+      "version": "1.3.3",
+      "url": "https://github.com/syroapps/syroapps.github.io/releases/download/halo-1.3.3/SYRO-Halo-Setup-1.3.3.exe",
+      "sha256": "25c9a92b460a0fbb2996fa0e837ef9a15f78c64b9add38305f8dc68aaf4d43e5",
+      "size": 2847452,
       "notes": [
-        "Обновления приходят сами: раз в день программа проверяет новую версию",
-        "Меню SYRO: «О программе», «Активировать Pro», «Сообщить об ошибке»"
+        "Pro: до 5 меню, подменю, действия, свои значки, своя кнопка вызова, перенос настроек",
+        "Окно «Что даёт Pro» — по нажатию на плашку PRO",
+        "В бесплатной версии — 5 пунктов меню"
       ]
     },
     "aurora": {
