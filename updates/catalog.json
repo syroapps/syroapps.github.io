@@ -1,5 +1,5 @@
 {
-  "issued": "2026-12-01T21:11:56Z",
+  "issued": "2026-12-01T21:13:17Z",
   "apps": {
     "halo": {
       "version": "1.3.3",
@@ -23,13 +23,14 @@
       ]
     },
     "pulsar": {
-      "version": "1.2.0",
-      "url": "https://github.com/syroapps/syroapps.github.io/releases/download/pulsar-1.2.0/SYRO-Pulsar-Setup-1.2.0.exe",
-      "sha256": "7bbab85823e36b89c4979ae48a7da59d56d4c1d0c38dd4cbc97ea0af3b488797",
-      "size": 2899867,
+      "version": "1.3.2",
+      "url": "https://github.com/syroapps/syroapps.github.io/releases/download/pulsar-1.3.2/SYRO-Pulsar-Setup-1.3.2.exe",
+      "sha256": "4cf8bc8872a9f207102be1da805887be0747dc46c861b827c3cf745f1ba1701c",
+      "size": 3051369,
       "notes": [
-        "Обновления приходят сами: раз в день программа проверяет новую версию",
-        "Меню SYRO: «О программе», «Активировать Pro», «Сообщить об ошибке»"
+        "Pulsar стал календарём дел: свои проекты — «Работа», «Учёба», «Дом» (задачи сохраняются, площадки удалены)",
+        "Pro: любые повторы, чек-листы, шаблоны, поиск, статистика, выгрузка в Google Календарь и печать",
+        "Окно «Что даёт Pro» — по нажатию на плашку PRO"
       ]
     },
     "nova": {
