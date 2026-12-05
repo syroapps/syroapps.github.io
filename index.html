@@ -188,12 +188,13 @@ kbd{font:600 14px/1 var(--display);border:1px solid var(--line-2);border-bottom-
 .pm-shot img{width:100%;height:auto;transition:opacity .2s}
 .pm-all{display:flex;flex-direction:column;gap:24px}
 .buy-lead{margin:0;color:var(--muted);max-width:62ch}
-.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.prices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:1180px){.prices{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .price{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
 .price b{font:800 32px/1 var(--display)}
 .price .usd{color:var(--muted);font-size:15px}
 .price p{margin:0 0 6px;color:var(--muted);font-size:16px;flex:1}
-.price .btn{justify-content:center}
+.price .btn{justify-content:center;white-space:nowrap;padding-left:12px;padding-right:12px}
 .price.best{border-color:var(--fg);background:var(--bg-3)}
 .how{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:28px;border-top:1px solid var(--line);padding-top:24px}
 .how h3{font-size:20px;font-weight:600}
@@ -419,14 +420,20 @@ footer .cols a:hover{color:var(--fg)}
         <div class="name">SYRO<i></i><em>NOVA</em></div>
         <h2 id="nova-h">Фото с телефона и камеры открываются сразу</h2>
         <p class="sky">Новая — звезда, которая внезапно вспыхивает ярче в тысячи раз.</p>
-        <p>Windows не всегда показывает снимки с iPhone и камер. Nova будет открывать HEIC, TIFF и RAW вместе с обычными форматами.</p>
+        <ol class="steps pick feats" data-steps="nova">
+          <li><button type="button" aria-pressed="true" data-kind="win" data-img="img/nova-1.webp?v=3" data-alt="SYRO Nova: фото с iPhone в формате HEIC"><b>HEIC с iPhone — двойным щелчком</b><span>Без конвертеров и расширений из Microsoft Store. А ещё RAW с камер, TIFF и все обычные форматы.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/nova-2.webp?v=3" data-alt="Nova: фото папки в одну ленту"><b>Вся папка — одной лентой</b><span>Стрелки листают фото, соседние видны по краям. Нажмите на соседнее — Nova перелистнёт к нему.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/nova-3.webp?v=3" data-alt="Nova: фото крупно"><b>Любая деталь — крупно</b><span>Колесо мыши приближает туда, где курсор. Двойной щелчок — 100% и обратно.</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/nova-4.webp?v=3" data-alt="Nova: меню «Сохранить»"><b>HEIC в JPG — в два нажатия</b><span>«Сохранить» → JPG рядом с фото. Или сразу вся папка — в папку «JPG».</span></button></li>
+          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/nova-5.webp?v=3" data-alt="Nova: меню действий"><b>Всё нужное — в одном меню</b><span>Повернуть, скопировать, показать в папке, на весь экран. Панель прячется, когда не нужна.</span></button></li>
+        </ol>
+        <div class="row">
+          <a class="btn primary" href="https://github.com/syroapps/syroapps.github.io/releases/download/site/SYRO-Nova-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Скачать бесплатно</a>
+        </div>
+        <p class="facts">Бесплатно · Без&nbsp;рекламы · Без&nbsp;регистрации · Windows&nbsp;10&nbsp;и&nbsp;11 · Фото не&nbsp;уходят с&nbsp;компьютера</p>
+        <a class="pro-link" href="#pro-nova">Что даёт Pro</a>
       </div>
-      <div class="soon-card">
-        <span class="label">SYRO Nova</span>
-        <b>В разработке</b>
-        <p>Доводим программу до ума. Когда Nova будет готова, расскажем в Telegram-канале SYRO.</p>
-        <a class="btn ghost" href="https://t.me/syroapps" target="_blank" rel="noopener">Узнать о выходе — в Telegram</a>
-      </div>
+      <div class="stage" data-stage="nova" data-fx="soft"><img src="img/nova-1.webp?v=3" width="1600" height="1200" alt="SYRO Nova: фото с iPhone в формате HEIC"></div>
     </div>
   </section>
 
@@ -503,6 +510,7 @@ footer .cols a:hover{color:var(--fg)}
         <button type="button" role="tab" data-go="halo">Halo</button>
         <button type="button" role="tab" data-go="aurora">Aurora</button>
         <button type="button" role="tab" data-go="pulsar">Pulsar</button>
+        <button type="button" role="tab" data-go="nova">Nova</button>
         <span class="pm-sep" aria-hidden="true"></span>
         <button type="button" role="tab" data-go="all" class="pm-price-tab">Цены<span> · от 199 ₽</span></button>
       </div>
@@ -538,6 +546,16 @@ footer .cols a:hover{color:var(--fg)}
       </div>
       <div class="pm-shot"><img src="img/pulsar-pro-1.webp" width="1600" height="1200" alt="SYRO Pulsar Pro: Повторы и чек-листы" loading="lazy" data-pm-img></div>
     </section>
+    <section class="pm-view" data-view="nova" hidden>
+      <div class="pm-info">
+        <h2>SYRO Nova Pro</h2>
+        <ol class="pm-feats"><li><button type="button" aria-pressed="true" data-img="img/nova-pro-1.webp"><b>Конвертер</b><span>JPG, PNG или WebP, размер и новые имена — сразу для всей папки</span></button></li><li><button type="button" aria-pressed="false" data-img="img/nova-pro-2.webp"><b>Отбор фото</b><span>Клавишами: оставить или в корзину. Лишнее уходит одним нажатием</span></button></li><li><button type="button" aria-pressed="false" data-img="img/nova-pro-3.webp"><b>Сведения о фото</b><span>Камера, дата и место съёмки. Копия без следов — перед отправкой</span></button></li><li><button type="button" aria-pressed="false" data-img="img/nova-pro-4.webp"><b>Слайд-шоу</b><span>На весь экран, плавно, в своём ритме или вперемешку</span></button></li></ol>
+        <div class="pm-price"><b>199 ₽</b><span>навсегда · ≈ $2,5</span></div>
+        <div class="row"><a class="btn primary" href="https://boosty.to/syroapps" data-post="nova" target="_blank" rel="noopener">Купить на Boosty</a></div>
+        <p class="pm-note">После оплаты напишите боту <a href="https://t.me/syroapps_bot" target="_blank" rel="noopener">@syroapps_bot</a> — пришлём ключ. <a href="#buy" data-go="all">Как купить</a></p>
+      </div>
+      <div class="pm-shot"><img src="img/nova-pro-1.webp" width="1600" height="1200" alt="SYRO Nova Pro: Конвертер" loading="lazy" data-pm-img></div>
+    </section>
     <section class="pm-view pm-all" data-view="all" hidden>
       <h2>Бесплатно — навсегда. Pro — один раз.</h2>
       <p class="buy-lead">Главная функция каждой программы бесплатна и без ограничений по времени. Pro добавляет возможности: платите один раз — обновления бесплатно.</p>
@@ -545,7 +563,8 @@ footer .cols a:hover{color:var(--fg)}
         <div class="price"><span class="label">SYRO Halo Pro</span><b>249 ₽</b><span class="usd">навсегда · ≈ $3</span><p>Несколько меню, подменю, действия, свои значки</p><a class="btn ghost" href="https://boosty.to/syroapps/posts/2ae147cd-d85b-4f6f-bf11-b536c2c34ecc" data-post="halo" target="_blank" rel="noopener">Купить на Boosty</a></div>
         <div class="price"><span class="label">SYRO Aurora Pro</span><b>199 ₽</b><span class="usd">навсегда · ≈ $2,5</span><p>Папки внутри, свой цвет, надписи и картинки</p><a class="btn ghost" href="https://boosty.to/syroapps/posts/b08a4411-5fef-47c6-a3a8-195e753d6e88" data-post="aurora" target="_blank" rel="noopener">Купить на Boosty</a></div>
         <div class="price"><span class="label">SYRO Pulsar Pro</span><b>249 ₽</b><span class="usd">навсегда · ≈ $3</span><p>Повторы, чек-листы, шаблоны, статистика</p><a class="btn ghost" href="https://boosty.to/syroapps/posts/9c349b90-947e-4f2c-9304-e5a421f336f9" data-post="pulsar" target="_blank" rel="noopener">Купить на Boosty</a></div>
-        <div class="price best"><span class="label">Все три</span><b>490 ₽</b><span class="usd">вместо 697 ₽ · ≈ $6,5</span><p>Halo, Aurora и Pulsar. SYRO Nova — в подарок, когда выйдет</p><a class="btn primary" href="https://boosty.to/syroapps/bundle/65d795cc-95b8-4ad8-ab31-592509d5770e" data-post="all" target="_blank" rel="noopener">Купить на Boosty</a></div>
+        <div class="price"><span class="label">SYRO Nova Pro</span><b>199 ₽</b><span class="usd">навсегда · ≈ $2,5</span><p>Конвертер, отбор фото, сведения, слайд-шоу</p><a class="btn ghost" href="https://boosty.to/syroapps" data-post="nova" target="_blank" rel="noopener">Купить на Boosty</a></div>
+        <div class="price best"><span class="label">Все три</span><b>490 ₽</b><span class="usd">вместо 697 ₽ · ≈ $6,5</span><p>Halo, Aurora и Pulsar — и SYRO Nova в подарок</p><a class="btn primary" href="https://boosty.to/syroapps/bundle/65d795cc-95b8-4ad8-ab31-592509d5770e" data-post="all" target="_blank" rel="noopener">Купить на Boosty</a></div>
       </div>
       <div class="how">
         <h3>Как купить</h3>
@@ -706,10 +725,10 @@ function pmClose(){
 }
 function pmFromHash(h){
   if(h==='#buy'){pmOpen('all');return true}
-  if(h==='#pro'){ // из шапки: Pro той программы, что выбрана сейчас (Nova — пока без Pro)
+  if(h==='#pro'){ // из шапки: Pro той программы, что выбрана сейчас
     var cur=document.querySelector('.tabs a[aria-selected="true"]'),id=cur?cur.getAttribute('href').slice(1):'';
-    pmOpen(/^(halo|aurora|pulsar)$/.test(id)?id:'halo');return true}
-  var m=/^#pro-(halo|aurora|pulsar)$/.exec(h);
+    pmOpen(/^(halo|aurora|pulsar|nova)$/.test(id)?id:'halo');return true}
+  var m=/^#pro-(halo|aurora|pulsar|nova)$/.exec(h);
   if(m){pmOpen(m[1]);return true}
   return false;
 }
