@@ -1,5 +1,5 @@
 {
-  "issued": "2026-12-05T22:07:00Z",
+  "issued": "2026-12-05T22:20:18Z",
   "apps": {
     "halo": {
       "version": "1.3.2",
@@ -29,14 +29,13 @@
       ]
     },
     "nova": {
-      "version": "1.2.6",
-      "url": "https://github.com/syroapps/syroapps.github.io/releases/download/nova-1.2.6/SYRO-Nova-Setup-1.2.6.exe",
-      "sha256": "e5914cf7aa9a0a7ff72c490ff3c067c46d511218147e87b2652236d71c78f236",
-      "size": 3064087,
+      "version": "1.2.7",
+      "url": "https://github.com/syroapps/syroapps.github.io/releases/download/nova-1.2.7/SYRO-Nova-Setup-1.2.7.exe",
+      "sha256": "fa48393d639cfbe524e308a024fed08db8de961c15bb99589e12a45bb86ab3ae",
+      "size": 3064467,
       "notes": [
-        "Новый вид: одна аккуратная панель внизу вместо множества кнопок",
-        "Плавная смена фото и мягкое свечение за фото",
-        "Все действия — в «Сохранить» и «⋯»"
+        "Плавная смена фото: новое мягко проявляется, прежнее гаснет следом",
+        "Масштаб и поворот без рывков"
       ]
     }
   }
