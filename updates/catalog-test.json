@@ -1,5 +1,5 @@
 {
-  "issued": "2026-12-06T17:34:17Z",
+  "issued": "2026-12-06T19:44:14Z",
   "apps": {
     "halo": {
       "version": "1.3.2",
@@ -29,15 +29,12 @@
       ]
     },
     "nova": {
-      "version": "1.3.3",
-      "url": "https://github.com/syroapps/syroapps.github.io/releases/download/nova-1.3.3/SYRO-Nova-Setup-1.3.3.exe",
-      "sha256": "b04e52c4e0bbd0e2e0300a7405c79780785b3d43698702f65ceaca42494b7099",
-      "size": 3257045,
+      "version": "1.3.4",
+      "url": "https://github.com/syroapps/syroapps.github.io/releases/download/nova-1.3.4/SYRO-Nova-Setup-1.3.4.exe",
+      "sha256": "871778b480fcf2b6988c6b676baa42b7c59712820dee0dfe4b472afc0db681ba",
+      "size": 3256904,
       "notes": [
-        "Исправлена ошибка при листании",
-        "Фото назад открываются сразу",
-        "Вид: карусель или по одному",
-        "Своё меню по правой кнопке"
+        "Фото, в пути к которым есть русские буквы, снова открываются. Если файл не открылся, Nova теперь пишет причину."
       ]
     }
   }
