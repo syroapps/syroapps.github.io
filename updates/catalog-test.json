@@ -1,5 +1,5 @@
 {
-  "issued": "2026-12-06T15:16:41Z",
+  "issued": "2026-12-06T15:56:34Z",
   "apps": {
     "halo": {
       "version": "1.3.2",
@@ -29,12 +29,13 @@
       ]
     },
     "nova": {
-      "version": "1.3.1",
-      "url": "https://github.com/syroapps/syroapps.github.io/releases/download/nova-1.3.1/SYRO-Nova-Setup-1.3.1.exe",
-      "sha256": "b92e9e2c69a8a6fce0cadc2726256b06916daf2b76903412a1375e00313b0b81",
-      "size": 3253430,
+      "version": "1.3.2",
+      "url": "https://github.com/syroapps/syroapps.github.io/releases/download/nova-1.3.2/SYRO-Nova-Setup-1.3.2.exe",
+      "sha256": "04d2a4eb3c27b96dd1d3426bd693679949387047f044c1cbb0b9f810ca4c682b",
+      "size": 3255660,
       "notes": [
-        "Убрано меню браузера по правой кнопке",
+        "Своё меню по правой кнопке",
+        "Фото грузятся быстрее, без скачков при быстром листании",
         "Pro: конвертер, отбор фото, сведения о фото, слайд-шоу"
       ]
     }
