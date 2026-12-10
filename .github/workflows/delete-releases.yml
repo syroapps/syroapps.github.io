@@ -1,0 +1,27 @@
+# Удалить все выпуски этого репозитория (установщики SYRO с открытыми счётчиками скачиваний GitHub).
+# С 10.12.2026 установщики и обновления отдаёт сервер SYRO (api.syroapps.com), а копия всех файлов лежит
+# в закрытом выпуске «archive-installers» репозитория syroapps/syro. Теги остаются (счётчиков у них нет).
+# Запускает автор: Actions → «Удалить выпуски» → Run workflow → впишите УДАЛИТЬ → Run workflow.
+name: Удалить выпуски
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Впишите УДАЛИТЬ'
+        required: true
+jobs:
+  delete:
+    if: inputs.confirm == 'УДАЛИТЬ'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Удаление
+        run: |
+          R=${{ github.repository }}
+          ids=$(gh api "repos/$R/releases?per_page=100" --paginate --jq '.[] | "\(.id) \(.tag_name)"')
+          echo "Выпусков: $(echo "$ids" | grep -c . || true)"
+          echo "$ids" | while read -r id tag; do [ -n "$id" ] && gh api -X DELETE "repos/$R/releases/$id" && echo "удалён: $tag"; done
+          echo "Осталось: $(gh api "repos/$R/releases?per_page=100" --jq 'length')"
