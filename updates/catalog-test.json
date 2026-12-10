@@ -1,9 +1,9 @@
 {
-  "issued": "2026-12-06T19:44:14Z",
+  "issued": "2026-12-10T07:24:14Z",
   "apps": {
     "halo": {
       "version": "1.3.2",
-      "url": "https://github.com/syroapps/syroapps.github.io/releases/download/halo-1.3.2/SYRO-Halo-Setup-1.3.2.exe",
+      "url": "https://api.syroapps.com/f/SYRO-Halo-Setup-1.3.2.exe",
       "sha256": "981a4944305f678591cf05d25caafb17743b0939d4416261dcf88cd46b78ef9f",
       "size": 2846473,
       "notes": [
@@ -12,7 +12,7 @@
     },
     "aurora": {
       "version": "1.3.1",
-      "url": "https://github.com/syroapps/syroapps.github.io/releases/download/aurora-1.3.1/SYRO-Aurora-Setup-1.3.1.exe",
+      "url": "https://api.syroapps.com/f/SYRO-Aurora-Setup-1.3.1.exe",
       "sha256": "e7f6f95b45149c2785c0426b67feb3384727b5d37ae64bbecbb9422a6bff7098",
       "size": 2933307,
       "notes": [
@@ -21,7 +21,7 @@
     },
     "pulsar": {
       "version": "1.3.1",
-      "url": "https://github.com/syroapps/syroapps.github.io/releases/download/pulsar-1.3.1/SYRO-Pulsar-Setup-1.3.1.exe",
+      "url": "https://api.syroapps.com/f/SYRO-Pulsar-Setup-1.3.1.exe",
       "sha256": "f285ca6786275a06ba2def0ba2aa91fc5d977b5a7a7082049c7a39dc254927b7",
       "size": 3050122,
       "notes": [
@@ -30,7 +30,7 @@
     },
     "nova": {
       "version": "1.3.4",
-      "url": "https://github.com/syroapps/syroapps.github.io/releases/download/nova-1.3.4/SYRO-Nova-Setup-1.3.4.exe",
+      "url": "https://api.syroapps.com/f/SYRO-Nova-Setup-1.3.4.exe",
       "sha256": "871778b480fcf2b6988c6b676baa42b7c59712820dee0dfe4b472afc0db681ba",
       "size": 3256904,
       "notes": [
