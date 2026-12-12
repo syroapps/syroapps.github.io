@@ -1,5 +1,5 @@
 {
-  "issued": "2026-12-12T14:00:34Z",
+  "issued": "2026-12-12T15:29:40Z",
   "apps": {
     "halo": {
       "version": "1.3.4",
@@ -32,14 +32,13 @@
       ]
     },
     "nova": {
-      "version": "1.3.6",
-      "url": "https://api.syroapps.com/f/SYRO-Nova-Setup-1.3.6.exe",
-      "sha256": "be426dcff408372ed37f0721ee79f9703d9bd9f37a460d4cd88ff8f3508426a7",
-      "size": 3724836,
+      "version": "1.3.7",
+      "url": "https://api.syroapps.com/f/SYRO-Nova-Setup-1.3.7.exe",
+      "sha256": "c1d1f993262ffa73043b5edbe95355eba03a1a3f1f1075f266a45d950b2813ec",
+      "size": 3726116,
       "notes": [
-        "Своё окно SYRO Nova — без рамки Windows, как у всех программ SYRO",
-        "Новый знак SYRO Nova — чёрно-белый, в одной системе",
-        "Кнопки «Свернуть», «Развернуть», «Закрыть» в шапке"
+        "Шапка окна — как у всех программ SYRO",
+        "Чёткое окно при масштабе Windows 125–150%"
       ]
     }
   }
