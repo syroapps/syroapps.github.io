@@ -1,45 +1,41 @@
 {
-  "issued": "2026-12-12T15:29:40Z",
-  "apps": {
-    "halo": {
-      "version": "1.3.4",
-      "url": "https://api.syroapps.com/f/SYRO-Halo-Setup-1.3.4.exe",
-      "sha256": "bb6c2c94864a614d84e7871523c5adfdebb1d9c492411bf457d14fa3f071893d",
-      "size": 2932080,
-      "notes": [
-        "Новый знак SYRO Halo — чёрно-белый, в одной системе со всеми программами SYRO",
-        "Знак в окне и в трее стал чётким"
-      ]
-    },
-    "aurora": {
-      "version": "1.3.3",
-      "url": "https://api.syroapps.com/f/SYRO-Aurora-Setup-1.3.3.exe",
-      "sha256": "dd96af3d4f20e624bea2095e3e026c10af5571d7029c93c9cf174db0c7779f7e",
-      "size": 2981115,
-      "notes": [
-        "Новый знак SYRO Aurora — чёрно-белый, в одной системе со всеми программами SYRO",
-        "Знак в окне и в трее стал чётким"
-      ]
-    },
-    "pulsar": {
-      "version": "1.3.3",
-      "url": "https://api.syroapps.com/f/SYRO-Pulsar-Setup-1.3.3.exe",
-      "sha256": "4b6f730fae37ba7f9664f1732c8165f6208e219fdac9750f0d82faeff341b264",
-      "size": 2978022,
-      "notes": [
-        "Новый знак SYRO Pulsar — чёрно-белый, в одной системе со всеми программами SYRO",
-        "Знак в окне, в сводке дня и в трее стал чётким"
-      ]
-    },
-    "nova": {
-      "version": "1.3.7",
-      "url": "https://api.syroapps.com/f/SYRO-Nova-Setup-1.3.7.exe",
-      "sha256": "c1d1f993262ffa73043b5edbe95355eba03a1a3f1f1075f266a45d950b2813ec",
-      "size": 3726116,
-      "notes": [
-        "Шапка окна — как у всех программ SYRO",
-        "Чёткое окно при масштабе Windows 125–150%"
-      ]
-    }
-  }
+    "issued":  "2026-12-13T14:29:04Z",
+    "apps":  {
+                 "halo":  {
+                              "version":  "1.3.5",
+                              "url":  "https://api.syroapps.com/f/SYRO-Halo-Setup-1.3.5.exe",
+                              "sha256":  "c403ac46efdd91d156551bb8a0dcc5a57a1ad7293ae622a47f9371a6ea96bc92",
+                              "size":  2912011,
+                              "notes":  [
+                                            "Мелкие доработки и исправления"
+                                        ]
+                          },
+                 "aurora":  {
+                                "version":  "1.3.4",
+                                "url":  "https://api.syroapps.com/f/SYRO-Aurora-Setup-1.3.4.exe",
+                                "sha256":  "8753b0cc4db1130fc65aaee74842bd8e8dd824a203b18a39419a6163fd243a12",
+                                "size":  2960620,
+                                "notes":  [
+                                              "Мелкие доработки и исправления"
+                                          ]
+                            },
+                 "pulsar":  {
+                                "version":  "1.3.4",
+                                "url":  "https://api.syroapps.com/f/SYRO-Pulsar-Setup-1.3.4.exe",
+                                "sha256":  "43027c741ba16be323a36f50011673ad21548aead4bf78b0610b0cd68bdf1c03",
+                                "size":  2955933,
+                                "notes":  [
+                                              "Мелкие доработки и исправления"
+                                          ]
+                            },
+                 "nova":  {
+                              "version":  "1.3.8",
+                              "url":  "https://api.syroapps.com/f/SYRO-Nova-Setup-1.3.8.exe",
+                              "sha256":  "ba95df4b6b49a222459a53c70d5bbbc425e51c356211293837d8e0b7fb79bf48",
+                              "size":  3704219,
+                              "notes":  [
+                                            "Мелкие доработки и исправления"
+                                        ]
+                          }
+             }
 }
