@@ -1,53 +1,53 @@
 {
-  "issued": "2026-12-11T21:04:34Z",
-  "apps": {
-    "halo": {
-      "version": "1.3.2",
-      "url": "https://api.syroapps.com/f/SYRO-Halo-Setup-1.3.2.exe",
-      "sha256": "981a4944305f678591cf05d25caafb17743b0939d4416261dcf88cd46b78ef9f",
-      "size": 2846473,
-      "notes": [
-        "Окно «Что даёт Pro» — нажмите на плашку PRO"
-      ]
-    },
-    "aurora": {
-      "version": "1.3.1",
-      "url": "https://api.syroapps.com/f/SYRO-Aurora-Setup-1.3.1.exe",
-      "sha256": "e7f6f95b45149c2785c0426b67feb3384727b5d37ae64bbecbb9422a6bff7098",
-      "size": 2933307,
-      "notes": [
-        "Окно «Что даёт Pro» — нажмите на плашку PRO"
-      ]
-    },
-    "pulsar": {
-      "version": "1.3.1",
-      "url": "https://api.syroapps.com/f/SYRO-Pulsar-Setup-1.3.1.exe",
-      "sha256": "f285ca6786275a06ba2def0ba2aa91fc5d977b5a7a7082049c7a39dc254927b7",
-      "size": 3050122,
-      "notes": [
-        "Окно «Что даёт Pro» — нажмите на плашку PRO"
-      ]
-    },
-    "nova": {
-      "version": "1.3.4",
-      "url": "https://api.syroapps.com/f/SYRO-Nova-Setup-1.3.4.exe",
-      "sha256": "871778b480fcf2b6988c6b676baa42b7c59712820dee0dfe4b472afc0db681ba",
-      "size": 3256904,
-      "notes": [
-        "Фото, в пути к которым есть русские буквы, снова открываются. Если файл не открылся, Nova теперь пишет причину."
-      ]
-    },
-    "vega": {
-      "version": "0.9.8",
-      "url": "https://api.syroapps.com/f/SYRO-Vega-Setup-0.9.8.exe",
-      "sha256": "953cd8056da02609078fef948e60c0ff2d421825815b6d8cdc10fa4dc9c20f4e",
-      "size": 2885892,
-      "notes": [
-        "Pro: общий буфер — текст и ссылки между телефоном и компьютером",
-        "Pro: голосом на ПК — надиктовали на iPhone, текст там, где курсор",
-        "Pro: сканер — снимок листа, края и выравнивание, PDF на компьютере",
-        "Pro: большой перенос — после обрыва продолжает с того же места, без повторов"
-      ]
-    }
-  }
+    "issued":  "2026-12-13T14:21:13Z",
+    "apps":  {
+                 "halo":  {
+                              "version":  "1.3.5",
+                              "url":  "https://api.syroapps.com/f/SYRO-Halo-Setup-1.3.5.exe",
+                              "sha256":  "c403ac46efdd91d156551bb8a0dcc5a57a1ad7293ae622a47f9371a6ea96bc92",
+                              "size":  2912011,
+                              "notes":  [
+                                            "Мелкие доработки и исправления"
+                                        ]
+                          },
+                 "aurora":  {
+                                "version":  "1.3.1",
+                                "url":  "https://api.syroapps.com/f/SYRO-Aurora-Setup-1.3.1.exe",
+                                "sha256":  "e7f6f95b45149c2785c0426b67feb3384727b5d37ae64bbecbb9422a6bff7098",
+                                "size":  2933307,
+                                "notes":  [
+                                              "Окно «Что даёт Pro» — нажмите на плашку PRO"
+                                          ]
+                            },
+                 "pulsar":  {
+                                "version":  "1.3.1",
+                                "url":  "https://api.syroapps.com/f/SYRO-Pulsar-Setup-1.3.1.exe",
+                                "sha256":  "f285ca6786275a06ba2def0ba2aa91fc5d977b5a7a7082049c7a39dc254927b7",
+                                "size":  3050122,
+                                "notes":  [
+                                              "Окно «Что даёт Pro» — нажмите на плашку PRO"
+                                          ]
+                            },
+                 "nova":  {
+                              "version":  "1.3.4",
+                              "url":  "https://api.syroapps.com/f/SYRO-Nova-Setup-1.3.4.exe",
+                              "sha256":  "871778b480fcf2b6988c6b676baa42b7c59712820dee0dfe4b472afc0db681ba",
+                              "size":  3256904,
+                              "notes":  [
+                                            "Фото, в пути к которым есть русские буквы, снова открываются. Если файл не открылся, Nova теперь пишет причину."
+                                        ]
+                          },
+                 "vega":  {
+                              "version":  "0.9.8",
+                              "url":  "https://api.syroapps.com/f/SYRO-Vega-Setup-0.9.8.exe",
+                              "sha256":  "953cd8056da02609078fef948e60c0ff2d421825815b6d8cdc10fa4dc9c20f4e",
+                              "size":  2885892,
+                              "notes":  [
+                                            "Pro: общий буфер — текст и ссылки между телефоном и компьютером",
+                                            "Pro: голосом на ПК — надиктовали на iPhone, текст там, где курсор",
+                                            "Pro: сканер — снимок листа, края и выравнивание, PDF на компьютере",
+                                            "Pro: большой перенос — после обрыва продолжает с того же места, без повторов"
+                                        ]
+                          }
+             }
 }
