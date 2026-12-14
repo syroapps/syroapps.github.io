@@ -75,7 +75,7 @@ ol{text-align:left;padding-left:22px;margin:18px 0 0;color:var(--muted)}ol li{bo
   <button id="retry" type="button">Попробовать ещё раз</button>
  </section>
 </main>
-<nav class="others" aria-label="Другие программы"><a href="/buy/halo">SYRO Halo Pro · 249 ₽</a><a href="/buy/aurora">SYRO Aurora Pro · 199 ₽</a><a href="/buy/pulsar">SYRO Pulsar Pro · 249 ₽</a><a href="/buy/nova">SYRO Nova Pro · 199 ₽</a></nav>
+<nav class="others" aria-label="Другие программы"><a href="/buy/halo">SYRO Halo Pro · 249 ₽</a><a href="/buy/aurora">SYRO Aurora Pro · 199 ₽</a><a href="/buy/pulsar">SYRO Pulsar Pro · 249 ₽</a><a href="/buy/nova">SYRO Nova Pro · 199 ₽</a><a href="/buy/vega">SYRO Vega Pro · 249 ₽</a></nav>
 <script>
 const PRODUCT="all",MODE="boosty",API="https://api.syroapps.com";
 fetch(API+'/buy/config/'+PRODUCT,{cache:'no-store'}).then(r=>r.json()).then(c=>{if(c.mode&&c.mode!==MODE){location.replace(API+'/buy/'+PRODUCT+location.hash);return}const b=document.querySelector('a.btn');if(b&&c.post)b.href=c.post}).catch(()=>{});let tok=null,payUrl=null,timer=null,tries=0;
