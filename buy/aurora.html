@@ -19,6 +19,10 @@ input:focus{border-color:var(--fg)}.hint{color:var(--muted);font-size:14px;margi
 button{width:100%;font:800 19px var(--d);color:#09090B;background:#F4F4F6;border:0;border-radius:14px;padding:16px;cursor:pointer;transition:transform .12s,opacity .12s}
 button:active{transform:scale(.98)}button[disabled]{opacity:.5;cursor:default}
 button.ghost{background:transparent;color:var(--fg);border:1px solid var(--line2);font-weight:600;font-size:16px;padding:12px;margin-top:10px}
+button .sub,a.btn .sub{display:block;font:600 13px var(--d);opacity:.6;margin-top:3px}
+.choose{font:700 16px var(--d);margin:6px 0 10px}
+button.alt,a.btn.alt{display:block;width:100%;text-align:center;background:var(--bg3);color:var(--fg);border:1px solid var(--line2);font:800 18px var(--d);padding:14px;border-radius:14px;margin-top:10px;text-decoration:none;cursor:pointer}
+button.alt:hover,a.btn.alt:hover{border-color:var(--fg)}
 .terms{color:var(--muted);font-size:13px;margin-top:14px;text-align:center}.err{color:#FF8A80;font-size:15px;margin:10px 0 0;min-height:1px}
 .pay{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}.pay span{font:600 12px var(--d);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
 .state{display:none;text-align:center}.spin{width:44px;height:44px;border:3px solid var(--line2);border-top-color:var(--fg);border-radius:50%;margin:10px auto 18px;animation:r 1s linear infinite}
@@ -30,9 +34,10 @@ ol{text-align:left;padding-left:22px;margin:18px 0 0;color:var(--muted)}ol li{bo
 .step button{margin-top:4px}
 .others{width:calc(100% - 40px);max-width:520px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 20px 40px}
 .others a{font-size:14px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}.others a:hover{color:var(--fg);border-color:var(--line2)}
+#chkspin{display:none}.chk #chkspin{display:block}.chk #form{display:none!important}
 </style></head><body>
 <div class="top"><a class="logo" href="https://syroapps.com">SYRO</a><a class="s" href="mailto:hello@syroapps.com">hello@syroapps.com</a></div>
-<main class="card">
+<main class="card chk"><div class="spin" id="chkspin" aria-hidden="true"></div>
  <section id="form">
   <div class="label">Pro навсегда</div>
   <h1>SYRO Aurora Pro</h1>
@@ -53,6 +58,11 @@ ol{text-align:left;padding-left:22px;margin:18px 0 0;color:var(--muted)}ol li{bo
    <div class="err" id="err" role="alert"></div></div>
   </form>
   <div class="terms">Ключ появится прямо на этой странице, как только мы сверим оплату. Нажимая «Я оплатил», вы соглашаетесь с <a href="https://syroapps.com/terms" target="_blank" rel="noopener">условиями покупки</a>.</div>
+ </section>
+ <section id="going" class="state" aria-live="polite">
+  <div class="spin" aria-hidden="true"></div>
+  <h1 style="font-size:26px">Переходим к оплате в Lava…</h1>
+  <p style="color:var(--muted)">Это займёт пару секунд. После оплаты Lava вернёт вас сюда — ключ появится на этой странице.</p>
  </section>
  <section id="wait" class="state">
   <div class="spin" aria-hidden="true"></div>
@@ -78,10 +88,12 @@ ol{text-align:left;padding-left:22px;margin:18px 0 0;color:var(--muted)}ol li{bo
 <nav class="others" aria-label="Другие программы"><a href="/buy/halo">SYRO Halo Pro · 249 ₽</a><a href="/buy/pulsar">SYRO Pulsar Pro · 249 ₽</a><a href="/buy/nova">SYRO Nova Pro · 199 ₽</a><a href="/buy/vega">SYRO Vega Pro · 249 ₽</a><a href="/buy/all">SYRO Pro — Все три · 490 ₽</a></nav>
 <script>
 const PRODUCT="aurora",MODE="boosty",API="https://api.syroapps.com";
-fetch(API+'/buy/config/'+PRODUCT,{cache:'no-store'}).then(r=>r.json()).then(c=>{if(c.mode&&c.mode!==MODE){location.replace(API+'/buy/'+PRODUCT+location.hash);return}const b=document.querySelector('a.btn');if(b&&c.post)b.href=c.post}).catch(()=>{});let tok=null,payUrl=null,timer=null,tries=0;
+// Страница на сайте: пока сервер не сказал способ оплаты, форму не показываем (иначе на миг видна старая форма Boosty)
+const unchk=()=>document.querySelector('main').classList.remove('chk');const chkT=setTimeout(unchk,3000);
+fetch(API+'/buy/config/'+PRODUCT,{cache:'no-store'}).then(r=>r.json()).then(c=>{if(c.mode&&c.mode!==MODE){location.replace(API+'/buy/'+PRODUCT+location.search+location.hash);return}const b=document.querySelector('a.btn');if(b&&c.post)b.href=c.post;clearTimeout(chkT);unchk()}).catch(()=>{clearTimeout(chkT);unchk()});let tok=null,payUrl=null,timer=null,tries=0;
 const $=s=>document.getElementById(s);
-function show(s){for(const x of ['form','wait','done','fail'])$(x).style.display=x===s?'block':'none'}
-function save(){try{if(tok){history.replaceState(null,'','#o='+tok);localStorage.setItem('syro_order_'+PRODUCT,tok)}}catch(e){}}
+function show(s){for(const x of ['form','going','wait','done','fail'])$(x).style.display=x===s?'block':'none'}
+function save(){try{if(tok){history.replaceState(null,'','#o='+tok);localStorage.setItem('syro_order_'+PRODUCT,tok);if(payUrl)localStorage.setItem('syro_pay_'+tok,payUrl)}}catch(e){}}
 async function poll(){
  if(!tok)return;tries++;
  try{const r=await fetch(API+'/order/'+tok,{cache:'no-store'});const j=await r.json();
@@ -91,17 +103,22 @@ async function poll(){
  }catch(e){}
  timer=setTimeout(poll,MODE==='lava'?(tries<40?3000:8000):(tries<20?5000:20000));
 }
-if(MODE==='lava'){$('f').addEventListener('submit',async e=>{
+if(MODE==='lava'){const BT={};for(const id of ['go','go2'])if($(id))BT[id]=$(id).innerHTML;
+const busy=on=>{for(const id in BT){$(id).disabled=on;if(!on)$(id).innerHTML=BT[id]}};
+// «Назад» со страницы Lava: браузер может вернуть страницу из памяти с надписью «Переходим…» — показываем ожидание оплаты
+addEventListener('pageshow',e=>{if(!e.persisted)return;busy(false);if(tok){show('wait');clearTimeout(timer);tries=0;poll()}else show('form')});
+$('f').addEventListener('submit',async e=>{
  e.preventDefault();$('err').textContent='';const email=$('email').value.trim();
+ const sb=e.submitter&&e.submitter.dataset&&e.submitter.dataset.cur?e.submitter:$('go'),currency=sb.dataset.cur||'RUB';
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$('err').textContent='Проверьте почту — похоже, в ней опечатка.';$('email').focus();return}
- const w=window.open('','_blank');$('go').disabled=true;$('go').textContent='Создаём оплату…';
- try{const r=await fetch(API+'/buy/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({product:PRODUCT,email})});const j=await r.json();
+ // Оплата — в этой же вкладке: сразу видно «Переходим к оплате в Lava…», потом страница Lava; после оплаты Lava возвращает сюда
+ busy(true);show('going');window.scrollTo(0,0);
+ try{const r=await fetch(API+'/buy/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({product:PRODUCT,email,currency})});const j=await r.json();
   if(!j.ok)throw new Error(j.message||'Не получилось создать оплату. Попробуйте ещё раз.');
   tok=j.token;payUrl=j.url;save();
-  if(w){w.location=payUrl}else{location.href=payUrl;return}
-  show('wait');tries=0;poll();
- }catch(err){if(w)w.close();$('err').textContent=err.message;}
- $('go').disabled=false;$('go').textContent='Оплатить 199 ₽';
+  location.assign(payUrl);return;
+ }catch(err){show('form');$('err').textContent=err.message||'Нет связи. Проверьте интернет и попробуйте ещё раз.';}
+ busy(false);
 });
 }else{$('f').addEventListener('submit',async e=>{
  e.preventDefault();$('err').textContent='';const name=$('bname').value.trim(),email=$('email').value.trim();
@@ -115,11 +132,11 @@ if(MODE==='lava'){$('f').addEventListener('submit',async e=>{
  $('go').disabled=false;$('go').textContent='Я оплатил';
 });
 }
-if($('again'))$('again').onclick=()=>{if(payUrl)window.open(payUrl,'_blank');else poll()};
+if($('again'))$('again').onclick=()=>{let u=payUrl;try{u=u||localStorage.getItem('syro_pay_'+tok)}catch(e){}if(u)location.assign(u);else poll()};
 $('restart').onclick=()=>$('retry').onclick();
 $('retry').onclick=()=>{tok=null;try{history.replaceState(null,'',location.pathname);localStorage.removeItem('syro_order_'+PRODUCT)}catch(e){}show('form')};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('key').textContent);$('copy').textContent='Скопировано ✓'}catch(e){const r=document.createRange();r.selectNodeContents($('key'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='Выделено — нажмите Ctrl+C'}};
-(async function(){const h=(location.hash.match(/o=([a-z0-9]{20})/)||[])[1];if(h){tok=h;show('wait');poll();return}
+(async function(){const h=(location.hash.match(/o=([a-z0-9]{20})/)||location.search.match(/[?&]o=([a-z0-9]{20})/)||[])[1];if(h){tok=h;show('wait');poll();return}
  let t=null;try{t=localStorage.getItem('syro_order_'+PRODUCT)}catch(e){}
  if(t){try{const j=await (await fetch(API+'/order/'+t,{cache:'no-store'})).json();if(j.ok&&j.status==='paid'&&j.key){$('key').textContent=j.key;show('done');return}if(j.ok&&MODE==='boosty'&&j.status==='new'){tok=t;save();show('wait');poll();return}if(j.ok&&MODE==='boosty'&&j.status==='failed'){show('fail');return}}catch(e){}
   try{localStorage.removeItem('syro_order_'+PRODUCT)}catch(e){}}
