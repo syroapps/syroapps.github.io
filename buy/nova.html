@@ -88,9 +88,9 @@ ol{text-align:left;padding-left:22px;margin:18px 0 0;color:var(--muted)}ol li{bo
 <nav class="others" aria-label="Другие программы"><a href="/buy/halo">SYRO Halo Pro · 249 ₽</a><a href="/buy/aurora">SYRO Aurora Pro · 199 ₽</a><a href="/buy/pulsar">SYRO Pulsar Pro · 249 ₽</a><a href="/buy/vega">SYRO Vega Pro · 249 ₽</a><a href="/buy/all">SYRO Pro — Все три · 490 ₽</a></nav>
 <script>
 const PRODUCT="nova",MODE="boosty",API="https://api.syroapps.com";
-// Страница на сайте: пока сервер не сказал способ оплаты, форму не показываем (иначе на миг видна старая форма Boosty)
-const unchk=()=>document.querySelector('main').classList.remove('chk');const chkT=setTimeout(unchk,3000);
-fetch(API+'/buy/config/'+PRODUCT,{cache:'no-store'}).then(r=>r.json()).then(c=>{if(c.mode&&c.mode!==MODE){location.replace(API+'/buy/'+PRODUCT+location.search+location.hash);return}const b=document.querySelector('a.btn');if(b&&c.post)b.href=c.post;clearTimeout(chkT);unchk()}).catch(()=>{clearTimeout(chkT);unchk()});let tok=null,payUrl=null,timer=null,tries=0;
+// Страница на сайте: пока сервер не сказал способ оплаты, форму не показываем (иначе на миг видна старая форма Boosty); нет ответа 10 с — запрос отменяем и показываем форму Boosty
+const unchk=()=>document.querySelector('main').classList.remove('chk');const chkA=new AbortController(),chkT=setTimeout(()=>chkA.abort(),10000);
+fetch(API+'/buy/config/'+PRODUCT,{cache:'no-store',signal:chkA.signal}).then(r=>r.json()).then(c=>{clearTimeout(chkT);if(c.mode&&c.mode!==MODE){location.replace(API+'/buy/'+PRODUCT+location.search+location.hash);return}const b=document.querySelector('a.btn');if(b&&c.post)b.href=c.post;unchk()}).catch(()=>{clearTimeout(chkT);unchk()});let tok=null,payUrl=null,timer=null,tries=0;
 const $=s=>document.getElementById(s);
 function show(s){for(const x of ['form','going','wait','done','fail'])$(x).style.display=x===s?'block':'none'}
 function save(){try{if(tok){history.replaceState(null,'','#o='+tok);localStorage.setItem('syro_order_'+PRODUCT,tok);if(payUrl)localStorage.setItem('syro_pay_'+tok,payUrl)}}catch(e){}}
