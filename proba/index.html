@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SYRO — проверка связи 2</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#0b0b0d;color:#f2f2f4;font:17px/1.4 system-ui,sans-serif}main{max-width:520px;margin:0 auto;padding:20px 16px 32px}h1{font-size:23px;margin:0 0 6px}p{color:#b6b6bf;margin:0 0 14px;font-size:16px}
+.r{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid #26262c;font-weight:600}.v{text-align:right;font-weight:400;color:#b6b6bf}.v.ok{color:#7ddc9a}.v.no{color:#ff8a8a}
+#sum{margin:14px 0 0;padding:14px;border:1px solid #34343c;border-radius:14px;font-weight:600}button{margin-top:14px;width:100%;padding:14px;border:0;border-radius:12px;background:#f2f2f4;color:#0b0b0d;font:600 17px system-ui}button:disabled{opacity:.45}</style></head>
+<body><main><h1>SYRO — проверка связи 2</h1><p>Выключите VPN и подождите полминуты. Когда внизу появится «Готово», сделайте снимок экрана и пришлите его.</p>
+<div id="list"></div><div id="sum">Проверяю…</div><button id="again" disabled>Проверить ещё раз</button></main>
+<script>
+// Для каждой сети качаем ~60–100 КБ по одному соединению: если сеть «режут», поток встаёт после 16 КБ.
+// read — ответ можно прочитать по частям (остановимся сами); many — мелкая страница несколько раз подряд.
+var LIMIT=25000,T=[
+ ['Сеть А','many','https://lg.alexhost.com/',13,6],
+ ['Сеть Б','many','https://md.edisglobal.com/',0,8],
+ ['Сеть В','read','https://ip-ranges.amazonaws.com/ip-ranges.json',100],
+ ['Сеть Г','read','https://fonts.bunny.net/inter/files/inter-latin-ext-400-normal.woff2',0],
+ ['Сайт SYRO','read','/files/SYRO-Halo-Setup.exe',100],
+ ['Прошлая (Netlify)','many','https://syro-proba.netlify.app/f10.bin',10,6],
+ ['Старая (Cloudflare)','read','https://speed.cloudflare.com/__down?bytes=102400',100]
+];
+var L=document.getElementById('list'),S=document.getElementById('sum'),B=document.getElementById('again');
+function u(x,i){return x+(x.indexOf('?')<0?'?':'&')+'n='+Date.now()+'-'+i}
+async function one(t,v){var a=performance.now(),ac=new AbortController(),tm=setTimeout(function(){ac.abort()},LIMIT),got=0,first=0,ok=false;
+ var note=function(){return t[1]==='read'?Math.round(got/1024)+' КБ':got+' из '+t[4]};
+ try{
+  if(t[1]==='read'){var r=await fetch(u(t[2],0),{cache:'no-store',signal:ac.signal});if(!r.ok)throw 0;var rd=r.body.getReader();for(;;){var x=await rd.read();if(x.done){ok=true;break}if(!first)first=performance.now()-a;got+=x.value.length;v.textContent=note();if(t[3]&&got>=t[3]*1024){ok=true;ac.abort();break}}}
+  else{var c=await caches.open('proba');for(var i=0;i<t[4];i++){var q=await fetch(u(t[2],i),{mode:'no-cors',cache:'no-store',signal:ac.signal});await c.put('/proba/x',q);got++;v.textContent=note()}ok=true}
+ }catch(e){if(!ok)ok=false}
+ clearTimeout(tm);v.className='v '+(ok?'ok':'no');v.textContent=(ok?'Да · ':'Нет · ')+note()+' · '+((performance.now()-a)/1000).toFixed(1).replace('.',',')+' с';return ok}
+async function run(){B.disabled=true;S.textContent='Проверяю…';L.innerHTML='';
+ var vs=T.map(function(t){var d=document.createElement('div');d.className='r';var b=document.createElement('span');b.textContent=t[0];var v=document.createElement('span');v.className='v';v.textContent='…';d.append(b,v);L.appendChild(d);return v});
+ var r=await Promise.all(T.map(function(t,i){return one(t,vs[i])}));try{await caches.delete('proba')}catch(e){}
+ S.textContent='Готово: '+r.filter(Boolean).length+' из '+T.length+' · '+new Date().toLocaleString('ru-RU')+(r[6]?' · похоже, VPN включён':'');B.disabled=false}
+B.onclick=run;run();
+</script></body></html>
