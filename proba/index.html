@@ -1,37 +1,30 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SYRO — проверка связи 4</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SYRO — проверка связи 5</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#0b0b0d;color:#f2f2f4;font:17px/1.4 system-ui,sans-serif}main{max-width:520px;margin:0 auto;padding:20px 16px 32px}h1{font-size:23px;margin:0 0 6px}p{color:#b6b6bf;margin:0 0 14px;font-size:16px}
-.r{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid #26262c;font-weight:600}.v{text-align:right;font-weight:400;color:#b6b6bf}.v.ok{color:#7ddc9a}.v.no{color:#ff8a8a}
+.r{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #26262c;font-weight:600}.v{text-align:right;font-weight:400;color:#b6b6bf}.v.ok{color:#7ddc9a}.v.no{color:#ff8a8a}
 #sum{margin:14px 0 0;padding:14px;border:1px solid #34343c;border-radius:14px;font-weight:600}button{margin-top:14px;width:100%;padding:14px;border:0;border-radius:12px;background:#f2f2f4;color:#0b0b0d;font:600 17px system-ui}button:disabled{opacity:.45}</style></head>
-<body><main><h1>SYRO — проверка связи 4</h1><p>Выключите VPN и подождите до минуты. Когда внизу появится «Готово», сделайте снимок экрана и пришлите его.</p>
+<body><main><h1>SYRO — проверка связи 5</h1><p>Выключите VPN и подождите полминуты. Когда внизу появится «Готово», сделайте снимок экрана и пришлите его.</p>
 <div id="list"></div><div id="sum">Проверяю…</div><button id="again" disabled>Проверить ещё раз</button></main>
 <script>
-// Проверка посредника (Amazon CloudFront, временный адрес). Новый адрес — по очереди, по одному соединению.
-var N='https://d2pgb1uqysry1z.cloudfront.net',O='https://api.syroapps.com',LIMIT=15000;
-var T=[
- ['Новый: ответы сервера',function(s,n){return many(N+'/ping',12,s,n,true)}],
- ['Новый: страница покупки',function(s,n){return many(N+'/buy/halo?here=1',6,s,n)}],
- ['Новый: большой ответ',function(s,n){return big(N+'/big?kb=300',300,s,n)}],
- ['Новый: отправка данных',post],
- ['Сайт SYRO',function(s,n){return big('/files/SYRO-Halo-Setup.exe',100,s,n)}],
- ['Старый адрес',function(s,n){return big(O+'/big?kb=100',100,s,n)}]
+// Кто открывается из России сегодня. Чужие адреса — маленькая страница несколько раз подряд по одному соединению.
+var LIMIT=20000,T=[
+ ['Молдова 1','https://md.edisglobal.com/',8],
+ ['Молдова 2','https://lg.alexhost.com/',6],
+ ['Россия (Яндекс)','https://storage.yandexcloud.net/',6],
+ ['Amazon, наш','https://d2pgb1uqysry1z.cloudfront.net/buy/halo?here=1',4],
+ ['Amazon, чужой','https://ip-ranges.amazonaws.com/ip-ranges.json',1],
+ ['Старый адрес','https://api.syroapps.com/buy/halo?here=1',4],
+ ['Сайт SYRO','/index.html',4],
+ ['Lava','https://app.lava.top/',3],
+ ['Boosty','https://boosty.to/syroapps',3]
 ];
 var L=document.getElementById('list'),S=document.getElementById('sum'),B=document.getElementById('again');
 function u(x,i){return x+(x.indexOf('?')<0?'?':'&')+'n='+Date.now()+'-'+i}
-async function many(x,k,s,n,js){var c=js?null:await caches.open('proba');for(var i=0;i<k;i++){
- if(js){var r=await fetch(u(x,i),{cache:'no-store',signal:s}),j=await r.json();if(!j.ok)throw 0}
- else{var q=await fetch(u(x,i),{mode:'no-cors',cache:'no-store',signal:s});await c.put('/proba/x',q)}
- n(i+1+' из '+k)}}
-async function big(x,kb,s,n){var r=await fetch(u(x,0),{cache:'no-store',signal:s});if(!r.ok)throw 0;var d=r.body.getReader(),g=0;for(;;){var y=await d.read();if(y.done){if(g<kb*1000)throw 0;break}g+=y.value.length;n(Math.round(g/1024)+' КБ');if(g>=kb*1024){d.cancel().catch(function(){});break}}}
-// Такого адреса на сервере нет: ответ «not_found» значит, что отправка дошла и ответ вернулся. Ничего не создаёт.
-async function post(s,n){var r=await fetch(N+'/proba',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',cache:'no-store',signal:s}),j=await r.json();if(j.error!=='not_found')throw 0;n('дошла')}
-async function one(t,v){var a=performance.now(),ac=new AbortController(),tm=setTimeout(function(){ac.abort()},LIMIT),m='0',ok=false;
- try{await t[1](ac.signal,function(x){m=x;v.textContent=x});ok=true}catch(e){}
- clearTimeout(tm);v.className='v '+(ok?'ok':'no');v.textContent=(ok?'Да · ':'Нет · ')+m+' · '+((performance.now()-a)/1000).toFixed(1).replace('.',',')+' с';return ok}
-async function net(){try{var ac=new AbortController();setTimeout(function(){ac.abort()},8000);var j=await(await fetch(u(O+'/ping',9),{cache:'no-store',signal:ac.signal})).json();return (j.country||'?')+' · '+(j.provider||'?')}catch(e){return 'не определилась'}}
+async function one(t,v,ix){var a=performance.now(),ac=new AbortController(),tm=setTimeout(function(){ac.abort()},LIMIT),n=0,ok=false;
+ try{var c=await caches.open('proba');for(var i=0;i<t[2];i++){var q=await fetch(u(t[1],i),{mode:'no-cors',cache:'no-store',signal:ac.signal});await c.put('/proba/x'+ix,q);n++;v.textContent=n+' из '+t[2]}ok=true}catch(e){}
+ clearTimeout(tm);v.className='v '+(ok?'ok':'no');v.textContent=(ok?'Да':'Нет')+' · '+n+' из '+t[2]+' · '+((performance.now()-a)/1000).toFixed(1).replace('.',',')+' с';return ok}
 async function run(){B.disabled=true;S.textContent='Проверяю…';L.innerHTML='';
- var vs=T.map(function(t){var d=document.createElement('div');d.className='r';var b=document.createElement('span');b.textContent=t[0];var v=document.createElement('span');v.className='v';v.textContent='…';d.append(b,v);L.appendChild(d);return v}),r=[];
- var w=net(),a=(async function(){for(var i=0;i<4;i++)r[i]=await one(T[i],vs[i])})(),b=one(T[4],vs[4]).then(function(x){r[4]=x}),c=one(T[5],vs[5]).then(function(x){r[5]=x});
- await Promise.all([a,b,c]);try{await caches.delete('proba')}catch(e){}
- S.textContent='Готово: новый адрес '+r.slice(0,4).filter(Boolean).length+' из 4 · сеть: '+await w+' · '+new Date().toLocaleString('ru-RU');B.disabled=false}
+ var vs=T.map(function(t){var d=document.createElement('div');d.className='r';var b=document.createElement('span');b.textContent=t[0];var v=document.createElement('span');v.className='v';v.textContent='…';d.append(b,v);L.appendChild(d);return v});
+ var r=await Promise.all(T.map(function(t,i){return one(t,vs[i],i)}));try{await caches.delete('proba')}catch(e){}
+ S.textContent='Готово: '+r.filter(Boolean).length+' из '+T.length+' · '+new Date().toLocaleString('ru-RU');B.disabled=false}
 B.onclick=run;run();
 </script></body></html>
