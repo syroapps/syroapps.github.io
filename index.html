@@ -627,11 +627,22 @@ footer .cols a:hover{color:var(--fg)}
 <a class="totop" href="#top" aria-label="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></a>
 
 <script>
-// «Скачать»: файл — с самого сайта; счётчику SYRO — только название программы
-document.querySelectorAll('[data-dl]').forEach(function(a){a.addEventListener('click',function(){
-  var u='https://api.syroapps.com/hit/'+a.dataset.dl;
-  try{if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))fetch(u,{method:'POST',mode:'no-cors',credentials:'include',keepalive:true}).catch(function(){})}catch(e){}
-})});
+// «Скачать»: файл — с самого сайта; счётчику SYRO — только название программы.
+// Из России наш сервер без VPN не отвечает: тогда (и для российского часового пояса) сигнал идёт ещё и через Google.
+(function(){
+var A='https://api.syroapps.com/hit/',G='https://script.google.com/macros/s/AKfycbyALCSF9at4uKJZ8W-668XklWZ5wN8TxxV4IOQ5BZtv56HJuLBVcmuypaX6Oqd12CycQg/exec?p=/hit/';
+var RU=/^(Europe\/(Moscow|Kaliningrad|Samara|Saratov|Volgograd|Astrakhan|Ulyanovsk|Kirov)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/;
+function ru(){try{return RU.test(Intl.DateTimeFormat().resolvedOptions().timeZone)?1:0}catch(e){return 0}}
+function hit(app){
+  var done=0,r=ru();
+  function google(direct){if(done)return;done=1;if(direct&&!r)return;
+    try{fetch(G+app,{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,body:JSON.stringify({ua:navigator.userAgent,lang:navigator.language||'',ru:r,direct:direct,robot:navigator.webdriver?1:0})}).catch(function(){})}catch(e){}}
+  setTimeout(function(){google(0)},7000);
+  addEventListener('pagehide',function(){google(0)});
+  try{fetch(A+app,{method:'POST',mode:'no-cors',credentials:'include',keepalive:true}).then(function(){google(1)},function(){google(0)})}catch(e){google(0)}
+}
+document.querySelectorAll('[data-dl]').forEach(function(a){a.addEventListener('click',function(){hit(a.dataset.dl)})});
+})();
 (function(){
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 

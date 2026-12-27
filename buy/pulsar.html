@@ -3,7 +3,7 @@
 <title>SYRO Pulsar Pro — купить навсегда · SYRO</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;800&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;800&family=Golos+Text:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#09090B;--bg2:#111114;--bg3:#17171B;--line:#25252B;--line2:#3A3A42;--fg:#F4F4F6;--muted:#B9B9C2;--d:"Exo 2","Segoe UI",system-ui,sans-serif;--b:"Golos Text","Segoe UI",system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--b);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;align-items:center}
@@ -43,32 +43,41 @@ ol{text-align:left;padding-left:22px;margin:18px 0 0;color:var(--muted)}ol li{bo
   <h1>SYRO Pulsar Pro</h1>
   <div class="price">249 ₽<small>один раз</small></div>
   <ul><li>Проекты без ограничений</li><li>Любые повторы и чек-листы</li><li>Шаблоны, поиск, статистика</li><li>Выгрузка в календарь и печать</li><li>Ключ на 3 компьютера, обновления бесплатно</li></ul>
-  <div class="step"><span class="n">1</span><div><b>Оплатите пост на Boosty</b>
-   <div class="hint" style="margin:4px 0 12px">Пост «SYRO Pulsar Pro» — разовая покупка, не подписка и не донат. Войти на Boosty можно через Google, VK или Яндекс.</div>
-   <a class="btn" href="https://boosty.to/syroapps/posts/9c349b90-947e-4f2c-9304-e5a421f336f9" target="_blank" rel="noopener">Открыть Boosty — 249 ₽</a></div></div>
-  <form id="f" novalidate class="step"><span class="n">2</span><div>
-   <b>Вернитесь сюда и нажмите «Я оплатил»</b>
-   <label class="f" for="bname" style="margin-top:12px">Ваше имя на Boosty</label>
-   <input id="bname" autocomplete="nickname" maxlength="80" placeholder="Например, Иван Петров" required>
-   <div class="hint" style="margin-bottom:0">Имя из вашего профиля на Boosty — по нему мы найдём оплату.</div>
-   <label class="f" for="email" style="margin-top:14px">Ваша почта</label>
+  <div id="payform">
+  <form id="f" novalidate>
+   <label class="f" for="email">Ваша почта</label>
    <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="name@mail.ru" required>
-   <div class="hint">Если закроете страницу раньше, чем появится ключ, — пришлём его на эту почту.</div>
-   <button id="go" type="submit">Я оплатил</button>
-   <div class="err" id="err" role="alert"></div></div>
+   <div class="hint">Туда придут чек и ключ. Ещё ключ появится прямо на этой странице.</div>
+   <div class="choose">Как удобнее оплатить?</div>
+   <button id="go" type="submit" data-cur="RUB">Карта РФ или СБП — 249 ₽<span class="sub">Ключ сразу</span></button>
+   <button id="go2" class="alt" type="submit" data-cur="EUR">Зарубежная карта — 5 €<span class="sub">Visa, Mastercard любой страны · ключ сразу</span></button>
+   <a class="btn alt" href="/buy/pulsar-boosty">Через Boosty — 249 ₽<span class="sub">Любая карта · ключ после проверки, обычно в течение дня</span></a>
+   <div class="hint" style="margin:10px 0 0;text-align:center">Зарубежные карты платёжная система принимает от 5 €.</div>
+   <div class="err" id="err" role="alert"></div>
   </form>
-  <div class="terms">Ключ появится прямо на этой странице, как только мы сверим оплату. Нажимая «Я оплатил», вы соглашаетесь с <a href="https://syroapps.com/terms" target="_blank" rel="noopener">условиями покупки</a>.</div>
+  <div class="terms">Оплата проходит на защищённой странице Lava.top. Нажимая кнопку оплаты, вы соглашаетесь с <a href="https://syroapps.com/terms" target="_blank" rel="noopener">условиями покупки</a>.</div>
+  </div>
+  <div id="direct" hidden>
+   <div class="err" id="derr" role="status" style="margin:0 0 12px"></div>
+   <div class="choose">Как удобнее оплатить?</div>
+   <a class="btn" href="https://app.lava.top/products/bde3bc00-80a9-46fc-ac23-144b940c35fb">Карта РФ или СБП — 249 ₽<span class="sub">На странице Lava · ключ придёт на почту</span></a>
+   <div class="hint" style="margin:8px 0 14px">При оплате укажите свою настоящую почту: ключ придёт на неё, обычно за несколько минут.</div>
+   <a class="btn alt" href="https://boosty.to/syroapps/posts/9c349b90-947e-4f2c-9304-e5a421f336f9">Через Boosty — 249 ₽<span class="sub">Любая карта · ключ на почту после проверки, обычно в течение дня</span></a>
+   <div class="hint" style="margin:8px 0 14px">После оплаты на Boosty напишите нам на <a href="mailto:hello@syroapps.com?subject=%D0%9E%D0%BF%D0%BB%D0%B0%D1%82%D0%B0%20%D0%BD%D0%B0%20Boosty%3A%20SYRO%20Pulsar%20Pro">hello@syroapps.com</a> своё имя на Boosty — пришлём ключ в ответ.</div>
+   <div class="terms">Ключ не пришёл за час? Проверьте папку «Спам» или напишите на <a href="mailto:hello@syroapps.com">hello@syroapps.com</a>. Оплачивая, вы соглашаетесь с <a href="https://syroapps.com/terms" target="_blank" rel="noopener">условиями покупки</a>.</div>
+  </div>
  </section>
  <section id="going" class="state" aria-live="polite">
   <div class="spin" aria-hidden="true"></div>
   <h1 style="font-size:26px">Переходим к оплате в Lava…</h1>
-  <p style="color:var(--muted)">Это займёт пару секунд. После оплаты Lava вернёт вас сюда — ключ появится на этой странице.</p>
+  <p style="color:var(--muted)">Это займёт пару секунд. После оплаты Lava вернёт вас сюда. Ключ появится на этой странице и придёт на почту.</p>
  </section>
  <section id="wait" class="state">
   <div class="spin" aria-hidden="true"></div>
-  <h1 style="font-size:26px">Проверяем оплату</h1>
-  <p style="color:var(--muted)">Мы сверяем оплату на Boosty — обычно это занимает до часа днём, иногда до суток. Ключ появится здесь сам. Страницу можно закрыть: откройте её потом в этом же браузере — ключ будет ждать.</p>
-  
+  <h1 style="font-size:26px">Ждём оплату</h1>
+  <p style="color:var(--muted)">Как только оплата в Lava пройдёт, ключ появится здесь сам. Если вы ещё не оплатили — вернитесь к оплате.</p>
+  <p id="late" class="hint" hidden>Нет связи с нашим сервером. Если вы оплатили, всё в порядке: ключ придёт на почту, которую вы указали. Не пришёл за час — напишите на <a href="mailto:hello@syroapps.com">hello@syroapps.com</a>.</p>
+  <button id="again" type="button">Вернуться к оплате</button>
   <button class="ghost" id="restart" type="button">Начать заново</button>
  </section>
  <section id="done" class="state">
@@ -80,27 +89,32 @@ ol{text-align:left;padding-left:22px;margin:18px 0 0;color:var(--muted)}ol li{bo
   <p class="terms">Сохраните ключ. Потеряли — напишите на hello@syroapps.com почту, указанную при оплате.</p>
  </section>
  <section id="fail" class="state">
-  <h1 style="font-size:26px">Не нашли оплату</h1>
-  <p style="color:var(--muted)">Мы не нашли на Boosty оплату с этим именем. Если вы точно оплатили — напишите на hello@syroapps.com имя на Boosty и что купили, разберёмся.</p>
+  <h1 style="font-size:26px">Оплата не прошла</h1>
+  <p style="color:var(--muted)">Деньги не списаны. Можно попробовать ещё раз — другой картой или через СБП.</p>
   <button id="retry" type="button">Попробовать ещё раз</button>
  </section>
 </main>
 <nav class="others" aria-label="Другие программы"><a href="/buy/halo">SYRO Halo Pro · 249 ₽</a><a href="/buy/aurora">SYRO Aurora Pro · 199 ₽</a><a href="/buy/nova">SYRO Nova Pro · 199 ₽</a><a href="/buy/vega">SYRO Vega Pro · 249 ₽</a><a href="/buy/all">SYRO Pro — Все три · 490 ₽</a></nav>
 <script>
-const PRODUCT="pulsar",MODE="boosty",API="https://api.syroapps.com";
-// Страница на сайте: пока сервер не сказал способ оплаты, форму не показываем (иначе на миг видна старая форма Boosty); нет ответа 10 с — запрос отменяем и показываем форму Boosty
-const unchk=()=>document.querySelector('main').classList.remove('chk');const chkA=new AbortController(),chkT=setTimeout(()=>chkA.abort(),10000);
-fetch(API+'/buy/config/'+PRODUCT,{cache:'no-store',signal:chkA.signal}).then(r=>r.json()).then(c=>{clearTimeout(chkT);if(c.mode&&c.mode!==MODE){location.replace(API+'/buy/'+PRODUCT+location.search+location.hash);return}const b=document.querySelector('a.btn');if(b&&c.post)b.href=c.post;unchk()}).catch(()=>{clearTimeout(chkT);unchk()});let tok=null,payUrl=null,timer=null,tries=0;
+const PRODUCT="pulsar",MODE="lava",API="https://api.syroapps.com";
+// Запрос к серверу с пределом ожидания (мс)
+const F=(path,ms,o)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),ms);return fetch(API+path,{cache:'no-store',...o,signal:a.signal}).then(r=>r.json()).finally(()=>clearTimeout(t))};
+// Страница на сайте: форму показываем, когда сервер ответил. Не ответил за 3 с — прямые ссылки на Lava и Boosty.
+const unchk=()=>document.querySelector('main').classList.remove('chk');
+const direct=t=>{unchk();document.getElementById('payform').hidden=true;document.getElementById('direct').hidden=false;document.getElementById('derr').textContent=t||''};
+F('/buy/config/'+PRODUCT,3000).then(c=>{if(!c.ok)throw 0;if(MODE==='lava'&&c.mode==='boosty'){location.replace('/buy/'+PRODUCT+'-boosty'+location.search+location.hash);return}
+ const b=document.querySelector('#payform a.btn');if(MODE==='boosty'&&b&&c.post)b.href=c.post;unchk()}).catch(()=>direct());
+let fails=0;let tok=null,payUrl=null,timer=null,tries=0;
 const $=s=>document.getElementById(s);
 function show(s){for(const x of ['form','going','wait','done','fail'])$(x).style.display=x===s?'block':'none'}
-function save(){try{if(tok){history.replaceState(null,'','#o='+tok);localStorage.setItem('syro_order_'+PRODUCT,tok);if(payUrl)localStorage.setItem('syro_pay_'+tok,payUrl)}}catch(e){}}
+function save(){try{if(tok){history.replaceState(null,'','#o='+tok);localStorage.setItem('syro_order_'+PRODUCT,tok);localStorage.setItem('syro_time_'+PRODUCT,Date.now());if(payUrl)localStorage.setItem('syro_pay_'+tok,payUrl)}}catch(e){}}
 async function poll(){
  if(!tok)return;tries++;
- try{const r=await fetch(API+'/order/'+tok,{cache:'no-store'});const j=await r.json();
+ try{const j=await F('/order/'+tok,8000);fails=0;$('late').hidden=true;
   if(j.ok&&j.status==='paid'&&j.key){$('key').textContent=j.key;if(j.title)$('dtitle').textContent=j.title;show('done');try{localStorage.removeItem('syro_order_'+PRODUCT)}catch(e){}return}
   if(j.ok&&j.status==='failed'){show('fail');return}
   if(!j.ok&&j.error==='not_found'){show('form');return}
- }catch(e){}
+ }catch(e){if(++fails>1)$('late').hidden=false}
  timer=setTimeout(poll,MODE==='lava'?(tries<40?3000:8000):(tries<20?5000:20000));
 }
 if(MODE==='lava'){const BT={};for(const id of ['go','go2'])if($(id))BT[id]=$(id).innerHTML;
@@ -113,11 +127,11 @@ $('f').addEventListener('submit',async e=>{
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$('err').textContent='Проверьте почту — похоже, в ней опечатка.';$('email').focus();return}
  // Оплата — в этой же вкладке: сразу видно «Переходим к оплате в Lava…», потом страница Lava; после оплаты Lava возвращает сюда
  busy(true);show('going');window.scrollTo(0,0);
- try{const r=await fetch(API+'/buy/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({product:PRODUCT,email,currency})});const j=await r.json();
+ try{const j=await F('/buy/start',20000,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({product:PRODUCT,email,currency})});
   if(!j.ok)throw new Error(j.message||'Не получилось создать оплату. Попробуйте ещё раз.');
   tok=j.token;payUrl=j.url;save();
   location.assign(payUrl);return;
- }catch(err){show('form');$('err').textContent=err.message||'Нет связи. Проверьте интернет и попробуйте ещё раз.';}
+ }catch(err){show('form');const net=err.name==='AbortError'||err instanceof TypeError||err instanceof SyntaxError;if(net&&direct)direct('Наш сервер не ответил. Можно оплатить напрямую:');else $('err').textContent=net?'Нет связи. Проверьте интернет и попробуйте ещё раз.':err.message}
  busy(false);
 });
 }else{$('f').addEventListener('submit',async e=>{
@@ -125,10 +139,10 @@ $('f').addEventListener('submit',async e=>{
  if(name.length<2){$('err').textContent='Впишите имя, с которым вы оплатили на Boosty.';$('bname').focus();return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$('err').textContent=email?'Проверьте почту — похоже, в ней опечатка.':'Впишите почту — на неё пришлём ключ, если закроете страницу.';$('email').focus();return}
  $('go').disabled=true;$('go').textContent='Отправляем…';
- try{const r=await fetch(API+'/buy/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({product:PRODUCT,name,email})});const j=await r.json();
+ try{const j=await F('/buy/claim',15000,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({product:PRODUCT,name,email})});
   if(!j.ok)throw new Error(j.message||'Не получилось. Попробуйте ещё раз.');
   tok=j.token;save();show('wait');tries=0;poll();
- }catch(err){$('err').textContent=err.message;}
+ }catch(err){const net=err.name==='AbortError'||err instanceof TypeError||err instanceof SyntaxError;$('err').textContent=net?'Заявка не дошла до нас. Если вы уже оплатили, напишите на hello@syroapps.com своё имя на Boosty — пришлём ключ в ответ.':err.message}
  $('go').disabled=false;$('go').textContent='Я оплатил';
 });
 }
@@ -137,9 +151,14 @@ $('restart').onclick=()=>$('retry').onclick();
 $('retry').onclick=()=>{tok=null;try{history.replaceState(null,'',location.pathname);localStorage.removeItem('syro_order_'+PRODUCT)}catch(e){}show('form')};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('key').textContent);$('copy').textContent='Скопировано ✓'}catch(e){const r=document.createRange();r.selectNodeContents($('key'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='Выделено — нажмите Ctrl+C'}};
 (async function(){const h=(location.hash.match(/o=([a-z0-9]{20})/)||location.search.match(/[?&]o=([a-z0-9]{20})/)||[])[1];if(h){tok=h;show('wait');poll();return}
- let t=null;try{t=localStorage.getItem('syro_order_'+PRODUCT)}catch(e){}
- if(t){try{const j=await (await fetch(API+'/order/'+t,{cache:'no-store'})).json();if(j.ok&&j.status==='paid'&&j.key){$('key').textContent=j.key;show('done');return}if(j.ok&&MODE==='boosty'&&j.status==='new'){tok=t;save();show('wait');poll();return}if(j.ok&&MODE==='boosty'&&j.status==='failed'){show('fail');return}}catch(e){}
-  try{localStorage.removeItem('syro_order_'+PRODUCT)}catch(e){}}
+ let t=null,age=1e12;try{t=localStorage.getItem('syro_order_'+PRODUCT);age=Date.now()-(+localStorage.getItem('syro_time_'+PRODUCT)||0)}catch(e){}
+ // Есть начатый заказ: забываем его, только если сервер так сказал или прошли сутки, — иначе человек мог бы заплатить дважды
+ if(t){if(age<864e5)show('wait');let j=null;try{j=await F('/order/'+t,5000)}catch(e){}
+  if(j&&j.ok&&j.status==='paid'&&j.key){$('key').textContent=j.key;if(j.title)$('dtitle').textContent=j.title;show('done');return}
+  if(j&&j.ok&&MODE==='boosty'&&j.status==='failed'){show('fail');return}
+  const gone=j&&(j.error==='not_found'||j.status==='failed');
+  if(!gone&&(MODE==='boosty'?j&&j.ok:age<864e5)){tok=t;try{history.replaceState(null,'','#o='+tok)}catch(e){}show('wait');if(!j){fails=1;$('late').hidden=false}poll();return}
+  if(gone||age>=864e5)try{localStorage.removeItem('syro_order_'+PRODUCT)}catch(e){}}
  show('form')})();
 </script>
 </body></html>
