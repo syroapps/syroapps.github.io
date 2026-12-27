@@ -1,830 +1,197 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SYRO</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SYRO</title>
 <meta name="description" content="SYRO — маленькие программы для Windows: круговое меню Halo, цветные папки Aurora, календарь дел Pulsar, просмотр фото Nova и файлы между iPhone и компьютером — Vega.">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;800&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/s/exo2-cyr.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/s/base.css?v=5ef62553"><link rel="stylesheet" href="/s/demos.css?v=5ef62553"><link rel="stylesheet" href="/s/real.css?v=5ef62553"><link rel="stylesheet" href="/s/end.css?v=5ef62553"><link rel="stylesheet" href="/s/pro.css?v=5ef62553">
 <style>
-/* Макет: «одна орбита» — тёмное небо, крупная надпись SYRO, тонкая орбита через первый экран;
-   ниже четыре программы одной колонкой, у каждой — имя небесного явления и снимки. */
-:root{
-  --bg:#09090B; --bg-2:#111114; --bg-3:#17171B; --line:#25252B; --line-2:#3A3A42;
-  --fg:#F4F4F6; --muted:#B9B9C2; --ink:#09090B;
-  --display:"Exo 2","Segoe UI",system-ui,sans-serif;
-  --body:"Golos Text","Segoe UI",system-ui,-apple-system,sans-serif;
-  --wrap:1440px; --r:14px;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-a{color:inherit}
-img{max-width:100%;display:block}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(clamp(20px,5vw,72px),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,5vw,72px),env(safe-area-inset-right,0px))}
-.label{font:600 14px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
-:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:6px}
+/* Одна страница: широкий экран — чёрная «Витрина + Лента», телефон — «Белый лист» */
+#ph{display:none}body{overflow-anchor:none}
+@media(max-width:899px){#pc{display:none}#ph{display:block}body{background:#fff}}
+.icb{width:44px;height:44px;display:grid;place-items:center}.icb .ic{width:24px;height:24px;stroke-width:2}
 
-/* шапка */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px;flex-wrap:wrap}
-.top .logo svg{height:22px;width:auto;display:block}
-.top nav{display:flex;gap:24px;flex-wrap:wrap}
-.top nav a{font:500 16px/1 var(--display);letter-spacing:.04em;text-decoration:none;color:var(--muted)}
-.top nav a:hover{color:var(--fg)}
-
+/* ===== Компьютер ===== */
+@media(min-width:900px){
+html.snap{scroll-snap-type:y mandatory}
+.hdr{position:fixed;z-index:20;left:0;right:0;top:0;height:68px;background:#09090B;border-bottom:1px solid transparent;transition:border-color .2s}.hdr.ln{border-color:var(--line)}
+.hdr .in{max-width:1480px;height:100%;margin:auto;padding:0 56px;display:flex;align-items:center;gap:30px}
+.hdr .logo{margin-right:auto;padding:12px 0}.hdr .logo img{height:21px;width:auto}
+.fbtn{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 8px 0 14px;border-radius:12px;background:#1a1a1f;color:#c9c9d1;font-size:16px;font-weight:500;transition:background-color .15s,color .15s}.fbtn .ic{width:19px;height:19px}
+.fbtn kbd{margin-left:14px;padding:5px 8px;border-radius:7px;background:#2c2c34;color:#d6d6dd;font:600 13px/1 "Exo 2",sans-serif}.fbtn:hover{background:#26262d;color:#fff}
+.s{min-height:100vh;scroll-snap-align:start}
+/* «Поддержать»: единственный цветной пункт меню */
+.love2{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 16px 0 13px;border-radius:99px;background:#ff4f6e26;color:#ff9aab;font-size:16px;font-weight:600;text-decoration:none;transition:background-color .15s,color .15s}.love2 svg{width:19px;height:19px;fill:#ff4f6e;transform-origin:50% 60%;animation:beat 5s 2s infinite}.love2:hover{background:#ff4f6e;color:#fff}.love2:hover svg{fill:#fff}
+@keyframes beat{0%,14%,100%{transform:none}4%{transform:scale(1.22)}8%{transform:scale(.98)}11%{transform:scale(1.14)}}.calm .love2 svg{animation:none}
 /* первый экран */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero .wrap{position:relative;padding-block:clamp(72px,12vw,150px) clamp(64px,10vw,120px);display:flex;flex-direction:column;gap:28px}
-.orbit{position:absolute;inset:0;pointer-events:none}
-.orbit svg{position:absolute;left:50%;top:52%;width:min(1500px,180vw);transform:translate(-50%,-50%) rotate(-12deg);opacity:.55}
-.hero .mark{width:min(720px,100%);height:auto;display:block}
-.hero p.lead{font:500 clamp(20px,2.6vw,28px)/1.35 var(--display);margin:0;max-width:22ch}
-.hero .meta{display:flex;gap:10px;flex-wrap:wrap}
-.chip{font:500 15px/1 var(--display);letter-spacing:.04em;padding:10px 14px;border:1px solid var(--line-2);border-radius:999px;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 var(--display);letter-spacing:.03em;text-decoration:none;padding:15px 22px;border-radius:12px;min-height:48px}
-.btn.primary{background:var(--fg);color:var(--ink)}
-.btn.primary:hover{background:#fff}
-.btn.ghost{border:1px solid var(--line-2);color:var(--fg)}
-.btn.ghost:hover{border-color:var(--fg)}
-.btn svg{width:18px;height:18px}
-.btn.soon{border:1px dashed var(--line-2);color:var(--muted);cursor:default}
-.btn.soon:hover{transform:none}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-
-/* список программ — работает как вкладки */
-.lineup{padding-block:32px 28px;border-bottom:1px solid var(--line);scroll-margin-top:56px}
-.lineup .wrap{display:flex;flex-direction:column;gap:16px}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-@media (max-width:1180px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.tabs a{--mx:50%;--my:0%;position:relative;display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;
-  background:radial-gradient(260px circle at var(--mx) var(--my),rgba(244,244,246,.07),transparent 65%),var(--bg-2);
-  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .35s,background-color .25s}
-.tabs a:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:0 16px 40px -22px rgba(244,244,246,.35)}
-.tabs a[aria-selected="true"]{border-color:var(--fg);background-color:var(--bg-3)}
-.tabs a::after{content:"";position:absolute;top:18px;right:18px;width:6px;height:6px;border-radius:50%;background:var(--fg);box-shadow:0 0 10px 2px rgba(244,244,246,.6);opacity:0;transform:scale(.3);transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
-.tabs a[aria-selected="true"]::after{opacity:1;transform:none}
-.pl{flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#2a2c33 0%,#111216 62%,#09090b 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.13),inset 0 0 0 1px rgba(255,255,255,.09)}
-.pl-tab{width:40px;height:40px}.pl-name{width:34px;height:34px}
-.tab-head{display:flex;align-items:center;gap:12px}
-.tabs b{font:800 18px/1.1 var(--display);letter-spacing:.14em}
-.tabs span{color:var(--muted);font-size:15.5px;line-height:1.4}
-@media (max-width:820px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* стрелка наверх */
-.totop{position:fixed;z-index:8;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;
-  display:grid;place-items:center;color:var(--fg);text-decoration:none;border:1px solid var(--line-2);
-  background:color-mix(in srgb,var(--bg-2) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1),border-color .2s}
-.totop.show{opacity:1;transform:none;pointer-events:auto}
-.totop:hover{border-color:var(--fg);transform:translateY(-2px)}
-.totop svg{width:20px;height:20px}
-
-/* программа */
-.app{padding-block:clamp(64px,9vw,112px);border-bottom:1px solid var(--line);scroll-margin-top:64px}
-.app .wrap{max-width:var(--wrap);display:grid;grid-template-columns:minmax(340px,440px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
-.text{display:flex;flex-direction:column;gap:22px;min-width:0;position:sticky;top:96px}
-.name{display:flex;align-items:center;gap:14px;font:800 16px/1 var(--display);letter-spacing:.2em}
-.name i{width:1.5px;height:18px;background:var(--line-2)}
-.name em{font-style:normal;font-weight:500;letter-spacing:.24em}
-.app h2{font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.005em}
-.sky{font-size:16px;color:var(--muted);border-left:1px solid var(--line-2);padding-left:14px;margin:0}
-.app p{margin:0;color:var(--muted);max-width:52ch}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
-.steps li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:baseline;color:var(--fg)}
-.steps li::before{counter-increment:s;content:counter(s);font:600 14px/1 var(--display);color:var(--ink);background:var(--fg);width:22px;height:22px;border-radius:6px;display:grid;place-items:center}
-kbd{font:600 14px/1 var(--display);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:3px 7px;white-space:nowrap}
-.gallery{display:flex;flex-direction:column;gap:12px;min-width:0}
-/* сцена: сама программа прямо на фоне страницы, без рамки; картинку меняют шаги слева */
-.stage{min-width:0}
-.stage img{width:100%;height:auto;transition:opacity .35s ease}
-.steps.pick{gap:6px}
-.steps.pick li{display:block}
-.steps.pick li::before{content:none}
-.steps.pick button{position:relative;width:100%;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:baseline;text-align:left;font:inherit;color:var(--muted);background:none;border:1px solid transparent;border-radius:12px;padding:12px 14px;margin-left:-15px;cursor:pointer;overflow:hidden;transition:color .2s,border-color .2s,background-color .2s}
-.steps.pick button::before{counter-increment:s;content:counter(s);font:600 14px/1 var(--display);color:var(--fg);border:1px solid var(--line-2);width:22px;height:22px;border-radius:6px;display:grid;place-items:center;transition:background-color .2s,color .2s}
-.steps.pick button:hover{color:var(--fg)}
-.steps.pick button[aria-pressed="true"]{color:var(--fg);border-color:var(--line);background:var(--bg-2)}
-.steps.pick button[aria-pressed="true"]::before{background:var(--fg);color:var(--ink);border-color:var(--fg)}
-.steps.pick.feats button{grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:3px;padding:11px 14px}
-.steps.pick.feats button::before{grid-row:1/3;align-self:start;margin-top:1px}
-.steps.pick.feats b{font:600 17px/1.35 var(--display);color:var(--fg)}
-.steps.pick.feats span{grid-column:2;font-size:15px;line-height:1.5;color:var(--muted)}
-.facts{font:500 15px/1.6 var(--display);letter-spacing:.02em;color:var(--muted);margin:0}
-.stage{position:relative}
-/* картинка — по центру по высоте рядом с текстом, всё свободное место — ей */
-@media (min-width:901px){.app .wrap:has(.stage){align-items:center}.app .wrap:has(.stage) .text{position:static}.stage{position:relative;align-self:center}}
-/* телефон: картинка целиком, у шагов — описание только у выбранного */
-@media (max-width:900px){.app .wrap:has(.stage){display:flex;flex-direction:column}.stage{order:-1;margin:0 -8px}.steps.pick button span{display:none}.steps.pick button[aria-pressed="true"] span{display:block}}
-.stage .fx{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-/* смена картинки — у всех программ одинаково: новая плавно проявляется поверх старой (без сдвига и размытия — у картинок один фон, края не видны) */
-.stage .fx-rise{opacity:0;transition:opacity .55s ease}
-.stage .fx-rise.on{opacity:1}
-.stage>img.out{}
-.stage>img.reset{transition:none!important}
-.steps.pick button::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--fg);opacity:.5;transform:scaleX(0);transform-origin:left}
-.steps.pick.auto button[aria-pressed="true"]::after{animation:stepbar var(--step,5s) linear forwards}
-@keyframes stepbar{to{transform:scaleX(1)}}
-.shot{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
-.shot img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.thumbs button{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg-2);cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s;min-height:44px}
-.thumbs button[aria-pressed="true"],.thumbs button:hover{opacity:1;border-color:var(--fg)}
-.thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.soon-card{position:relative;overflow:hidden;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:clamp(28px,5vw,64px);border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2)}
-.soon-card::before{content:"";position:absolute;width:150%;aspect-ratio:2.6;left:-10%;top:30%;border:1.5px solid var(--line-2);border-radius:50%;transform:rotate(-15deg);pointer-events:none}
-.soon-card>*{position:relative}
-.soon-card b{font:800 clamp(34px,4.4vw,56px)/1.05 var(--display);letter-spacing:.01em}
-.soon-card p{margin:0 0 8px;color:var(--muted);font-size:18px;max-width:34ch}
-@media (max-width:900px){.soon-card{aspect-ratio:auto;padding:28px 24px 32px}}
-@media (max-width:900px){
-  .app .wrap{grid-template-columns:minmax(0,1fr)}
-  .text{position:static}
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:92px 56px 34px}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.big{position:relative;display:block;width:min(52vw,72vh,680px);height:auto;margin:0 auto}
+.slog{position:relative;text-align:center;font-weight:600;font-size:clamp(22px,2vw,28px);margin:clamp(18px,3.4vh,34px) 0 clamp(30px,7vh,76px)}
+.five{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1360px;width:100%;margin:0 auto}
+/* карточки как на нынешнем сайте: свет идёт за курсором, карточка приподнимается */
+.five a{--mx:50%;--my:0%;position:relative;display:grid;gap:12px;align-content:start;min-height:128px;padding:20px;border:1px solid #2b2b32;border-radius:16px;text-decoration:none;background:radial-gradient(280px circle at var(--mx) var(--my),#f4f4f614,#f4f4f600 65%),#111114;animation:up .4s calc(120ms + var(--i)*60ms) var(--out) both;transition:translate .3s var(--out),border-color .2s,box-shadow .3s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.five .hd5{display:flex;align-items:center;gap:13px}.five .pl{width:44px;height:44px}.five .pl svg{width:22px;height:22px}
+.five b{font-size:19px;font-weight:800;line-height:1.1;letter-spacing:.13em;text-transform:uppercase}.five small{display:block;font-size:16px;line-height:1.4;color:var(--mut);text-wrap:balance}
+.five a:hover,.five a.hot{translate:0 -4px;border-color:#50505a;box-shadow:0 18px 40px -24px #f4f4f666}.five a:active{translate:0 -1px}
+.sky{position:absolute;left:0;top:0;width:100%;z-index:0}.sky canvas{position:absolute;left:0;top:0;pointer-events:none}
+.sky .pn{position:absolute;left:0;top:0;width:46px;height:46px;color:#fff;will-change:transform;opacity:0;-webkit-user-drag:none}.sky .pn svg{width:23px;height:23px}
+.sky .pn::before{content:"";position:absolute;inset:-9px;border-radius:50%}
+.sky .pn.on{background:#F4F4F6;color:#09090B;box-shadow:none}
+.hero h1,.hero .slog{pointer-events:none;user-select:none;-webkit-user-select:none}.hero.grip{cursor:grab}.hero.held,.hero.held *{cursor:grabbing!important}
+.hero .facts{text-align:center;margin-top:18px}
+.m{transform-origin:12px 12px}
+.wave .halo-m .m{animation:turn .7s var(--io)}@keyframes turn{to{transform:rotate(60deg)}}
+.wave .aurora-m .m{stroke-dasharray:1;animation:draw .6s var(--io)}
+.wave .pulsar-m .m{animation:puls .7s var(--out)}@keyframes puls{0%{transform:scale(.45);opacity:0}100%{transform:none;opacity:1}}
+.wave .nova-m .m{animation:tw .7s var(--out)}@keyframes tw{0%{transform:rotate(-45deg) scale(.6)}100%{transform:none}}
+.wave .vega-m .m{animation:lift .7s var(--out)}@keyframes lift{0%{transform:none;opacity:1}35%{transform:translateY(-7px);opacity:0}36%{transform:translateY(7px);opacity:0}100%{transform:none;opacity:1}}
+/* лента: один экран — одна программа */
+.sc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:64px;max-width:1480px;margin:auto;padding:84px 104px 36px 56px}
+.sc>*{grid-column:1}.sc .tt{grid-row:2}.sc .nm{font-weight:800;font-size:min(10vw,18vh,156px);line-height:.95;letter-spacing:-.035em;margin-left:-.05em;padding-bottom:.07em}.sc .hh{font-size:22px;font-weight:600;line-height:1.25;max-width:26ch;margin-top:10px;text-wrap:balance}
+.sc>.dmw{grid-column:2;grid-row:1/7;align-self:center;height:min(74vh,660px);display:grid;grid-template-rows:minmax(0,1fr) 24px;gap:6px}
+.sc .pts{grid-row:3;display:grid;gap:2px;margin:18px -16px 12px}.sc .ptn{padding:9px 16px}.sc .ptn b{font-size:17px}.sc .ptn span{display:none}.sc .ptn[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.sc .cap{grid-row:4;font-size:17px;line-height:1.45;color:var(--mut);min-height:50px;max-width:46ch;margin-bottom:16px}
+.sc .act{grid-row:5;display:flex;align-items:center;gap:22px}
+.prr{display:grid;text-align:left;line-height:1.3;min-height:44px;align-content:center;font-size:17px;font-weight:700;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;transition:text-decoration-color .15s}.prr span{font-weight:500;font-size:15.5px;color:var(--mut)}.prr:hover{text-decoration-color:var(--line2)}
+.sc .pts,.sc .cap{transition:opacity .18s,visibility .18s}.sc .after{grid-column:1;grid-row:3/5;align-self:start;margin-top:18px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .28s var(--out),visibility .28s;background:var(--bg2)}
+.sc.got .pts,.sc.got .cap{opacity:0;visibility:hidden}.sc.got .after{opacity:1;visibility:visible;transform:none}.sc.got .prr{opacity:0;visibility:hidden}.sc .after{margin-bottom:14px;padding:16px 18px 8px}
+.sc .after .link{margin-top:4px}
+.love2 svg,.fbtn .ic{flex:none}.nav a,.love2,.fbtn{white-space:nowrap}
+@media(max-width:1120px){.hdr .in{gap:18px;padding:0 40px}.fbtn kbd{display:none}.fbtn{padding-right:14px}}
+@media(max-width:1180px){.sc{padding-top:76px;padding-bottom:18px}.five{gap:10px}.five a{padding:16px 14px}.five .hd5{gap:10px}.five .pl{width:38px;height:38px}.five b{font-size:17px;letter-spacing:.07em}.five small{font-size:15px}}
+@media(max-height:760px){.sc{padding-top:78px;padding-bottom:16px}.sc .nm{font-size:min(9vw,16vh)}.sc .hh{font-size:19px;margin-top:4px}.sc .pts{margin:10px -16px 8px;gap:0}.sc .ptn{padding:6px 16px}.sc .cap{font-size:15.5px;min-height:46px;margin-bottom:10px}.sc .after{margin-top:10px;padding:10px 16px 2px}.sc .after li{padding:2px 0;font-size:15px}.sc .after .love{margin-top:6px;padding-top:6px}
+.hero{padding:84px 56px 18px}.slog{margin:14px 0 24px}.five a{padding:16px 18px;min-height:112px;gap:10px}.hero .facts{margin-top:12px}}
+/* выбор программы сбоку: одна белая плашка переезжает */
+.rail{position:fixed;z-index:18;right:26px;top:50%;translate:0 -50%;display:grid;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.rail.on{opacity:1;visibility:visible}
+.rail button{position:relative;width:46px;height:46px;display:grid;place-items:center;color:#9c9ca6;transition:color .2s}.rail button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rail button:hover{color:#fff}.rail button[aria-current=true]{color:#09090B}.rail i{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:14px;background:#F4F4F6;transition:transform .26s var(--out)}
+.rail span{position:absolute;right:54px;padding:7px 11px;border-radius:9px;background:#2a2a32;color:#fff;font-size:15px;font-weight:600;line-height:1;opacity:0;translate:4px 0;pointer-events:none;transition:opacity .13s,translate .16s var(--out)}.rail button:is(:hover,:focus-visible) span{opacity:1;translate:0 0}
+.sheet .card{bottom:auto;top:50%;border-bottom:1px solid var(--line2);border-radius:24px;transform:translateY(-50%) scale(.96);opacity:0;transition:transform .16s var(--out),opacity .14s;padding:26px 28px}.sheet.on .card{transform:translateY(-50%);opacity:1;transition:transform .24s var(--out),opacity .18s}
 }
 
-/* Pro — только по нажатию: тихая ссылка и окно поверх страницы */
-.pro-link{align-self:flex-start;font:500 16px/1.4 var(--display);letter-spacing:.02em;color:var(--muted);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px}
-.pro-link:hover{color:var(--fg);text-decoration-color:var(--fg)}
-.pro-tag{font:800 13px/1 var(--display);letter-spacing:.18em;border:1px solid var(--fg);border-radius:999px;padding:6px 10px}
-.pm{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px}
-.pm[hidden]{display:none}
-.pm-back{position:absolute;inset:0;background:rgba(5,5,7,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.pm-box{position:relative;width:min(1280px,100%);max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;background:var(--bg-2);border:1px solid var(--line-2);border-radius:18px;box-shadow:0 40px 120px -40px #000}
-.pm-box:focus{outline:none}
-.pm-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:16px;padding:14px 14px 14px 22px;background:var(--bg-2);border-bottom:1px solid var(--line)}
-.pm-tabs{display:flex;gap:4px;flex-wrap:wrap;flex:1}
-.pm-tabs button{font:600 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:none;border:1px solid transparent;border-radius:999px;padding:10px 14px;cursor:pointer;min-height:40px}
-.pm-tabs button:hover{color:var(--fg)}
-.pm-tabs button[aria-selected="true"]{color:var(--fg);border-color:var(--line-2);background:var(--bg-3)}
-/* «Цены» — отдельно справа, в белой обводке: не программа, а покупка */
-.pm-tabs{align-items:center}
-.pm-sep{margin-left:auto;width:1px;height:22px;background:var(--line-2);margin-right:8px}
-.pm-tabs .pm-price-tab{color:var(--fg);border-color:var(--fg)}
-.pm-tabs .pm-price-tab[aria-selected="true"]{background:var(--fg);color:var(--ink);border-color:var(--fg)}
-@media (max-width:620px){.pm-price-tab span{display:none}.pm-sep{margin-right:2px}}
-.pm-x{width:44px;height:44px;display:grid;place-items:center;background:none;border:1px solid var(--line);border-radius:50%;color:var(--fg);cursor:pointer}
-.pm-x:hover{border-color:var(--fg)}
-.pm-x svg{width:18px;height:18px}
-.pm-view{padding:clamp(20px,3vw,32px)}
-.pm-view:not(.pm-all){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,36px);align-items:start}
-.pm-view[hidden]{display:none}
-.pm-info{display:flex;flex-direction:column;gap:18px}
-.pm-view h2{font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1}
-.pm-feats{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.pm-feats button{width:100%;text-align:left;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid transparent;border-radius:10px;background:none;color:var(--fg);font:inherit;cursor:pointer}
-.pm-feats button:hover{background:var(--bg-3)}
-.pm-feats button[aria-pressed="true"]{border-color:var(--line-2);background:var(--bg-3)}
-.pm-feats b{font:600 17px/1.35 var(--display)}
-.pm-feats span{color:var(--muted);font-size:15px;line-height:1.45}
-.pm-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.pm-price b{font:800 30px/1 var(--display)}
-.pm-price span{color:var(--muted);font-size:16px}
-.pm-note{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
-.pm-note a{color:var(--fg)}
-.pm-shot{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--bg)}
-.pm-shot img{width:100%;height:auto;transition:opacity .2s}
-.pm-all{display:flex;flex-direction:column;gap:24px}
-.buy-lead{margin:0;color:var(--muted);max-width:62ch}
-.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media (max-width:1180px){.prices{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.price{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
-.price b{font:800 32px/1 var(--display)}
-.price .usd{color:var(--muted);font-size:15px}
-.price p{margin:0 0 6px;color:var(--muted);font-size:16px;flex:1}
-.price .btn{justify-content:center;white-space:nowrap;padding-left:12px;padding-right:12px}
-.price.best{border-color:var(--fg);background:var(--bg-3)}
-.how{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:28px;border-top:1px solid var(--line);padding-top:24px}
-.how h3{font-size:20px;font-weight:600}
-.how .steps a,.small a{color:var(--fg)}
-.how .small{grid-column:2;margin:0;color:var(--muted);font-size:15px}
-html.pm-open{overflow:hidden}
-@media (max-width:980px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:820px){
-  .pm{padding:0}
-  .pm-box{max-height:100dvh;height:100dvh;border-radius:0;border:0}
-  .pm-view:not(.pm-all){grid-template-columns:minmax(0,1fr)}
-  .pm-shot{order:-1}
-  .how{grid-template-columns:minmax(0,1fr)}.how .small{grid-column:1}
+/* ===== Телефон ===== */
+@media(max-width:899px){
+.home{min-height:100svh;display:flex;flex-direction:column}
+.tp{width:100%;display:flex;align-items:center;gap:4px;height:54px}.tp .logo{margin-right:auto;padding:12px 0}.tp .logo img{height:20px;width:auto}.tp .pro-pill{margin-left:6px}
+.home h1{font-size:clamp(26px,7.4vw,31px);line-height:1.08;margin:4px 0 14px}
+.tl{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1.25fr 1fr 1fr;gap:8px;min-height:470px;max-height:640px;padding-bottom:8px}
+.t{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:12px 14px 12px;border-radius:20px;background:#0c0c0f;color:#f4f4f6;text-align:left;overflow:hidden;transition:transform .16s var(--out)}
+.t:first-child{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}.t:first-child .lb{align-self:end;grid-column:1;grid-row:1}.t:first-child .dm{grid-column:2;grid-row:1;width:auto;aspect-ratio:1;height:100%}
+.t:active{transform:scale(.98)}
+.t .lb b{display:block;font-weight:800;font-size:21px;line-height:1.15}.t .lb span{display:block;font-size:14px;line-height:1.3;color:#b9b9c2;margin-top:2px}
+.t:first-child .lb b{font-size:32px}.t:first-child .lb span{font-size:16px;max-width:12ch}
+.home .facts{padding:10px 0 4px;text-align:center}
+.more{padding-top:44px}
+.more .foot{margin-top:40px;padding-bottom:30px}.more .foot .wrap{padding:0}
+.det{position:fixed;inset:0;z-index:15;background:#0c0c0f;color:#f4f4f6;overflow:auto;overscroll-behavior:contain;--bg:#0c0c0f}.det[hidden]{display:none}
+.dt{position:sticky;top:0;z-index:12;height:54px;display:flex;align-items:center;gap:4px;padding:0 16px 0 8px;background:#0c0c0f}.dt b{font-weight:800;font-size:21px;margin-right:auto}
+.ds2{position:sticky;top:54px;z-index:10;background:#0c0c0f;padding:4px 16px 8px;height:min(50svh,460px);min-height:290px;display:grid;grid-template-rows:minmax(0,1fr) 22px;gap:4px;border-bottom:1px solid var(--line)}
+.inn{padding:16px 20px 24px}.inn h2{font-size:27px;line-height:1.1;margin-bottom:10px}.inn .pts{display:grid;gap:4px;margin:0 -16px 20px}.inn .facts{text-align:center;margin-top:14px}
+.dk{position:sticky;bottom:0;z-index:11;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:#0c0c0f;border-top:1px solid var(--line)}.dk .cta{width:100%}
+::view-transition-group(card){animation-duration:.38s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+::view-transition-old(card),::view-transition-new(card){height:100%;width:100%;object-fit:cover;object-position:top;overflow:clip;border-radius:20px;animation-duration:.24s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 }
-@media (max-width:520px){.prices{grid-template-columns:minmax(0,1fr)}.pm-top{padding-left:10px;gap:8px}.pm-top .pro-tag{display:none}.pm-tabs{flex-wrap:nowrap;gap:0}.pm-tabs button{font-size:14px;letter-spacing:.04em;padding:10px 8px}}
-@media (prefers-reduced-motion:no-preference){
-  .pm:not([hidden]) .pm-back{animation:pmfade .25s ease both}
-  .pm:not([hidden]) .pm-box{animation:pmup .35s cubic-bezier(.2,.7,.2,1) both}
+
+/* ===== Поиск ===== */
+.find{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:none;color:var(--fg);overflow:hidden}.find::backdrop{background:none}
+.find .veil{position:absolute;inset:0;background:#050507c4;opacity:0;transition:opacity .15s}.find.on .veil{opacity:1}
+.fb{position:absolute;left:50%;top:max(84px,13vh);width:min(640px,calc(100% - 40px));max-height:min(620px,78vh);display:flex;flex-direction:column;overflow:hidden;background:#141418;border:1px solid var(--line2);border-radius:20px;transform:translate(-50%,-10px);opacity:0;transition:transform .15s var(--out),opacity .12s}.find.on .fb{transform:translate(-50%,0);opacity:1}
+.find.now .fb,.find.now .veil{transition:none}
+.fi{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;border-bottom:1px solid var(--line)}.fi>.ic{flex:none;width:23px;height:23px;color:var(--mut)}
+.fi input{flex:1;height:48px;border:0;background:none;color:inherit;font:500 20px/1.2 "Exo 2","Segoe UI",sans-serif;outline:0;padding:0}.fi input::placeholder{color:#8e8e99;opacity:1}
+.fx{flex:none;width:44px;height:44px;display:grid;place-items:center}
+.ft{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 6px}.ft[hidden]{display:none}.ft button{min-height:40px;padding:0 14px;border-radius:11px;background:var(--bg3);font-size:15.5px;font-weight:500;transition:transform .14s var(--out)}.ft button:active{transform:scale(.96)}
+.fm{padding:18px 20px 8px;font-size:16.5px;color:var(--mut)}.fm b{color:var(--fg);user-select:all}
+.find ul{overflow:auto;padding:8px;overscroll-behavior:contain}
+.find li{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:13px;cursor:pointer;min-height:62px}.find li[aria-selected=true]{background:var(--bg3)}
+.find .pl{color:#fff}.find .tx{flex:1;line-height:1.3}.find .tx b{display:block;font-size:17.5px;font-weight:700}.find .tx span{font-size:15px;color:var(--mut)}
+.find mark{background:none;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.find em{display:inline-block;font-style:normal;font-weight:700;font-size:13px;line-height:1;padding:3px 7px;margin-left:4px;border:1.5px solid currentColor;border-radius:99px;color:var(--fg)}
+@media(max-width:899px){
+.find{--bg:#fff;--bg3:#EDEDF0;--line:#DCDCE1;--line2:#A9A9B3;--fg:#09090B;--mut:#55555F}.find .veil{display:none}
+.fb{left:0;top:0;width:100%;height:100%;max-height:none;border:0;border-radius:0;background:#fff;transform:translateY(-10px)}.find.on .fb{transform:none}.fi{padding-left:20px;padding-right:12px}
+.find li[aria-selected=true]{background:none}.find li:active{background:var(--bg3)}
 }
-@keyframes pmfade{from{opacity:0}}
-@keyframes pmup{from{opacity:0;transform:translateY(16px) scale(.985)}}
+</style></head><body>
+<noscript><style>#pc,#ph{display:none!important}.ns{max-width:720px;margin:auto;padding:40px 20px}.ns li{margin:14px 0}</style><div class="ns"><h1>SYRO</h1><p>Маленькие программы для больших целей. Для Windows 10 и 11.</p><ul><li><b>SYRO Halo</b> — Круговое меню по колесу мыши. <a href="/files/SYRO-Halo-Setup.exe" download>Скачать бесплатно</a>. <a href="/buy/halo">Купить Pro</a></li><li><b>SYRO Aurora</b> — Цвет и значок для папок. <a href="/files/SYRO-Aurora-Setup.exe" download>Скачать бесплатно</a>. <a href="/buy/aurora">Купить Pro</a></li><li><b>SYRO Pulsar</b> — Календарь дел. <a href="/files/SYRO-Pulsar-Setup.exe" download>Скачать бесплатно</a>. <a href="/buy/pulsar">Купить Pro</a></li><li><b>SYRO Nova</b> — Просмотр HEIC, TIFF и RAW. <a href="/files/SYRO-Nova-Setup.exe" download>Скачать бесплатно</a>. <a href="/buy/nova">Купить Pro</a></li><li><b>SYRO Vega</b> — Файлы с iPhone на ПК и обратно. <a href="/files/SYRO-Vega-Setup.exe" download>Скачать бесплатно</a>. <a href="/buy/vega">Купить Pro</a></li></ul><p><a href="/support">Поддержать</a> · <a href="/terms.html">Условия покупки</a> · <a href="/privacy.html">Конфиденциальность</a> · hello@syroapps.com</p></div></noscript>
+<div id="pc">
+<header class="hdr" id="top"><div class="in"><a class="logo" href="#top" data-go="top" aria-label="SYRO, на главную"><img src="/s/logo.svg" width="72" height="21" alt="SYRO"></a>
+<nav class="nav flex" style="display:flex" aria-label="Разделы"><a href="#five" data-go="halo">Программы</a><a href="#why" data-go="why">Почему SYRO</a><a href="#faq" data-go="faq">Вопросы</a><span class="bar" aria-hidden="true"></span></nav><a href="/support" class="love2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10z"/></svg>Поддержать</a>
+<button type="button" class="fbtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg>Поиск<kbd>Ctrl K</kbd></button><a class="pro-pill" href="#pro">Pro</a></div></header>
+<main><section class="s hero"><h1 style="line-height:0"><img class="big" src="/s/logo.svg" width="680" height="199" alt="SYRO"></h1><p class="slog">Маленькие программы для больших целей</p><nav class="five" aria-label="Программы"></nav><div class="hbt"><p class="fine facts">Бесплатно, без рекламы и регистрации. Для Windows 10 и 11.</p></div></section>
+<div class="feed"></div>
+<div class="s tail"><section class="why" id="why" aria-label="Почему SYRO"><h2>Каждая программа делает одно дело — и делает его хорошо</h2><div class="w4"><article class="wc" data-w="ad"><div class="wt2"><h3>Без рекламы</h3><p>Никаких баннеров, всплывающих окон и «попробуйте ещё».</p></div><div class="ws" aria-hidden="true"></div></article><article class="wc" data-w="eye"><div class="wt2"><h3>Без слежки</h3><p>Программы не собирают сведения о вас. Настройки и файлы остаются на вашем компьютере.</p></div><div class="ws" aria-hidden="true"></div></article><article class="wc" data-w="one"><div class="wt2"><h3>Одна задача</h3><p>Маленькая программа, которая запускается мгновенно и не мешает работать.</p></div><div class="ws" aria-hidden="true"></div></article><article class="wc" data-w="ru"><div class="wt2"><h3>На русском</h3><p>Интерфейс, подсказки и поддержка — на русском языке.</p></div><div class="ws" aria-hidden="true"></div></article></div></section></div><div class="s tail t2"><section class="faq" id="faq" aria-label="Вопросы"><div class="fql"><h2>Перед установкой</h2><div class="fqs"><div class="fq"><h3><button type="button" aria-expanded="false">Windows пишет «Система Windows защитила ваш компьютер»</button></h3><div class="fa"><div><p>Так Windows встречает новые программы, у которых ещё мало скачиваний. Нажмите «Подробнее», затем «Выполнить в любом случае». Скоро программы SYRO появятся в Microsoft Store, и предупреждение пропадёт.</p></div></div></div><div class="fq"><h3><button type="button" aria-expanded="false">Это бесплатно?</button></h3><div class="fa"><div><p>Да. Главная функция каждой программы бесплатна навсегда — без регистрации, рекламы и ограничений по времени. Pro — дополнительные возможности за разовую оплату: <a href="#buy">что даёт Pro и сколько стоит</a>.</p></div></div></div><div class="fq"><h3><button type="button" aria-expanded="false">На каких системах работает?</button></h3><div class="fa"><div><p>Windows 10 и Windows 11. Права администратора не нужны: программы ставятся только для вашей учётной записи.</p></div></div></div><div class="fq"><h3><button type="button" aria-expanded="false">Как удалить программу?</button></h3><div class="fa"><div><p>Как любую другую: «Параметры» → «Приложения» → выберите программу SYRO → «Удалить».</p></div></div></div><div class="fq"><h3><button type="button" aria-expanded="false">Как перенести Pro на другой компьютер?</button></h3><div class="fa"><div><p>Один ключ работает на 3 компьютерах. Чтобы освободить место, на старом компьютере нажмите плашку PRO → «Ключ и компьютеры…» → «Отвязать этот компьютер». Потеряли ключ — нажмите «Мои ключи» в боте <a href="https://t.me/syroapps_bot" target="_blank" rel="noopener">@syroapps_bot</a> или напишите на <span class="mail">hello@syroapps.com</span>.</p></div></div></div><div class="fq"><h3><button type="button" aria-expanded="false">Нашёл ошибку или есть идея</button></h3><div class="fa"><div><p>Напишите на <span class="mail">hello@syroapps.com</span> — каждое письмо читаем, а лучшие идеи становятся новыми возможностями.</p></div></div></div></div></div><div class="fst dm"></div></section><footer class="foot"></footer></div></main>
+<nav class="rail" aria-label="Выбрать программу"><i aria-hidden="true"></i></nav></div>
 
-/* принципы */
-.why{padding-block:clamp(64px,9vw,112px);border-bottom:1px solid var(--line)}
-.why .wrap{display:flex;flex-direction:column;gap:36px}
-.why h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
-.grid4 div{padding:24px 22px 8px 0;display:flex;flex-direction:column;gap:10px}
-.grid4 div+div{padding-left:22px;border-left:1px solid var(--line)}
-.grid4 h3{font-size:19px;font-weight:600}
-.grid4 p{margin:0;color:var(--muted);font-size:16px}
-@media (max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid4 div:nth-child(3){padding-left:0;border-left:0}}
-@media (max-width:520px){.grid4{grid-template-columns:minmax(0,1fr)}.grid4 div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
-
-/* вопросы */
-.faq{padding-block:clamp(64px,9vw,112px);border-bottom:1px solid var(--line)}
-.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px}
-.faq h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
-details{border-top:1px solid var(--line);padding-block:18px}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font:600 18px/1.4 var(--display);list-style:none;display:flex;justify-content:space-between;gap:20px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-weight:500;color:var(--muted)}
-details[open] summary::after{content:"–"}
-details p{margin:12px 0 0;color:var(--muted);max-width:62ch}
-@media (max-width:820px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
-
-/* подвал */
-footer{padding-block:48px 56px}
-footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-end}
-footer .logo svg{height:28px;width:auto}
-footer .cols{display:flex;gap:40px;flex-wrap:wrap}
-footer .cols div{display:flex;flex-direction:column;gap:8px;font-size:16px}
-footer .cols a{color:var(--muted);text-decoration:none}
-footer .cols a:hover{color:var(--fg)}
-.mail{user-select:all;color:var(--fg)}
-.copy{color:var(--muted);font-size:15px;width:100%}
-
-/* движение: только если человек не просил его убрать */
-[data-main]{transition:opacity .25s}
-.btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .2s,border-color .2s}
-.btn:hover{transform:translateY(-2px)}
-@keyframes up{from{opacity:0;transform:translateY(20px)}}
-@keyframes drift{from{transform:translate(-50%,-50%) rotate(-13deg)}to{transform:translate(-50%,-50%) rotate(-8deg)}}
-@media (prefers-reduced-motion:no-preference){
-  .orbit svg{animation:drift 38s ease-in-out infinite alternate}
-  .hero .wrap>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
-  .hero .wrap>:nth-child(2){animation-delay:.08s}
-  .hero .wrap>:nth-child(3){animation-delay:.18s}
-  .hero .wrap>:nth-child(4){animation-delay:.26s}
-  .hero .wrap>:nth-child(5){animation-delay:.34s}
-  .js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-  .js .rv.in{opacity:1;transform:none}
-  .app.enter .text>*,.app.enter .gallery{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
-  .app.enter .text>:nth-child(2){animation-delay:.04s}
-  .app.enter .text>:nth-child(3){animation-delay:.08s}
-  .app.enter .text>:nth-child(4){animation-delay:.12s}
-  .app.enter .text>:nth-child(5){animation-delay:.16s}
-  .app.enter .text>:nth-child(6){animation-delay:.2s}
-  .app.enter .gallery{animation-delay:.1s}
-}
-/* соцсети на первом экране (вариант А, 10.12.2026) */
-.soc{display:flex;gap:10px;align-items:center}.soc a{width:48px;height:48px;border:1px solid var(--line-2);border-radius:14px;display:grid;place-items:center;color:var(--fg);transition:background .15s,border-color .15s}.soc a:hover{background:var(--bg-3);border-color:var(--fg)}
-.top nav a.nav-love{display:inline-flex;align-items:center;gap:6px;color:var(--fg)}
-</style>
-</head>
-<body>
-<script>document.documentElement.classList.add('js')</script>
-
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="SYRO — на главную"><svg viewBox="-24 -764 2863 838" fill="currentColor" aria-hidden="true"><path transform="scale(1,-1)" d="M1674.0 700.0Q1609.0 700.0 1562.5 699.5Q1516.0 699.0 1477.0 697.0Q1438.0 695.0 1394.0 690.0V0.0H1578.0V261.0Q1616.0 261.0 1665.0 260.0Q1694.0 260.0 1709.0 249.5Q1724.0 239.0 1731.0 207.0L1780.0 0.0H1977.0L1920.0 213.0Q1912.0 252.0 1893.5 274.5Q1875.0 297.0 1853.5 307.0Q1832.0 317.0 1813.0 319.0V325.0Q1865.0 331.0 1895.0 353.5Q1925.0 376.0 1937.5 412.0Q1950.0 448.0 1950.0 492.0Q1950.0 573.0 1921.5 617.5Q1893.0 662.0 1832.0 681.0Q1771.0 700.0 1674.0 700.0ZM2406.0 704.0Q2321.0 704.0 2261.5 687.0Q2202.0 670.0 2165.0 629.5Q2128.0 589.0 2112.0 520.0Q2096.0 451.0 2096.0 345.0Q2096.0 280.7974853515625 2101.98193359375 229.86752319335938L2097.107666015625 230.6511688232422L2091.754638671875 231.7115936279297L2086.784423828125 232.9100341796875L2082.203125 234.2450408935547L2078.016357421875 235.71498107910156L2074.229248046875 237.3180694580078L2070.84619140625 239.05235290527344L2067.87158203125 240.9157257080078L2065.308837890625 242.90589904785156L2063.161376953125 245.0204620361328L2061.431396484375 247.2568359375L2060.121337890625 249.61228942871094L2059.232666015625 252.08396911621094L2058.766357421875 254.66883850097656L2058.72314453125 257.36376953125L2059.103271484375 260.16546630859375L2059.90576171875 263.0705261230469L2061.130126953125 266.0754089355469L2062.7744140625 269.17645263671875L2064.837158203125 272.369873046875L2067.315185546875 275.6517639160156L2070.2060546875 279.0181579589844L2073.506103515625 282.4649353027344L2077.211181640625 285.9879150390625L2081.31689453125 289.5827941894531L2085.818115234375 293.24517822265625L2090.70947265625 296.9706115722656L2095.98486328125 300.75457763671875L2096.38427734375 301.0256652832031L2095.709228515625 307.3697509765625L2094.760009765625 319.8876647949219L2094.52978515625 324.9583435058594L2089.7763671875 321.72869873046875L2083.07861328125 316.9443054199219L2076.774169921875 312.194091796875L2070.870849609375 307.4838562011719L2065.375732421875 302.8193359375L2060.2958984375 298.2062072753906L2055.636962890625 293.65008544921875L2051.405029296875 289.1565246582031L2047.6051025390625 284.7309875488281L2044.2418212890625 280.37890625L2041.3192138671875 276.10552978515625L2038.841064453125 271.9161071777344L2036.81005859375 267.8157043457031L2035.22900390625 263.8093566894531L2034.099609375 259.90191650390625L2033.42333984375 256.0981750488281L2033.200927734375 252.40274047851562L2033.4327392578125 248.8201141357422L2034.1185302734375 245.3546600341797L2035.2574462890625 242.0106201171875L2036.847900390625 238.7920684814453L2038.88818359375 235.70289611816406L2041.375732421875 232.74688720703125L2044.3076171875 229.92764282226562L2047.6800537109375 227.24859619140625L2051.489013671875 224.71302795410156L2055.72998046875 222.32398986816406L2060.397705078125 220.0844268798828L2065.486328125 217.99703979492188L2070.989990234375 216.06439208984375L2076.90185546875 214.28883361816406L2083.214599609375 212.6725311279297L2089.92041015625 211.2174530029297L2097.011474609375 209.92535400390625L2104.47900390625 208.79783630371094L2104.803955078125 208.75794982910156Q2107.86865234375 188.445556640625 2112.0 170.5Q2128.0 101.0 2165.0 60.5Q2202.0 20.0 2261.5 3.0Q2321.0 -14.0 2406.0 -14.0Q2492.0 -14.0 2551.0 3.0Q2610.0 20.0 2647.0 60.5Q2684.0 101.0 2700.0 170.5Q2716.0 240.0 2716.0 345.0Q2716.0 354.6300964355469 2715.867919921875 363.9529113769531L2715.140380859375 363.4585876464844L2707.6806640625 358.62335205078125L2699.853271484375 353.7715148925781L2691.66796875 348.9090270996094L2683.134765625 344.041748046875L2674.263671875 339.1756286621094L2665.065673828125 334.3166198730469L2655.55224609375 329.47064208984375L2645.73486328125 324.6435546875L2635.625 319.84130859375L2625.23583984375 315.0696716308594L2614.5791015625 310.33453369140625L2603.668701171875 305.6416015625L2592.51708984375 300.99664306640625L2581.138671875 296.4052734375L2569.54638671875 291.8731384277344L2557.755126953125 287.40570068359375L2545.779052734375 283.0084533691406L2533.632568359375 278.68670654296875L2521.33056640625 274.4457702636719L2515.891845703125 272.6296081542969Q2513.52490234375 236.85952758789062 2508.5 212.0Q2499.0 165.0 2474.5 147.0Q2450.0 129.0 2406.0 129.0Q2362.0 129.0 2337.5 147.0Q2313.0 165.0 2303.0 212.0Q2302.28125 215.3780059814453 2301.6142578125 218.95779418945312L2290.927978515625 217.217529296875L2278.623046875 215.34646606445312L2266.47314453125 213.63336181640625L2254.4931640625 212.08030700683594L2242.69775390625 210.68919372558594L2231.1015625 209.4617156982422L2219.71826171875 208.3993682861328L2208.561767578125 207.50344848632812L2197.64599609375 206.77505493164062L2186.984130859375 206.21505737304688L2176.589111328125 205.82415771484375L2166.473388671875 205.60281372070312L2156.649658203125 205.5513153076172L2147.1298828125 205.66970825195312L2137.92529296875 205.9578399658203L2129.04736328125 206.41539001464844L2120.5068359375 207.04177856445312L2117.760986328125 207.3080291748047L2116.71875 210.14163208007812L2112.81591796875 221.87274169921875L2110.7578125 228.76910400390625L2115.396484375 228.3101348876953L2122.211181640625 227.8130340576172L2129.37158203125 227.4586944580078L2136.869140625 227.24757385253906L2144.6943359375 227.17991638183594L2152.838134765625 227.25579833984375L2161.29052734375 227.4751434326172L2170.040771484375 227.83766174316406L2179.07861328125 228.34292602539062L2188.392822265625 228.99032592773438L2197.97216796875 229.77906799316406L2207.80517578125 230.7081756591797L2217.87939453125 231.77655029296875L2228.182861328125 232.98284912109375L2238.703125 234.3256378173828L2249.427001953125 235.80325317382812L2260.341796875 237.41392517089844L2271.43408203125 239.15565490722656L2282.690185546875 241.02635192871094L2294.0966796875 243.0237274169922L2297.8984375 243.7225341796875Q2293.0 284.8091125488281 2293.0 345.0Q2293.0 431.0 2303.0 478.0Q2313.0 525.0 2337.5 543.0Q2362.0 561.0 2406.0 561.0Q2450.0 561.0 2474.5 543.0Q2499.0 525.0 2508.5 478.0Q2518.0 431.0 2518.0 345.0Q2518.0 320.97406005859375 2517.258544921875 299.9920959472656L2520.241455078125 300.97308349609375L2531.618408203125 304.8138732910156L2542.84228515625 308.7036437988281L2553.8994140625 312.63763427734375L2564.776123046875 316.611083984375L2575.459716796875 320.61907958984375L2585.936767578125 324.65679931640625L2596.1943359375 328.71929931640625L2606.220458984375 332.8016357421875L2616.002685546875 336.8988342285156L2625.52880859375 341.0058898925781L2634.78759765625 345.1178283691406L2643.767822265625 349.2296142578125L2652.458251953125 353.33624267578125L2660.84814453125 357.4327392578125L2668.927734375 361.5140686035156L2676.68701171875 365.5752868652344L2684.11669921875 369.6114196777344L2691.207275390625 373.6175842285156L2697.950439453125 377.5888671875L2704.337890625 381.5204772949219L2710.36181640625 385.4075622558594L2715.26513671875 388.73626708984375Q2713.9169921875 427.2868347167969 2710.096923828125 460.11981201171875L2714.892333984375 459.34881591796875L2720.24560546875 458.2884216308594L2725.215576171875 457.0899658203125L2729.796875 455.7549743652344L2733.983642578125 454.2850341796875L2737.77099609375 452.6819152832031L2741.15380859375 450.9476318359375L2744.12841796875 449.08428955078125L2746.691162109375 447.0941162109375L2748.838623046875 444.97955322265625L2750.568603515625 442.7431640625L2751.878662109375 440.3876953125L2752.767333984375 437.9160461425781L2753.233642578125 435.3311462402344L2753.27685546875 432.63623046875L2752.896728515625 429.83453369140625L2752.09423828125 426.9294738769531L2750.869873046875 423.9245910644531L2749.2255859375 420.82354736328125L2747.1630859375 417.630126953125L2744.6845703125 414.3482360839844L2741.7939453125 410.9818420410156L2738.493896484375 407.5350646972656L2734.788818359375 404.0120849609375L2730.68310546875 400.4172058105469L2726.181884765625 396.75482177734375L2721.29052734375 393.0293884277344L2716.01513671875 389.24542236328125L2715.61572265625 388.97430419921875L2716.290771484375 382.6302490234375L2717.239990234375 370.1123352050781L2717.47021484375 365.0416564941406L2722.2236328125 368.27130126953125L2728.92138671875 373.0556945800781L2735.225830078125 377.805908203125L2741.129150390625 382.5161437988281L2746.6240234375 387.1806640625L2751.7041015625 391.7937927246094L2756.363037109375 396.34991455078125L2760.594970703125 400.8434753417969L2764.39501953125 405.2690124511719L2767.75830078125 409.62109375L2770.6806640625 413.89447021484375L2773.158935546875 418.0838928222656L2775.18994140625 422.1842956542969L2776.77099609375 426.1906433105469L2777.900390625 430.09808349609375L2778.57666015625 433.9018249511719L2778.799072265625 437.5972595214844L2778.567138671875 441.1799011230469L2777.88134765625 444.64532470703125L2776.74267578125 447.9893798828125L2775.152099609375 451.20794677734375L2773.11181640625 454.297119140625L2770.624267578125 457.25311279296875L2767.6923828125 460.0723571777344L2764.320068359375 462.75140380859375L2760.510986328125 465.2869873046875L2756.27001953125 467.676025390625L2751.602294921875 469.91558837890625L2746.513671875 472.0029602050781L2741.010009765625 473.93560791015625L2735.09814453125 475.7111511230469L2728.785400390625 477.32745361328125L2722.07958984375 478.7825622558594L2714.98828125 480.07464599609375L2707.52099609375 481.2021789550781L2707.296875 481.22967529296875Q2704.19970703125 501.88916015625 2700.0 520.0Q2684.0 589.0 2647.0 629.5Q2610.0 670.0 2551.0 687.0Q2492.0 704.0 2406.0 704.0ZM306.0 704.0Q233.0 704.0 181.0 694.5Q129.0 685.0 97.5 663.0Q66.0 641.0 51.0 603.0Q36.0 565.0 36.0 505.0Q36.0 429.0 70.0 382.0Q104.0 335.0 186.0 301.0L324.0 246.0Q345.0 239.0 357.5 232.0Q370.0 225.0 375.0 215.0Q380.0 205.0 380.0 188.0Q380.0 170.0 373.0 160.5Q366.0 151.0 348.0 147.5Q330.0 144.0 296.0 144.0Q276.0 144.0 241.5 144.5Q207.0 145.0 160.5 146.5Q114.0 148.0 54.0 149.0L43.0 17.0Q128.0 -4.0 195.5 -9.0Q263.0 -14.0 298.0 -14.0Q374.0 -14.0 425.5 -3.0Q477.0 8.0 508.5 31.0Q540.0 54.0 554.0 94.0Q568.0 134.0 568.0 192.0Q568.0 269.0 534.5 317.5Q501.0 366.0 417.0 399.0L288.0 447.0Q251.0 460.0 236.5 472.5Q222.0 485.0 222.0 509.0Q222.0 524.0 226.0 532.5Q230.0 541.0 239.5 545.5Q249.0 550.0 264.5 551.5Q280.0 553.0 303.0 553.0Q364.0 553.0 427.5 552.0Q491.0 551.0 535.0 550.0L547.0 672.0Q487.0 691.0 423.0 697.0Q359.0 703.0 306.0 704.0ZM1291.0 690.0H1097.0L998.0 457.0Q990.0 436.0 984.5 411.0Q979.0 386.0 975.0 364.0H963.0Q958.0 386.0 953.5 410.5Q949.0 435.0 940.0 456.0L840.0 690.0H646.0L875.0 220.0V0.0H1063.0V222.0ZM1578.0 396.0V564.0H1670.0Q1706.0 564.0 1725.5 557.0Q1745.0 550.0 1753.0 532.0Q1761.0 514.0 1761.0 480.0Q1761.0 447.0 1753.0 428.5Q1745.0 410.0 1725.5 403.0Q1706.0 396.0 1670.0 396.0Z"/></svg></a>
-    <nav aria-label="Разделы">
-      <a href="#programs">Программы</a>
-      <a href="#pro">Pro-функции</a>
-      <a href="#why">Почему SYRO</a>
-      <a href="#faq">Вопросы</a>
-      <a href="/support" class="nav-love"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10z"/></svg>Поддержать</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-  <section class="hero">
-    <div class="orbit" aria-hidden="true">
-      <svg viewBox="0 0 1500 520" fill="none">
-        <defs>
-          <radialGradient id="glow"><stop offset="0" stop-color="#F4F4F6" stop-opacity=".55"/><stop offset="1" stop-color="#F4F4F6" stop-opacity="0"/></radialGradient>
-          <path id="orb1" d="M1490,260 A740,210 0 1,0 10,260 A740,210 0 1,0 1490,260"/>
-          <path id="orb2" d="M190,260 A560,150 0 1,0 1310,260 A560,150 0 1,0 190,260"/>
-        </defs>
-        <ellipse cx="750" cy="260" rx="740" ry="210" stroke="#F4F4F6" stroke-opacity=".22" stroke-width="1.2"/>
-        <ellipse cx="750" cy="260" rx="560" ry="150" stroke="#F4F4F6" stroke-opacity=".10" stroke-width="1"/>
-        <g fill="#F4F4F6">
-          <circle r="2.9" opacity=".42"><animateMotion dur="56s" begin="-13.75s" repeatCount="indefinite"><mpath href="#orb1"/></animateMotion></circle>
-          <circle r="2.6" opacity=".34"><animateMotion dur="56s" begin="-13.5s" repeatCount="indefinite"><mpath href="#orb1"/></animateMotion></circle>
-          <circle r="2.3" opacity=".27"><animateMotion dur="56s" begin="-13.25s" repeatCount="indefinite"><mpath href="#orb1"/></animateMotion></circle>
-          <circle r="2" opacity=".2"><animateMotion dur="56s" begin="-13s" repeatCount="indefinite"><mpath href="#orb1"/></animateMotion></circle>
-          <circle r="1.7" opacity=".14"><animateMotion dur="56s" begin="-12.75s" repeatCount="indefinite"><mpath href="#orb1"/></animateMotion></circle>
-          <circle r="1.4" opacity=".09"><animateMotion dur="56s" begin="-12.5s" repeatCount="indefinite"><mpath href="#orb1"/></animateMotion></circle>
-          <g><circle r="18" fill="url(#glow)"/><circle r="3.5"/><animateMotion dur="56s" begin="-14s" repeatCount="indefinite"><mpath href="#orb1"/></animateMotion></g>
-          <circle r="2" opacity=".55"><animateMotion dur="90s" begin="-40s" repeatCount="indefinite"><mpath href="#orb2"/></animateMotion></circle>
-        </g>
-      </svg>
-    </div>
-    <div class="wrap">
-      <span class="label">Программы для Windows</span>
-      <h1 style="margin:0"><span class="mark" role="img" aria-label="SYRO"><svg viewBox="-24 -764 2863 838" fill="currentColor" aria-hidden="true" class="mark"><path transform="scale(1,-1)" d="M1674.0 700.0Q1609.0 700.0 1562.5 699.5Q1516.0 699.0 1477.0 697.0Q1438.0 695.0 1394.0 690.0V0.0H1578.0V261.0Q1616.0 261.0 1665.0 260.0Q1694.0 260.0 1709.0 249.5Q1724.0 239.0 1731.0 207.0L1780.0 0.0H1977.0L1920.0 213.0Q1912.0 252.0 1893.5 274.5Q1875.0 297.0 1853.5 307.0Q1832.0 317.0 1813.0 319.0V325.0Q1865.0 331.0 1895.0 353.5Q1925.0 376.0 1937.5 412.0Q1950.0 448.0 1950.0 492.0Q1950.0 573.0 1921.5 617.5Q1893.0 662.0 1832.0 681.0Q1771.0 700.0 1674.0 700.0ZM2406.0 704.0Q2321.0 704.0 2261.5 687.0Q2202.0 670.0 2165.0 629.5Q2128.0 589.0 2112.0 520.0Q2096.0 451.0 2096.0 345.0Q2096.0 280.7974853515625 2101.98193359375 229.86752319335938L2097.107666015625 230.6511688232422L2091.754638671875 231.7115936279297L2086.784423828125 232.9100341796875L2082.203125 234.2450408935547L2078.016357421875 235.71498107910156L2074.229248046875 237.3180694580078L2070.84619140625 239.05235290527344L2067.87158203125 240.9157257080078L2065.308837890625 242.90589904785156L2063.161376953125 245.0204620361328L2061.431396484375 247.2568359375L2060.121337890625 249.61228942871094L2059.232666015625 252.08396911621094L2058.766357421875 254.66883850097656L2058.72314453125 257.36376953125L2059.103271484375 260.16546630859375L2059.90576171875 263.0705261230469L2061.130126953125 266.0754089355469L2062.7744140625 269.17645263671875L2064.837158203125 272.369873046875L2067.315185546875 275.6517639160156L2070.2060546875 279.0181579589844L2073.506103515625 282.4649353027344L2077.211181640625 285.9879150390625L2081.31689453125 289.5827941894531L2085.818115234375 293.24517822265625L2090.70947265625 296.9706115722656L2095.98486328125 300.75457763671875L2096.38427734375 301.0256652832031L2095.709228515625 307.3697509765625L2094.760009765625 319.8876647949219L2094.52978515625 324.9583435058594L2089.7763671875 321.72869873046875L2083.07861328125 316.9443054199219L2076.774169921875 312.194091796875L2070.870849609375 307.4838562011719L2065.375732421875 302.8193359375L2060.2958984375 298.2062072753906L2055.636962890625 293.65008544921875L2051.405029296875 289.1565246582031L2047.6051025390625 284.7309875488281L2044.2418212890625 280.37890625L2041.3192138671875 276.10552978515625L2038.841064453125 271.9161071777344L2036.81005859375 267.8157043457031L2035.22900390625 263.8093566894531L2034.099609375 259.90191650390625L2033.42333984375 256.0981750488281L2033.200927734375 252.40274047851562L2033.4327392578125 248.8201141357422L2034.1185302734375 245.3546600341797L2035.2574462890625 242.0106201171875L2036.847900390625 238.7920684814453L2038.88818359375 235.70289611816406L2041.375732421875 232.74688720703125L2044.3076171875 229.92764282226562L2047.6800537109375 227.24859619140625L2051.489013671875 224.71302795410156L2055.72998046875 222.32398986816406L2060.397705078125 220.0844268798828L2065.486328125 217.99703979492188L2070.989990234375 216.06439208984375L2076.90185546875 214.28883361816406L2083.214599609375 212.6725311279297L2089.92041015625 211.2174530029297L2097.011474609375 209.92535400390625L2104.47900390625 208.79783630371094L2104.803955078125 208.75794982910156Q2107.86865234375 188.445556640625 2112.0 170.5Q2128.0 101.0 2165.0 60.5Q2202.0 20.0 2261.5 3.0Q2321.0 -14.0 2406.0 -14.0Q2492.0 -14.0 2551.0 3.0Q2610.0 20.0 2647.0 60.5Q2684.0 101.0 2700.0 170.5Q2716.0 240.0 2716.0 345.0Q2716.0 354.6300964355469 2715.867919921875 363.9529113769531L2715.140380859375 363.4585876464844L2707.6806640625 358.62335205078125L2699.853271484375 353.7715148925781L2691.66796875 348.9090270996094L2683.134765625 344.041748046875L2674.263671875 339.1756286621094L2665.065673828125 334.3166198730469L2655.55224609375 329.47064208984375L2645.73486328125 324.6435546875L2635.625 319.84130859375L2625.23583984375 315.0696716308594L2614.5791015625 310.33453369140625L2603.668701171875 305.6416015625L2592.51708984375 300.99664306640625L2581.138671875 296.4052734375L2569.54638671875 291.8731384277344L2557.755126953125 287.40570068359375L2545.779052734375 283.0084533691406L2533.632568359375 278.68670654296875L2521.33056640625 274.4457702636719L2515.891845703125 272.6296081542969Q2513.52490234375 236.85952758789062 2508.5 212.0Q2499.0 165.0 2474.5 147.0Q2450.0 129.0 2406.0 129.0Q2362.0 129.0 2337.5 147.0Q2313.0 165.0 2303.0 212.0Q2302.28125 215.3780059814453 2301.6142578125 218.95779418945312L2290.927978515625 217.217529296875L2278.623046875 215.34646606445312L2266.47314453125 213.63336181640625L2254.4931640625 212.08030700683594L2242.69775390625 210.68919372558594L2231.1015625 209.4617156982422L2219.71826171875 208.3993682861328L2208.561767578125 207.50344848632812L2197.64599609375 206.77505493164062L2186.984130859375 206.21505737304688L2176.589111328125 205.82415771484375L2166.473388671875 205.60281372070312L2156.649658203125 205.5513153076172L2147.1298828125 205.66970825195312L2137.92529296875 205.9578399658203L2129.04736328125 206.41539001464844L2120.5068359375 207.04177856445312L2117.760986328125 207.3080291748047L2116.71875 210.14163208007812L2112.81591796875 221.87274169921875L2110.7578125 228.76910400390625L2115.396484375 228.3101348876953L2122.211181640625 227.8130340576172L2129.37158203125 227.4586944580078L2136.869140625 227.24757385253906L2144.6943359375 227.17991638183594L2152.838134765625 227.25579833984375L2161.29052734375 227.4751434326172L2170.040771484375 227.83766174316406L2179.07861328125 228.34292602539062L2188.392822265625 228.99032592773438L2197.97216796875 229.77906799316406L2207.80517578125 230.7081756591797L2217.87939453125 231.77655029296875L2228.182861328125 232.98284912109375L2238.703125 234.3256378173828L2249.427001953125 235.80325317382812L2260.341796875 237.41392517089844L2271.43408203125 239.15565490722656L2282.690185546875 241.02635192871094L2294.0966796875 243.0237274169922L2297.8984375 243.7225341796875Q2293.0 284.8091125488281 2293.0 345.0Q2293.0 431.0 2303.0 478.0Q2313.0 525.0 2337.5 543.0Q2362.0 561.0 2406.0 561.0Q2450.0 561.0 2474.5 543.0Q2499.0 525.0 2508.5 478.0Q2518.0 431.0 2518.0 345.0Q2518.0 320.97406005859375 2517.258544921875 299.9920959472656L2520.241455078125 300.97308349609375L2531.618408203125 304.8138732910156L2542.84228515625 308.7036437988281L2553.8994140625 312.63763427734375L2564.776123046875 316.611083984375L2575.459716796875 320.61907958984375L2585.936767578125 324.65679931640625L2596.1943359375 328.71929931640625L2606.220458984375 332.8016357421875L2616.002685546875 336.8988342285156L2625.52880859375 341.0058898925781L2634.78759765625 345.1178283691406L2643.767822265625 349.2296142578125L2652.458251953125 353.33624267578125L2660.84814453125 357.4327392578125L2668.927734375 361.5140686035156L2676.68701171875 365.5752868652344L2684.11669921875 369.6114196777344L2691.207275390625 373.6175842285156L2697.950439453125 377.5888671875L2704.337890625 381.5204772949219L2710.36181640625 385.4075622558594L2715.26513671875 388.73626708984375Q2713.9169921875 427.2868347167969 2710.096923828125 460.11981201171875L2714.892333984375 459.34881591796875L2720.24560546875 458.2884216308594L2725.215576171875 457.0899658203125L2729.796875 455.7549743652344L2733.983642578125 454.2850341796875L2737.77099609375 452.6819152832031L2741.15380859375 450.9476318359375L2744.12841796875 449.08428955078125L2746.691162109375 447.0941162109375L2748.838623046875 444.97955322265625L2750.568603515625 442.7431640625L2751.878662109375 440.3876953125L2752.767333984375 437.9160461425781L2753.233642578125 435.3311462402344L2753.27685546875 432.63623046875L2752.896728515625 429.83453369140625L2752.09423828125 426.9294738769531L2750.869873046875 423.9245910644531L2749.2255859375 420.82354736328125L2747.1630859375 417.630126953125L2744.6845703125 414.3482360839844L2741.7939453125 410.9818420410156L2738.493896484375 407.5350646972656L2734.788818359375 404.0120849609375L2730.68310546875 400.4172058105469L2726.181884765625 396.75482177734375L2721.29052734375 393.0293884277344L2716.01513671875 389.24542236328125L2715.61572265625 388.97430419921875L2716.290771484375 382.6302490234375L2717.239990234375 370.1123352050781L2717.47021484375 365.0416564941406L2722.2236328125 368.27130126953125L2728.92138671875 373.0556945800781L2735.225830078125 377.805908203125L2741.129150390625 382.5161437988281L2746.6240234375 387.1806640625L2751.7041015625 391.7937927246094L2756.363037109375 396.34991455078125L2760.594970703125 400.8434753417969L2764.39501953125 405.2690124511719L2767.75830078125 409.62109375L2770.6806640625 413.89447021484375L2773.158935546875 418.0838928222656L2775.18994140625 422.1842956542969L2776.77099609375 426.1906433105469L2777.900390625 430.09808349609375L2778.57666015625 433.9018249511719L2778.799072265625 437.5972595214844L2778.567138671875 441.1799011230469L2777.88134765625 444.64532470703125L2776.74267578125 447.9893798828125L2775.152099609375 451.20794677734375L2773.11181640625 454.297119140625L2770.624267578125 457.25311279296875L2767.6923828125 460.0723571777344L2764.320068359375 462.75140380859375L2760.510986328125 465.2869873046875L2756.27001953125 467.676025390625L2751.602294921875 469.91558837890625L2746.513671875 472.0029602050781L2741.010009765625 473.93560791015625L2735.09814453125 475.7111511230469L2728.785400390625 477.32745361328125L2722.07958984375 478.7825622558594L2714.98828125 480.07464599609375L2707.52099609375 481.2021789550781L2707.296875 481.22967529296875Q2704.19970703125 501.88916015625 2700.0 520.0Q2684.0 589.0 2647.0 629.5Q2610.0 670.0 2551.0 687.0Q2492.0 704.0 2406.0 704.0ZM306.0 704.0Q233.0 704.0 181.0 694.5Q129.0 685.0 97.5 663.0Q66.0 641.0 51.0 603.0Q36.0 565.0 36.0 505.0Q36.0 429.0 70.0 382.0Q104.0 335.0 186.0 301.0L324.0 246.0Q345.0 239.0 357.5 232.0Q370.0 225.0 375.0 215.0Q380.0 205.0 380.0 188.0Q380.0 170.0 373.0 160.5Q366.0 151.0 348.0 147.5Q330.0 144.0 296.0 144.0Q276.0 144.0 241.5 144.5Q207.0 145.0 160.5 146.5Q114.0 148.0 54.0 149.0L43.0 17.0Q128.0 -4.0 195.5 -9.0Q263.0 -14.0 298.0 -14.0Q374.0 -14.0 425.5 -3.0Q477.0 8.0 508.5 31.0Q540.0 54.0 554.0 94.0Q568.0 134.0 568.0 192.0Q568.0 269.0 534.5 317.5Q501.0 366.0 417.0 399.0L288.0 447.0Q251.0 460.0 236.5 472.5Q222.0 485.0 222.0 509.0Q222.0 524.0 226.0 532.5Q230.0 541.0 239.5 545.5Q249.0 550.0 264.5 551.5Q280.0 553.0 303.0 553.0Q364.0 553.0 427.5 552.0Q491.0 551.0 535.0 550.0L547.0 672.0Q487.0 691.0 423.0 697.0Q359.0 703.0 306.0 704.0ZM1291.0 690.0H1097.0L998.0 457.0Q990.0 436.0 984.5 411.0Q979.0 386.0 975.0 364.0H963.0Q958.0 386.0 953.5 410.5Q949.0 435.0 940.0 456.0L840.0 690.0H646.0L875.0 220.0V0.0H1063.0V222.0ZM1578.0 396.0V564.0H1670.0Q1706.0 564.0 1725.5 557.0Q1745.0 550.0 1753.0 532.0Q1761.0 514.0 1761.0 480.0Q1761.0 447.0 1753.0 428.5Q1745.0 410.0 1725.5 403.0Q1706.0 396.0 1670.0 396.0Z"/></svg></span></h1>
-      <p class="lead">Маленькие программы для больших целей</p>
-      <div class="row">
-        <a class="btn primary" href="#programs">Выбрать программу</a><div class="soc"><a target="_blank" rel="noopener" href="https://www.youtube.com/@syroapps" aria-label="SYRO в YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a target="_blank" rel="noopener" href="https://www.instagram.com/syro.apps/" aria-label="SYRO в Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a target="_blank" rel="noopener" href="https://www.tiktok.com/@syro.apps" aria-label="SYRO в TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a target="_blank" rel="noopener" href="https://t.me/syroapps" aria-label="SYRO в Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></div>
-      </div>
-      <div class="meta">
-        <span class="chip">Windows 10 и 11</span>
-        <span class="chip">Бесплатно</span>
-        <span class="chip">Без рекламы</span>
-        <span class="chip">На русском</span>
-      </div>
-    </div>
-  </section>
-
-  <nav class="lineup" id="programs" aria-label="Программы SYRO">
-    <div class="wrap">
-      <span class="label rv">Выберите программу</span>
-      <div class="tabs rv" style="--d:.08s">
-        <a href="#halo"><span class="tab-head"><span class="pl pl-tab"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.43 4.53A7.9 7.9 0 0 1 14.57 4.53M17.18 6.04A7.9 7.9 0 0 1 19.75 10.49M19.75 13.51A7.9 7.9 0 0 1 17.18 17.96M14.57 19.47A7.9 7.9 0 0 1 9.43 19.47M6.82 17.96A7.9 7.9 0 0 1 4.25 13.51M4.25 10.49A7.9 7.9 0 0 1 6.82 6.04" stroke-width="2.15"/></svg></span><b>HALO</b></span><span>Круговое меню по колесу мыши</span></a>
-        <a href="#aurora"><span class="tab-head"><span class="pl pl-tab"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.2a1.6 1.6 0 0 1 1.6-1.6h4.2l2 2.1h7.6a1.6 1.6 0 0 1 1.6 1.6v8.3a1.6 1.6 0 0 1-1.6 1.6H5.1a1.6 1.6 0 0 1-1.6-1.6Z"/><path d="M7.2 14.6c1.6-2 3.2-2 4.8 0s3.2 2 4.8 0"/></svg></span><b>AURORA</b></span><span>Цвет и значок для папок</span></a>
-        <a href="#pulsar"><span class="tab-head"><span class="pl pl-tab"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="#fff" stroke="none"/><circle cx="12" cy="12" r="5.2"/><path d="M16.24 5.94L18.19 3.15M7.76 18.06L5.81 20.85"/></svg></span><b>PULSAR</b></span><span>Календарь дел</span></a>
-        <a href="#nova"><span class="tab-head"><span class="pl pl-tab"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2C12.8 8.6 15.4 11.2 20.8 12 15.4 12.8 12.8 15.4 12 20.8 11.2 15.4 8.6 12.8 3.2 12 8.6 11.2 11.2 8.6 12 3.2Z"/></svg></span><b>NOVA</b></span><span>Просмотр HEIC, TIFF и RAW</span></a>
-        <a href="#vega"><span class="tab-head"><span class="pl pl-tab"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 16.4V7.8M8.6 11.2 12 7.8l3.4 3.4"/></svg></span><b>VEGA</b></span><span>Файлы с iPhone на ПК и обратно</span></a>
-      </div>
-    </div>
-  </nav>
-
-  <section class="app" id="halo" aria-labelledby="halo-h">
-    <div class="wrap">
-      <div class="text">
-        <div class="name"><span class="pl pl-name"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.43 4.53A7.9 7.9 0 0 1 14.57 4.53M17.18 6.04A7.9 7.9 0 0 1 19.75 10.49M19.75 13.51A7.9 7.9 0 0 1 17.18 17.96M14.57 19.47A7.9 7.9 0 0 1 9.43 19.47M6.82 17.96A7.9 7.9 0 0 1 4.25 13.51M4.25 10.49A7.9 7.9 0 0 1 6.82 6.04" stroke-width="2.15"/></svg></span>SYRO<i></i><em>HALO</em></div>
-        <h2 id="halo-h">Всё нужное — в одном круге вокруг курсора</h2>
-        <p class="sky">Гало — светящееся кольцо вокруг Солнца или Луны.</p>
-        <ol class="steps pick feats" data-steps="halo">
-          <li><button type="button" aria-pressed="true" data-kind="ring" data-img="img/halo-1.avif?v=10" data-alt="SYRO Halo: круговое меню вокруг курсора"><b>Всё нужное — вокруг курсора</b><span>Нажмите колесо мыши на рабочем столе — круг откроется там, где курсор. Не нужно сворачивать окна и искать ярлыки.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="ring" data-img="img/halo-2.avif?v=10" data-alt="Halo: наведите на пункт и нажмите"><b>Открыть одним движением</b><span>Наведите и нажмите. Или быстрее: зажмите колесо, потяните к пункту и отпустите. Цифры 1–5 работают без мыши.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/halo-3.avif?v=10" data-alt="Halo: окно «Что открывать?»"><b>Что угодно в меню</b><span>Программы, папки, файлы, сайты, разделы Windows — найдите в списке или просто перетащите файл.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/halo-4.avif?v=10" data-alt="Halo: настройки внешнего вида"><b>Внешний вид — как вам нравится</b><span>Серые значки, которые оживают при наведении, или всегда цветные. Три размера круга.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/halo-5.avif?v=10" data-alt="Halo: окно настроек с живым превью круга"><b>Настройка за минуту</b><span>Живое превью круга, порядок пунктов — стрелками, изменения применяются сразу.</span></button></li>
-        </ol>
-        <div class="row">
-          <a class="btn primary" href="/files/SYRO-Halo-Setup.exe" download data-dl="halo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Скачать бесплатно</a>
-        </div>
-        <p class="facts">Бесплатно · Без&nbsp;рекламы · Без&nbsp;регистрации · Windows&nbsp;10&nbsp;и&nbsp;11 · Запускается вместе с&nbsp;Windows</p>
-        <a class="pro-link" href="#pro-halo">Что даёт Pro</a>
-      </div>
-      <div class="stage" data-stage="halo" data-fx="soft"><img src="img/halo-1.avif?v=10" width="1600" height="1200" alt="SYRO Halo: круговое меню вокруг курсора"></div>
-    </div>
-  </section>
-
-  <section class="app" id="aurora" aria-labelledby="aurora-h">
-    <div class="wrap">
-      <div class="text">
-        <div class="name"><span class="pl pl-name"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.2a1.6 1.6 0 0 1 1.6-1.6h4.2l2 2.1h7.6a1.6 1.6 0 0 1 1.6 1.6v8.3a1.6 1.6 0 0 1-1.6 1.6H5.1a1.6 1.6 0 0 1-1.6-1.6Z"/><path d="M7.2 14.6c1.6-2 3.2-2 4.8 0s3.2 2 4.8 0"/></svg></span>SYRO<i></i><em>AURORA</em></div>
-        <h2 id="aurora-h">Папки, которые находишь с первого взгляда</h2>
-        <p class="sky">Аврора — полярное сияние, разноцветный свет в ночном небе.</p>
-        <ol class="steps pick feats" data-steps="aurora">
-          <li><button type="button" aria-pressed="true" data-kind="win" data-img="img/aurora-1.avif?v=10" data-alt="SYRO Aurora: цветные папки со значками в проводнике"><b>Нужное видно с первого взгляда</b><span>Видео, фото, музыка, работа — у каждой папки свой цвет и значок.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/aurora-2.avif?v=10" data-alt="Aurora: окно выбора цвета и значка"><b>Два движения</b><span>Наведите на папку, зажмите <kbd>Alt</kbd> и нажмите колесо мыши. Или щёлкните правой кнопкой и выберите SYRO Aurora.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/aurora-3.avif?v=10" data-alt="Aurora: подсказка по содержимому папки"><b>Подскажет сама</b><span>Aurora смотрит, что внутри папки, и предлагает подходящий набор значков.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/aurora-4.avif?v=10" data-alt="Aurora: 32 значка и 11 цветов"><b>11 цветов и 32 значка</b><span>Восемь готовых наборов — можно сразу для нескольких папок.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/aurora-5.avif?v=10" data-alt="Aurora: стандартные жёлтые папки"><b>Вернуть как было — одна кнопка</b><span>Папка снова станет стандартной жёлтой.</span></button></li>
-        </ol>
-        <div class="row">
-          <a class="btn primary" href="/files/SYRO-Aurora-Setup.exe" download data-dl="aurora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Скачать бесплатно</a>
-        </div>
-        <p class="facts">Бесплатно · Без&nbsp;рекламы · Без&nbsp;регистрации · Windows&nbsp;10&nbsp;и&nbsp;11 · Работает прямо в&nbsp;проводнике</p>
-        <a class="pro-link" href="#pro-aurora">Что даёт Pro</a>
-      </div>
-      <div class="stage" data-stage="aurora" data-fx="soft"><img src="img/aurora-1.avif?v=10" width="1600" height="1200" alt="SYRO Aurora: цветные папки со значками в проводнике"></div>
-    </div>
-  </section>
-
-  <section class="app" id="pulsar" aria-labelledby="pulsar-h">
-    <div class="wrap">
-      <div class="text">
-        <div class="name"><span class="pl pl-name"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="#fff" stroke="none"/><circle cx="12" cy="12" r="5.2"/><path d="M16.24 5.94L18.19 3.15M7.76 18.06L5.81 20.85"/></svg></span>SYRO<i></i><em>PULSAR</em></div>
-        <h2 id="pulsar-h">Календарь дел на каждый день</h2>
-        <p class="sky">Пульсар — звезда, которая подаёт сигналы с точностью часов.</p>
-        <ol class="steps pick feats" data-steps="pulsar">
-          <li><button type="button" aria-pressed="true" data-kind="win" data-img="img/pulsar-1.avif?v=10" data-alt="SYRO Pulsar: календарь дел на месяц"><b>Месяц на одном экране</b><span>Все дела по дням, у каждого проекта свой цвет.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/pulsar-2.avif?v=10" data-alt="Pulsar: новая задача"><b>Задача за полминуты</b><span>Нажмите на день, напишите коротко, что сделать, и при желании поставьте время.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/pulsar-3.avif?v=10" data-alt="Pulsar: окно дня"><b>День — в одном окне</b><span>Все задачи дня и цвет дня, чтобы важное было видно издалека.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/pulsar-4.avif?v=10" data-alt="Pulsar: сводка дня"><b>Ничего не забудется</b><span>Напомнит заранее, а при включении компьютера покажет, что сегодня по плану.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/pulsar-5.avif?v=10" data-alt="Pulsar: свои проекты в настройках"><b>Свои проекты</b><span>«Работа», «Учёба», «Ремонт» — назовите как удобно; бесплатно до трёх.</span></button></li>
-        </ol>
-        <div class="row">
-          <a class="btn primary" href="/files/SYRO-Pulsar-Setup.exe" download data-dl="pulsar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Скачать бесплатно</a>
-        </div>
-        <p class="facts">Бесплатно · Без&nbsp;рекламы · Без&nbsp;регистрации · Windows&nbsp;10&nbsp;и&nbsp;11 · Календарь хранится только на&nbsp;вашем компьютере</p>
-        <a class="pro-link" href="#pro-pulsar">Что даёт Pro</a>
-      </div>
-      <div class="stage" data-stage="pulsar" data-fx="soft"><img src="img/pulsar-1.avif?v=10" width="1600" height="1200" alt="SYRO Pulsar: календарь дел на месяц"></div>
-    </div>
-  </section>
-
-  <section class="app" id="nova" aria-labelledby="nova-h">
-    <div class="wrap">
-      <div class="text">
-        <div class="name"><span class="pl pl-name"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2C12.8 8.6 15.4 11.2 20.8 12 15.4 12.8 12.8 15.4 12 20.8 11.2 15.4 8.6 12.8 3.2 12 8.6 11.2 11.2 8.6 12 3.2Z"/></svg></span>SYRO<i></i><em>NOVA</em></div>
-        <h2 id="nova-h">Фото с телефона и камеры открываются сразу</h2>
-        <p class="sky">Новая — звезда, которая внезапно вспыхивает ярче в тысячи раз.</p>
-        <ol class="steps pick feats" data-steps="nova">
-          <li><button type="button" aria-pressed="true" data-kind="win" data-img="img/nova-1.avif?v=10" data-alt="SYRO Nova: фото с iPhone в формате HEIC"><b>HEIC с iPhone — двойным щелчком</b><span>Без конвертеров и расширений из Microsoft Store. А ещё RAW с камер, TIFF и все обычные форматы.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/nova-2.avif?v=10" data-alt="Nova: фото папки одной лентой, 12 из 48"><b>Вся папка — одной лентой</b><span>Стрелки листают фото, соседние видны по краям. Нажмите на соседнее — Nova перелистнёт к нему.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/nova-3.avif?v=10" data-alt="Nova: деталь фото крупно, 400%"><b>Любая деталь — крупно</b><span>Колесо мыши приближает туда, где курсор. Двойной щелчок — 100% и обратно.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/nova-4.avif?v=10" data-alt="Nova: вся папка HEIC в JPG за раз"><b>Вся папка в JPG — за раз</b><span>Одно нажатие — и все HEIC из папки сохраняются в JPG в папку «JPG» рядом. Оригиналы остаются как были. Одно фото — «Сохранить» → JPG рядом с фото.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/nova-5.avif?v=10" data-alt="Nova: клавиши ← → R Ctrl+C Ctrl+S F"><b>Всё — с клавиатуры</b><span>Стрелки листают, R поворачивает, Ctrl+C копирует, Ctrl+S сохраняет в JPG, F — на весь экран. Мышь не нужна.</span></button></li>
-        </ol>
-        <div class="row">
-          <a class="btn primary" href="/files/SYRO-Nova-Setup.exe" download data-dl="nova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Скачать бесплатно</a>
-        </div>
-        <p class="facts">Бесплатно · Без&nbsp;рекламы · Без&nbsp;регистрации · Windows&nbsp;10&nbsp;и&nbsp;11 · Фото не&nbsp;уходят с&nbsp;компьютера</p>
-        <a class="pro-link" href="#pro-nova">Что даёт Pro</a>
-      </div>
-      <div class="stage" data-stage="nova" data-fx="soft"><img src="img/nova-1.avif?v=10" width="1600" height="1200" alt="SYRO Nova: фото с iPhone в формате HEIC"></div>
-    </div>
-  </section>
-
-  <section class="app" id="vega" aria-labelledby="vega-h">
-    <div class="wrap">
-      <div class="text">
-        <div class="name"><span class="pl pl-name"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 16.4V7.8M8.6 11.2 12 7.8l3.4 3.4"/></svg></span>SYRO<i></i><em>VEGA</em></div>
-        <h2 id="vega-h">Файлы между iPhone и компьютером — одним движением</h2>
-        <p class="sky">Вега — первая звезда, которую удалось сфотографировать.</p>
-        <ol class="steps pick feats" data-steps="vega">
-          <li><button type="button" aria-pressed="true" data-kind="win" data-img="img/vega-1.avif?v=10" data-alt="SYRO Vega: фото с iPhone прилетело на компьютер"><b>Смахнули вверх — и фото на компьютере</b><span>Выберите фото или видео на iPhone — через секунду они в папке «Загрузки → SYRO Vega». Без провода, облаков и пересылки самому себе.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/vega-2.avif?v=10" data-alt="Vega: файл с компьютера летит на iPhone"><b>С компьютера на телефон — бросьте в окно</b><span>Перетащите файлы в окно Vega — на iPhone они опустятся сверху. Нажмите «Сохранить» — и они в «Файлах» или «Фото».</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/vega-3.avif?v=10" data-alt="Vega: файл поднимается снизу экрана"><b>Прилёт, на который приятно смотреть</b><span>Файл поднимается снизу экрана в синем свете и встаёт на место. Если не нужно — выключается в настройках.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/vega-4.avif?v=10" data-alt="Vega: QR-код и «Разрешить телефон?»"><b>Подключить — один раз</b><span>Наведите камеру iPhone на QR-код и нажмите «Разрешить». Дальше — значок Vega на экране «Домой», и телефон находит компьютер сам.</span></button></li>
-          <li><button type="button" aria-pressed="false" data-kind="win" data-img="img/vega-5.avif?v=10" data-alt="Vega: только разрешённые телефоны"><b>Только ваш Wi-Fi</b><span>Файлы идут напрямую по домашней сети — без интернета и чужих серверов. Телефон без вашего «Разрешить» не подключится.</span></button></li>
-        </ol>
-        <div class="row">
-          <a class="btn primary" href="/files/SYRO-Vega-Setup.exe" download data-dl="vega"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Скачать бесплатно</a>
-        </div>
-        <p class="facts">Бесплатно · Без&nbsp;рекламы · Без&nbsp;регистрации · Windows&nbsp;10&nbsp;и&nbsp;11 + iPhone · Файлы не&nbsp;уходят в&nbsp;интернет</p>
-        <a class="pro-link" href="#pro-vega">Что даёт Pro</a>
-      </div>
-      <div class="stage" data-stage="vega" data-fx="soft"><img src="img/vega-1.avif?v=10" width="1600" height="1200" alt="SYRO Vega: фото с iPhone прилетело на компьютер"></div>
-    </div>
-  </section>
-
-
-  <section class="why" id="why" aria-labelledby="why-h">
-    <div class="wrap">
-      <div class="rv" style="display:flex;flex-direction:column;gap:10px">
-        <span class="label">Почему SYRO</span>
-        <h2 id="why-h">Каждая программа делает одно дело — и делает его хорошо</h2>
-      </div>
-      <div class="grid4">
-        <div class="rv"><h3>Без рекламы</h3><p>Никаких баннеров, всплывающих окон и «попробуйте ещё».</p></div>
-        <div class="rv" style="--d:.08s"><h3>Без слежки</h3><p>Программы не собирают сведения о вас. Настройки и файлы остаются на вашем компьютере.</p></div>
-        <div class="rv" style="--d:.16s"><h3>Одна задача</h3><p>Маленькая программа, которая запускается мгновенно и не мешает работать.</p></div>
-        <div class="rv" style="--d:.24s"><h3>На русском</h3><p>Интерфейс, подсказки и поддержка — на русском языке.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="faq" id="faq" aria-labelledby="faq-h">
-    <div class="wrap">
-      <div class="rv" style="display:flex;flex-direction:column;gap:10px">
-        <span class="label">Вопросы</span>
-        <h2 id="faq-h">Перед установкой</h2>
-      </div>
-      <div class="rv" style="--d:.1s">
-        <details open>
-          <summary>Windows пишет «Система Windows защитила ваш компьютер»</summary>
-          <p>Так Windows встречает новые программы, у которых ещё мало скачиваний. Нажмите «Подробнее», затем «Выполнить в любом случае». Скоро программы SYRO появятся в Microsoft Store, и предупреждение пропадёт.</p>
-        </details>
-        <details>
-          <summary>Это бесплатно?</summary>
-          <p>Да. Главная функция каждой программы бесплатна навсегда — без регистрации, рекламы и ограничений по времени. Pro — дополнительные возможности за разовую оплату: <a href="#buy">что даёт Pro и сколько стоит</a>.</p>
-        </details>
-        <details>
-          <summary>На каких системах работает?</summary>
-          <p>Windows 10 и Windows 11. Права администратора не нужны: программы ставятся только для вашей учётной записи.</p>
-        </details>
-        <details>
-          <summary>Как удалить программу?</summary>
-          <p>Как любую другую: «Параметры» → «Приложения» → выберите программу SYRO → «Удалить».</p>
-        </details>
-        <details>
-          <summary>Как перенести Pro на другой компьютер?</summary>
-          <p>Один ключ работает на 3 компьютерах. Чтобы освободить место, на старом компьютере нажмите плашку PRO → «Ключ и компьютеры…» → «Отвязать этот компьютер». Потеряли ключ — нажмите «Мои ключи» в боте <a href="https://t.me/syroapps_bot" target="_blank" rel="noopener">@syroapps_bot</a> или напишите на <span class="mail">hello@syroapps.com</span>.</p>
-        </details>
-        <details>
-          <summary>Нашёл ошибку или есть идея</summary>
-          <p>Напишите на <span class="mail">hello@syroapps.com</span> — каждое письмо читаем, а лучшие идеи становятся новыми возможностями.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="SYRO — наверх"><svg viewBox="-24 -764 2863 838" fill="currentColor" aria-hidden="true"><path transform="scale(1,-1)" d="M1674.0 700.0Q1609.0 700.0 1562.5 699.5Q1516.0 699.0 1477.0 697.0Q1438.0 695.0 1394.0 690.0V0.0H1578.0V261.0Q1616.0 261.0 1665.0 260.0Q1694.0 260.0 1709.0 249.5Q1724.0 239.0 1731.0 207.0L1780.0 0.0H1977.0L1920.0 213.0Q1912.0 252.0 1893.5 274.5Q1875.0 297.0 1853.5 307.0Q1832.0 317.0 1813.0 319.0V325.0Q1865.0 331.0 1895.0 353.5Q1925.0 376.0 1937.5 412.0Q1950.0 448.0 1950.0 492.0Q1950.0 573.0 1921.5 617.5Q1893.0 662.0 1832.0 681.0Q1771.0 700.0 1674.0 700.0ZM2406.0 704.0Q2321.0 704.0 2261.5 687.0Q2202.0 670.0 2165.0 629.5Q2128.0 589.0 2112.0 520.0Q2096.0 451.0 2096.0 345.0Q2096.0 280.7974853515625 2101.98193359375 229.86752319335938L2097.107666015625 230.6511688232422L2091.754638671875 231.7115936279297L2086.784423828125 232.9100341796875L2082.203125 234.2450408935547L2078.016357421875 235.71498107910156L2074.229248046875 237.3180694580078L2070.84619140625 239.05235290527344L2067.87158203125 240.9157257080078L2065.308837890625 242.90589904785156L2063.161376953125 245.0204620361328L2061.431396484375 247.2568359375L2060.121337890625 249.61228942871094L2059.232666015625 252.08396911621094L2058.766357421875 254.66883850097656L2058.72314453125 257.36376953125L2059.103271484375 260.16546630859375L2059.90576171875 263.0705261230469L2061.130126953125 266.0754089355469L2062.7744140625 269.17645263671875L2064.837158203125 272.369873046875L2067.315185546875 275.6517639160156L2070.2060546875 279.0181579589844L2073.506103515625 282.4649353027344L2077.211181640625 285.9879150390625L2081.31689453125 289.5827941894531L2085.818115234375 293.24517822265625L2090.70947265625 296.9706115722656L2095.98486328125 300.75457763671875L2096.38427734375 301.0256652832031L2095.709228515625 307.3697509765625L2094.760009765625 319.8876647949219L2094.52978515625 324.9583435058594L2089.7763671875 321.72869873046875L2083.07861328125 316.9443054199219L2076.774169921875 312.194091796875L2070.870849609375 307.4838562011719L2065.375732421875 302.8193359375L2060.2958984375 298.2062072753906L2055.636962890625 293.65008544921875L2051.405029296875 289.1565246582031L2047.6051025390625 284.7309875488281L2044.2418212890625 280.37890625L2041.3192138671875 276.10552978515625L2038.841064453125 271.9161071777344L2036.81005859375 267.8157043457031L2035.22900390625 263.8093566894531L2034.099609375 259.90191650390625L2033.42333984375 256.0981750488281L2033.200927734375 252.40274047851562L2033.4327392578125 248.8201141357422L2034.1185302734375 245.3546600341797L2035.2574462890625 242.0106201171875L2036.847900390625 238.7920684814453L2038.88818359375 235.70289611816406L2041.375732421875 232.74688720703125L2044.3076171875 229.92764282226562L2047.6800537109375 227.24859619140625L2051.489013671875 224.71302795410156L2055.72998046875 222.32398986816406L2060.397705078125 220.0844268798828L2065.486328125 217.99703979492188L2070.989990234375 216.06439208984375L2076.90185546875 214.28883361816406L2083.214599609375 212.6725311279297L2089.92041015625 211.2174530029297L2097.011474609375 209.92535400390625L2104.47900390625 208.79783630371094L2104.803955078125 208.75794982910156Q2107.86865234375 188.445556640625 2112.0 170.5Q2128.0 101.0 2165.0 60.5Q2202.0 20.0 2261.5 3.0Q2321.0 -14.0 2406.0 -14.0Q2492.0 -14.0 2551.0 3.0Q2610.0 20.0 2647.0 60.5Q2684.0 101.0 2700.0 170.5Q2716.0 240.0 2716.0 345.0Q2716.0 354.6300964355469 2715.867919921875 363.9529113769531L2715.140380859375 363.4585876464844L2707.6806640625 358.62335205078125L2699.853271484375 353.7715148925781L2691.66796875 348.9090270996094L2683.134765625 344.041748046875L2674.263671875 339.1756286621094L2665.065673828125 334.3166198730469L2655.55224609375 329.47064208984375L2645.73486328125 324.6435546875L2635.625 319.84130859375L2625.23583984375 315.0696716308594L2614.5791015625 310.33453369140625L2603.668701171875 305.6416015625L2592.51708984375 300.99664306640625L2581.138671875 296.4052734375L2569.54638671875 291.8731384277344L2557.755126953125 287.40570068359375L2545.779052734375 283.0084533691406L2533.632568359375 278.68670654296875L2521.33056640625 274.4457702636719L2515.891845703125 272.6296081542969Q2513.52490234375 236.85952758789062 2508.5 212.0Q2499.0 165.0 2474.5 147.0Q2450.0 129.0 2406.0 129.0Q2362.0 129.0 2337.5 147.0Q2313.0 165.0 2303.0 212.0Q2302.28125 215.3780059814453 2301.6142578125 218.95779418945312L2290.927978515625 217.217529296875L2278.623046875 215.34646606445312L2266.47314453125 213.63336181640625L2254.4931640625 212.08030700683594L2242.69775390625 210.68919372558594L2231.1015625 209.4617156982422L2219.71826171875 208.3993682861328L2208.561767578125 207.50344848632812L2197.64599609375 206.77505493164062L2186.984130859375 206.21505737304688L2176.589111328125 205.82415771484375L2166.473388671875 205.60281372070312L2156.649658203125 205.5513153076172L2147.1298828125 205.66970825195312L2137.92529296875 205.9578399658203L2129.04736328125 206.41539001464844L2120.5068359375 207.04177856445312L2117.760986328125 207.3080291748047L2116.71875 210.14163208007812L2112.81591796875 221.87274169921875L2110.7578125 228.76910400390625L2115.396484375 228.3101348876953L2122.211181640625 227.8130340576172L2129.37158203125 227.4586944580078L2136.869140625 227.24757385253906L2144.6943359375 227.17991638183594L2152.838134765625 227.25579833984375L2161.29052734375 227.4751434326172L2170.040771484375 227.83766174316406L2179.07861328125 228.34292602539062L2188.392822265625 228.99032592773438L2197.97216796875 229.77906799316406L2207.80517578125 230.7081756591797L2217.87939453125 231.77655029296875L2228.182861328125 232.98284912109375L2238.703125 234.3256378173828L2249.427001953125 235.80325317382812L2260.341796875 237.41392517089844L2271.43408203125 239.15565490722656L2282.690185546875 241.02635192871094L2294.0966796875 243.0237274169922L2297.8984375 243.7225341796875Q2293.0 284.8091125488281 2293.0 345.0Q2293.0 431.0 2303.0 478.0Q2313.0 525.0 2337.5 543.0Q2362.0 561.0 2406.0 561.0Q2450.0 561.0 2474.5 543.0Q2499.0 525.0 2508.5 478.0Q2518.0 431.0 2518.0 345.0Q2518.0 320.97406005859375 2517.258544921875 299.9920959472656L2520.241455078125 300.97308349609375L2531.618408203125 304.8138732910156L2542.84228515625 308.7036437988281L2553.8994140625 312.63763427734375L2564.776123046875 316.611083984375L2575.459716796875 320.61907958984375L2585.936767578125 324.65679931640625L2596.1943359375 328.71929931640625L2606.220458984375 332.8016357421875L2616.002685546875 336.8988342285156L2625.52880859375 341.0058898925781L2634.78759765625 345.1178283691406L2643.767822265625 349.2296142578125L2652.458251953125 353.33624267578125L2660.84814453125 357.4327392578125L2668.927734375 361.5140686035156L2676.68701171875 365.5752868652344L2684.11669921875 369.6114196777344L2691.207275390625 373.6175842285156L2697.950439453125 377.5888671875L2704.337890625 381.5204772949219L2710.36181640625 385.4075622558594L2715.26513671875 388.73626708984375Q2713.9169921875 427.2868347167969 2710.096923828125 460.11981201171875L2714.892333984375 459.34881591796875L2720.24560546875 458.2884216308594L2725.215576171875 457.0899658203125L2729.796875 455.7549743652344L2733.983642578125 454.2850341796875L2737.77099609375 452.6819152832031L2741.15380859375 450.9476318359375L2744.12841796875 449.08428955078125L2746.691162109375 447.0941162109375L2748.838623046875 444.97955322265625L2750.568603515625 442.7431640625L2751.878662109375 440.3876953125L2752.767333984375 437.9160461425781L2753.233642578125 435.3311462402344L2753.27685546875 432.63623046875L2752.896728515625 429.83453369140625L2752.09423828125 426.9294738769531L2750.869873046875 423.9245910644531L2749.2255859375 420.82354736328125L2747.1630859375 417.630126953125L2744.6845703125 414.3482360839844L2741.7939453125 410.9818420410156L2738.493896484375 407.5350646972656L2734.788818359375 404.0120849609375L2730.68310546875 400.4172058105469L2726.181884765625 396.75482177734375L2721.29052734375 393.0293884277344L2716.01513671875 389.24542236328125L2715.61572265625 388.97430419921875L2716.290771484375 382.6302490234375L2717.239990234375 370.1123352050781L2717.47021484375 365.0416564941406L2722.2236328125 368.27130126953125L2728.92138671875 373.0556945800781L2735.225830078125 377.805908203125L2741.129150390625 382.5161437988281L2746.6240234375 387.1806640625L2751.7041015625 391.7937927246094L2756.363037109375 396.34991455078125L2760.594970703125 400.8434753417969L2764.39501953125 405.2690124511719L2767.75830078125 409.62109375L2770.6806640625 413.89447021484375L2773.158935546875 418.0838928222656L2775.18994140625 422.1842956542969L2776.77099609375 426.1906433105469L2777.900390625 430.09808349609375L2778.57666015625 433.9018249511719L2778.799072265625 437.5972595214844L2778.567138671875 441.1799011230469L2777.88134765625 444.64532470703125L2776.74267578125 447.9893798828125L2775.152099609375 451.20794677734375L2773.11181640625 454.297119140625L2770.624267578125 457.25311279296875L2767.6923828125 460.0723571777344L2764.320068359375 462.75140380859375L2760.510986328125 465.2869873046875L2756.27001953125 467.676025390625L2751.602294921875 469.91558837890625L2746.513671875 472.0029602050781L2741.010009765625 473.93560791015625L2735.09814453125 475.7111511230469L2728.785400390625 477.32745361328125L2722.07958984375 478.7825622558594L2714.98828125 480.07464599609375L2707.52099609375 481.2021789550781L2707.296875 481.22967529296875Q2704.19970703125 501.88916015625 2700.0 520.0Q2684.0 589.0 2647.0 629.5Q2610.0 670.0 2551.0 687.0Q2492.0 704.0 2406.0 704.0ZM306.0 704.0Q233.0 704.0 181.0 694.5Q129.0 685.0 97.5 663.0Q66.0 641.0 51.0 603.0Q36.0 565.0 36.0 505.0Q36.0 429.0 70.0 382.0Q104.0 335.0 186.0 301.0L324.0 246.0Q345.0 239.0 357.5 232.0Q370.0 225.0 375.0 215.0Q380.0 205.0 380.0 188.0Q380.0 170.0 373.0 160.5Q366.0 151.0 348.0 147.5Q330.0 144.0 296.0 144.0Q276.0 144.0 241.5 144.5Q207.0 145.0 160.5 146.5Q114.0 148.0 54.0 149.0L43.0 17.0Q128.0 -4.0 195.5 -9.0Q263.0 -14.0 298.0 -14.0Q374.0 -14.0 425.5 -3.0Q477.0 8.0 508.5 31.0Q540.0 54.0 554.0 94.0Q568.0 134.0 568.0 192.0Q568.0 269.0 534.5 317.5Q501.0 366.0 417.0 399.0L288.0 447.0Q251.0 460.0 236.5 472.5Q222.0 485.0 222.0 509.0Q222.0 524.0 226.0 532.5Q230.0 541.0 239.5 545.5Q249.0 550.0 264.5 551.5Q280.0 553.0 303.0 553.0Q364.0 553.0 427.5 552.0Q491.0 551.0 535.0 550.0L547.0 672.0Q487.0 691.0 423.0 697.0Q359.0 703.0 306.0 704.0ZM1291.0 690.0H1097.0L998.0 457.0Q990.0 436.0 984.5 411.0Q979.0 386.0 975.0 364.0H963.0Q958.0 386.0 953.5 410.5Q949.0 435.0 940.0 456.0L840.0 690.0H646.0L875.0 220.0V0.0H1063.0V222.0ZM1578.0 396.0V564.0H1670.0Q1706.0 564.0 1725.5 557.0Q1745.0 550.0 1753.0 532.0Q1761.0 514.0 1761.0 480.0Q1761.0 447.0 1753.0 428.5Q1745.0 410.0 1725.5 403.0Q1706.0 396.0 1670.0 396.0Z"/></svg></a>
-    <div class="cols">
-      <div><span class="label">Программы</span><a href="#halo">Halo</a><a href="#aurora">Aurora</a><a href="#pulsar">Pulsar</a><a href="#nova">Nova</a><a href="#vega">Vega</a></div>
-      <div><span class="label">SYRO</span><a href="https://www.youtube.com/@syroapps" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/syro.apps/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@syro.apps" target="_blank" rel="noopener">TikTok</a><a href="https://boosty.to/syroapps" target="_blank" rel="noopener">Boosty</a><a href="https://t.me/syroapps_bot" target="_blank" rel="noopener">Бот SYRO</a><span class="mail">hello@syroapps.com</span></div>
-      <div><span class="label">Документы</span><a href="#buy">Pro и цены</a><a href="terms.html">Условия покупки</a><a href="privacy.html">Конфиденциальность</a></div>
-    </div>
-    <p class="copy">© 2026 SYRO. Программы для Windows.</p>
-  </div>
-</footer>
-
-<div class="pm" id="pro" hidden>
-  <div class="pm-back" data-close></div>
-  <div class="pm-box" role="dialog" aria-modal="true" aria-label="Что даёт Pro" tabindex="-1">
-    <div class="pm-top">
-      <span class="pro-tag">PRO</span>
-      <div class="pm-tabs" role="tablist" aria-label="Программы">
-        <button type="button" role="tab" data-go="halo">Halo</button>
-        <button type="button" role="tab" data-go="aurora">Aurora</button>
-        <button type="button" role="tab" data-go="pulsar">Pulsar</button>
-        <button type="button" role="tab" data-go="nova">Nova</button>
-        <button type="button" role="tab" data-go="vega">Vega</button>
-        <span class="pm-sep" aria-hidden="true"></span>
-        <button type="button" role="tab" data-go="all" class="pm-price-tab">Цены<span> · от 199 ₽</span></button>
-      </div>
-      <button type="button" class="pm-x" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
-    <section class="pm-view" data-view="halo" hidden>
-      <div class="pm-info">
-        <h2>SYRO Halo Pro</h2>
-        <ol class="pm-feats"><li><button type="button" aria-pressed="true" data-img="img/halo-pro-1.avif?v=10"><b>Своё меню для каждого дела</b><span>До 5 меню — «Работа», «Игры»… — и от 3 до 8 пунктов в каждом</span></button></li><li><button type="button" aria-pressed="false" data-img="img/halo-pro-2.avif?v=10"><b>Подменю</b><span>Пункт-папка открывает ещё один круг</span></button></li><li><button type="button" aria-pressed="false" data-img="img/halo-pro-3.avif?v=10"><b>Действия одним движением</b><span>Музыка, громкость, блокировка, скриншот, «всё сразу»</span></button></li><li><button type="button" aria-pressed="false" data-img="img/halo-pro-4.avif?v=10"><b>Как удобно именно вам</b><span>Свои значки, своя кнопка вызова, перенос настроек</span></button></li></ol>
-        <div class="pm-price"><b>249 ₽</b><span>навсегда · ≈ $3</span></div>
-        <div class="row"><a class="btn primary" href="/buy/halo" data-post="halo">Купить</a></div>
-        <p class="pm-note">Карта РФ, СБП или зарубежная карта — ключ сразу на странице покупки. <a href="#buy" data-go="all">Как купить</a></p>
-      </div>
-      <div class="pm-shot"><img src="img/halo-pro-1.avif?v=10" width="1600" height="1200" alt="SYRO Halo Pro: Своё меню для каждого дела" loading="lazy" data-pm-img></div>
-    </section>
-    <section class="pm-view" data-view="aurora" hidden>
-      <div class="pm-info">
-        <h2>SYRO Aurora Pro</h2>
-        <ol class="pm-feats"><li><button type="button" aria-pressed="true" data-img="img/aurora-pro-1.avif?v=10"><b>Целый архив — за один раз</b><span>«И все папки внутри»: одинаково или умно — по содержимому</span></button></li><li><button type="button" aria-pressed="false" data-img="img/aurora-pro-2.avif?v=10"><b>Любой цвет — не только 11</b><span>Палитра или код цвета, «Мои цвета» — до 10</span></button></li><li><button type="button" aria-pressed="false" data-img="img/aurora-pro-3.avif?v=10"><b>Надпись, эмодзи или картинка</b><span>И 6 новых наборов по 6 значков</span></button></li><li><button type="button" aria-pressed="false" data-img="img/aurora-pro-4.avif?v=10"><b>Ваш стиль — в один клик</b><span>«Мои наборы», своя кнопка вызова, перенос настроек</span></button></li></ol>
-        <div class="pm-price"><b>199 ₽</b><span>навсегда · ≈ $2,5</span></div>
-        <div class="row"><a class="btn primary" href="/buy/aurora" data-post="aurora">Купить</a></div>
-        <p class="pm-note">Карта РФ, СБП или зарубежная карта — ключ сразу на странице покупки. <a href="#buy" data-go="all">Как купить</a></p>
-      </div>
-      <div class="pm-shot"><img src="img/aurora-pro-1.avif?v=10" width="1600" height="1200" alt="SYRO Aurora Pro: Целый архив — за один раз" loading="lazy" data-pm-img></div>
-    </section>
-    <section class="pm-view" data-view="pulsar" hidden>
-      <div class="pm-info">
-        <h2>SYRO Pulsar Pro</h2>
-        <ol class="pm-feats"><li><button type="button" aria-pressed="true" data-img="img/pulsar-pro-1.avif?v=10"><b>Повторы и чек-листы</b><span>Любой ритм, пункты внутри задачи, проекты без лимита</span></button></li><li><button type="button" aria-pressed="false" data-img="img/pulsar-pro-2.avif?v=10"><b>Целый план — одним нажатием</b><span>Шаблоны: сохраните дни и ставьте с любой даты</span></button></li><li><button type="button" aria-pressed="false" data-img="img/pulsar-pro-3.avif?v=10"><b>Видно, как идут дела</b><span>Поиск, фильтр по проекту, статистика месяца</span></button></li><li><button type="button" aria-pressed="false" data-img="img/pulsar-pro-4.avif?v=10"><b>Календарь — туда, где удобно</b><span>Google Календарь и телефон, печать, своя кнопка, перенос</span></button></li></ol>
-        <div class="pm-price"><b>249 ₽</b><span>навсегда · ≈ $3</span></div>
-        <div class="row"><a class="btn primary" href="/buy/pulsar" data-post="pulsar">Купить</a></div>
-        <p class="pm-note">Карта РФ, СБП или зарубежная карта — ключ сразу на странице покупки. <a href="#buy" data-go="all">Как купить</a></p>
-      </div>
-      <div class="pm-shot"><img src="img/pulsar-pro-1.avif?v=10" width="1600" height="1200" alt="SYRO Pulsar Pro: Повторы и чек-листы" loading="lazy" data-pm-img></div>
-    </section>
-    <section class="pm-view" data-view="nova" hidden>
-      <div class="pm-info">
-        <h2>SYRO Nova Pro</h2>
-        <ol class="pm-feats"><li><button type="button" aria-pressed="true" data-img="img/nova-pro-1.avif?v=10"><b>Конвертер</b><span>JPG, PNG или WebP, размер и новые имена — сразу для всей папки</span></button></li><li><button type="button" aria-pressed="false" data-img="img/nova-pro-2.avif?v=10"><b>Отбор фото</b><span>Клавишами: оставить или в корзину. Лишнее уходит одним нажатием</span></button></li><li><button type="button" aria-pressed="false" data-img="img/nova-pro-3.avif?v=10"><b>Сведения о фото</b><span>Камера, дата и место съёмки. Копия без следов — перед отправкой</span></button></li><li><button type="button" aria-pressed="false" data-img="img/nova-pro-4.avif?v=10"><b>Слайд-шоу</b><span>На весь экран, плавно, в своём ритме или вперемешку</span></button></li></ol>
-        <div class="pm-price"><b>199 ₽</b><span>навсегда · ≈ $2,5</span></div>
-        <div class="row"><a class="btn primary" href="/buy/nova" data-post="nova">Купить</a></div>
-        <p class="pm-note">Карта РФ, СБП или зарубежная карта — ключ сразу на странице покупки. <a href="#buy" data-go="all">Как купить</a></p>
-      </div>
-      <div class="pm-shot"><img src="img/nova-pro-1.avif?v=10" width="1600" height="1200" alt="SYRO Nova Pro: Конвертер" loading="lazy" data-pm-img></div>
-    </section>
-    <section class="pm-view" data-view="vega" hidden>
-      <div class="pm-info">
-        <h2>SYRO Vega Pro</h2>
-        <ol class="pm-feats"><li><button type="button" aria-pressed="true" data-img="img/vega-pro-1.avif?v=10"><b>Сканер документов</b><span>Лист камерой iPhone — ровный PDF на компьютере</span></button></li><li><button type="button" aria-pressed="false" data-img="img/vega-pro-2.avif?v=10"><b>Подпись пальцем</b><span>С прозрачным фоном — сразу в буфер, Ctrl+V в договор</span></button></li><li><button type="button" aria-pressed="false" data-img="img/vega-pro-3.avif?v=10"><b>Голос и общий буфер</b><span>Надиктовали — текст там, где курсор; ссылки и текст туда-обратно</span></button></li><li><button type="button" aria-pressed="false" data-img="img/vega-pro-4.avif?v=10"><b>Большой перенос</b><span>Сотни фото за раз, после обрыва — с того же места</span></button></li></ol>
-        <div class="pm-price"><b>249 ₽</b><span>навсегда · ≈ $3</span></div>
-        <div class="row"><a class="btn primary" href="/buy/vega" data-post="vega">Купить</a></div>
-        <p class="pm-note">Карта РФ, СБП или зарубежная карта — ключ сразу на странице покупки. <a href="#buy" data-go="all">Как купить</a></p>
-      </div>
-      <div class="pm-shot"><img src="img/vega-pro-1.avif?v=10" width="1600" height="1200" alt="SYRO Vega Pro: Сканер документов" loading="lazy" data-pm-img></div>
-    </section>
-    <section class="pm-view pm-all" data-view="all" hidden>
-      <h2>Бесплатно — навсегда. Pro — один раз.</h2>
-      <p class="buy-lead">Главная функция каждой программы бесплатна и без ограничений по времени. Pro добавляет возможности: платите один раз — обновления бесплатно.</p>
-      <div class="prices">
-        <div class="price"><span class="label">SYRO Halo Pro</span><b>249 ₽</b><span class="usd">навсегда</span><p>Несколько меню, подменю, действия, свои значки</p><a class="btn ghost" href="/buy/halo" data-post="halo">Купить</a></div>
-        <div class="price"><span class="label">SYRO Aurora Pro</span><b>199 ₽</b><span class="usd">навсегда</span><p>Папки внутри, свой цвет, надписи и картинки</p><a class="btn ghost" href="/buy/aurora" data-post="aurora">Купить</a></div>
-        <div class="price"><span class="label">SYRO Pulsar Pro</span><b>249 ₽</b><span class="usd">навсегда</span><p>Повторы, чек-листы, шаблоны, статистика</p><a class="btn ghost" href="/buy/pulsar" data-post="pulsar">Купить</a></div>
-        <div class="price"><span class="label">SYRO Nova Pro</span><b>199 ₽</b><span class="usd">навсегда</span><p>Конвертер, отбор фото, сведения, слайд-шоу</p><a class="btn ghost" href="/buy/nova" data-post="nova">Купить</a></div>
-        <div class="price"><span class="label">SYRO Vega Pro</span><b>249 ₽</b><span class="usd">навсегда</span><p>Сканер, подпись пальцем, голос и буфер, большой перенос</p><a class="btn ghost" href="/buy/vega" data-post="vega">Купить</a></div>
-        <div class="price best"><span class="label">Все три</span><b>490 ₽</b><span class="usd">вместо 697 ₽</span><p>Halo, Aurora и Pulsar — и SYRO Nova в подарок</p><a class="btn primary" href="/buy/all" data-post="all">Купить</a></div>
-      </div>
-      <div class="how">
-        <h3>Как купить</h3>
-        <ol class="steps">
-          <li><span>Нажмите «Купить» у нужной программы — откроется страница покупки SYRO.</span></li>
-          <li><span>Впишите почту и выберите, как оплатить: карта РФ или СБП — в рублях; зарубежная карта — в евро (5 €, «Все три» — 7,99 €); или через Boosty по рублёвой цене.</span></li>
-          <li><span>Ключ появится прямо на странице сразу после оплаты, через Boosty — после проверки, обычно в течение дня. Введите его: плашка <b>PRO</b> в программе → «У меня есть ключ».</span></li>
-        </ol>
-        <p class="small">Один ключ работает на 3 компьютерах. <a href="terms.html">Условия покупки и возврата</a></p>
-      </div>
-    </section>
-  </div>
-</div>
-
-<a class="totop" href="#top" aria-label="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></a>
-
-<script>
-// «Скачать»: файл — с самого сайта; счётчику SYRO — только название программы.
-// Из России наш сервер без VPN не отвечает: тогда (и для российского часового пояса) сигнал идёт ещё и через Google.
-(function(){
-var A='https://api.syroapps.com/hit/',G='https://script.google.com/macros/s/AKfycbyALCSF9at4uKJZ8W-668XklWZ5wN8TxxV4IOQ5BZtv56HJuLBVcmuypaX6Oqd12CycQg/exec?p=/hit/';
-var RU=/^(Europe\/(Moscow|Kaliningrad|Samara|Saratov|Volgograd|Astrakhan|Ulyanovsk|Kirov)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/;
-function ru(){try{return RU.test(Intl.DateTimeFormat().resolvedOptions().timeZone)?1:0}catch(e){return 0}}
-function hit(app){
-  var done=0,r=ru();
-  function google(direct){if(done)return;done=1;if(direct&&!r)return;
-    try{fetch(G+app,{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,body:JSON.stringify({ua:navigator.userAgent,lang:navigator.language||'',ru:r,direct:direct,robot:navigator.webdriver?1:0})}).catch(function(){})}catch(e){}}
-  setTimeout(function(){google(0)},7000);
-  addEventListener('pagehide',function(){google(0)});
-  try{fetch(A+app,{method:'POST',mode:'no-cors',credentials:'include',keepalive:true}).then(function(){google(1)},function(){google(0)})}catch(e){google(0)}
-}
-document.querySelectorAll('[data-dl]').forEach(function(a){a.addEventListener('click',function(){hit(a.dataset.dl)})});
-})();
-(function(){
-var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// галереи: смена снимка с мягким затуханием
-document.querySelectorAll('[data-gallery]').forEach(function(g){
-  var main=g.querySelector('[data-main]');
-  g.querySelectorAll('.thumbs button').forEach(function(b){
-    b.addEventListener('click',function(){
-      g.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-      if(calm){main.src=b.dataset.src;main.alt=b.dataset.alt;return}
-      main.style.opacity=0;
-      setTimeout(function(){main.onload=function(){main.style.opacity=1};main.src=b.dataset.src;main.alt=b.dataset.alt;if(main.complete)main.style.opacity=1},200);
-    });
-  });
-});
-
-// шаги слева переключают картинку справа; пока человек не нажал сам — листаются по кругу
-document.querySelectorAll('[data-steps]').forEach(function(ol){
-  var img=document.querySelector('[data-stage="'+ol.dataset.steps+'"] img');
-  var bs=[].slice.call(ol.querySelectorAll('button')),cur=0,timer=null,STEP=5000;
-  bs.forEach(function(b){var i=new Image();i.src=b.dataset.img});
-  var stage=img.parentNode,fx=stage.dataset.fx||'soft',busy=null;
-  function show(i){
-    if(i===cur&&img.getAttribute('src')===bs[i].dataset.img)return;
-    var from=bs[cur].dataset.kind,kind=bs[i].dataset.kind||'win';
-    cur=i;
-    bs.forEach(function(x,k){x.setAttribute('aria-pressed',k===i?'true':'false')});
-    var src=bs[i].dataset.img,alt=bs[i].dataset.alt;
-    if(calm){img.src=src;img.alt=alt;return}
-    if(busy){clearTimeout(busy);busy=null}
-    [].slice.call(stage.querySelectorAll('.fx')).forEach(function(n){n.remove()});
-    img.classList.remove('out');
-    var mode='rise';
-    var top=new Image();top.className='fx fx-'+mode;top.alt='';top.src=src;
-    function go(){
-      img.classList.add('out');
-      stage.appendChild(top);
-      var w=null;
-      void top.offsetWidth;top.classList.add('on');if(w)w.classList.add('on');
-      busy=setTimeout(function(){
-        img.classList.add('reset');img.classList.remove('out');img.src=src;img.alt=alt;
-        var done=function(){top.remove();if(w)w.remove();void img.offsetWidth;img.classList.remove('reset')};
-        if(img.complete)setTimeout(done,40);else img.onload=done;
-        busy=null;
-      },620);
-    }
-    if(top.complete)go();else top.onload=go;
-  }
-  function stop(){clearInterval(timer);timer=null;ol.classList.remove('auto')}
-  function play(){
-    if(calm||timer||matchMedia('(max-width:900px)').matches)return;
-    ol.style.setProperty('--step',STEP/1000+'s');ol.classList.add('auto');
-    var b=bs[cur];b.setAttribute('aria-pressed','false');void b.offsetWidth;b.setAttribute('aria-pressed','true');
-    timer=setInterval(function(){show((cur+1)%bs.length)},STEP);
-  }
-  bs.forEach(function(b,i){b.addEventListener('click',function(){ol.dataset.user='1';stop();show(i)})});
-  if(!calm&&'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting&&!ol.dataset.user)play();else if(!e.isIntersecting)stop();
-    })},{threshold:.4}).observe(img);
-  }
-});
-
-// программы как вкладки
-var tabs=[].slice.call(document.querySelectorAll('.tabs a'));
-var panels=tabs.map(function(t){return document.getElementById(t.getAttribute('href').slice(1))});
-var lineup=document.getElementById('programs');
-document.querySelector('.tabs').setAttribute('role','tablist');
-function show(i,animate){
-  tabs.forEach(function(t,j){
-    var on=j===i;
-    t.setAttribute('aria-selected',on?'true':'false');
-    t.tabIndex=on?0:-1;
-    panels[j].hidden=!on;
-    panels[j].classList.remove('enter');
-  });
-  if(animate){void panels[i].offsetWidth;panels[i].classList.add('enter')}
-}
-tabs.forEach(function(t,i){
-  t.setAttribute('role','tab');
-  t.id='tab-'+panels[i].id;
-  t.setAttribute('aria-controls',panels[i].id);
-  panels[i].setAttribute('role','tabpanel');
-  panels[i].setAttribute('aria-labelledby',t.id);
-  t.addEventListener('click',function(e){e.preventDefault();show(i,true)});
-  t.addEventListener('keydown',function(e){
-    var k=e.key,n=null;
-    if(k==='ArrowRight')n=(i+1)%tabs.length;
-    else if(k==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;
-    else if(k==='Home')n=0;else if(k==='End')n=tabs.length-1;
-    if(n!==null){e.preventDefault();show(n,true);tabs[n].focus()}
-  });
-  // подсветка, которая следует за мышью
-  t.addEventListener('pointermove',function(e){
-    var r=t.getBoundingClientRect();
-    t.style.setProperty('--mx',(e.clientX-r.left)+'px');
-    t.style.setProperty('--my',(e.clientY-r.top)+'px');
-  });
-});
-function openFromHash(h,scroll){
-  var i=panels.findIndex(function(p){return '#'+p.id===h});
-  if(i<0)return false;
-  show(i,true);
-  if(scroll)lineup.scrollIntoView({behavior:calm?'auto':'smooth'});
-  return true;
-}
-// ссылки на программу из подвала и из адреса страницы
-document.querySelectorAll('footer a[href^="#"]').forEach(function(a){
-  a.addEventListener('click',function(e){if(openFromHash(a.getAttribute('href'),true))e.preventDefault()});
-});
-if(!openFromHash(location.hash,true))show(0,false);
-window.addEventListener('hashchange',function(){if(!pmFromHash(location.hash))openFromHash(location.hash,true)});
-
-// плавное появление блоков при прокрутке
-var rv=document.querySelectorAll('.rv');
-if(!calm&&'IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  rv.forEach(function(el){io.observe(el)});
-}else rv.forEach(function(el){el.classList.add('in')});
-
-// живая орбита: замирает, если движение отключено в системе
-var orbit=document.querySelector('.orbit svg');
-if(calm&&orbit&&orbit.pauseAnimations)orbit.pauseAnimations();
-
-// Pro и цены: окно открывается только по нажатию
-var pm=document.getElementById('pro'),pmBox=pm.querySelector('.pm-box'),pmBack=null;
-var pmTabs=[].slice.call(pm.querySelectorAll('.pm-tabs button'));
-var pmViews=[].slice.call(pm.querySelectorAll('.pm-view'));
-function pmShow(v){
-  pmTabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.go===v?'true':'false')});
-  pmViews.forEach(function(x){x.hidden=x.dataset.view!==v});
-  pmBox.scrollTop=0;
-}
-function pmOpen(v){
-  if(pm.hidden){pmBack=document.activeElement;pm.hidden=false;document.documentElement.classList.add('pm-open')}
-  pmShow(v);pmBox.focus();
-}
-function pmClose(){
-  pm.hidden=true;document.documentElement.classList.remove('pm-open');
-  if(pmBack&&pmBack.focus)pmBack.focus();
-}
-function pmFromHash(h){
-  if(h==='#buy'){pmOpen('all');return true}
-  if(h==='#pro'){ // из шапки: Pro той программы, что выбрана сейчас
-    var cur=document.querySelector('.tabs a[aria-selected="true"]'),id=cur?cur.getAttribute('href').slice(1):'';
-    pmOpen(/^(halo|aurora|pulsar|nova|vega)$/.test(id)?id:'halo');return true}
-  var m=/^#pro-(halo|aurora|pulsar|nova|vega)$/.exec(h);
-  if(m){pmOpen(m[1]);return true}
-  return false;
-}
-document.addEventListener('click',function(e){
-  var a=e.target.closest&&e.target.closest('a[href="#buy"],a[href="#pro"],a[href^="#pro-"]');
-  if(a&&pmFromHash(a.getAttribute('href')))e.preventDefault();
-});
-pmTabs.forEach(function(t){t.addEventListener('click',function(){pmShow(t.dataset.go)})});
-pm.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',pmClose)});
-pm.querySelectorAll('.pm-feats button').forEach(function(b){
-  b.addEventListener('click',function(){
-    var view=b.closest('.pm-view'),img=view.querySelector('[data-pm-img]');
-    view.querySelectorAll('.pm-feats button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    img.src=b.dataset.img;img.alt=view.querySelector('h2').textContent+': '+b.querySelector('b').textContent;
-  });
-});
-document.addEventListener('keydown',function(e){
-  if(pm.hidden)return;
-  if(e.key==='Escape'){e.preventDefault();pmClose();return}
-  if(e.key==='Tab'){
-    var f=[].slice.call(pmBox.querySelectorAll('a[href],button')).filter(function(x){return x.offsetParent!==null});
-    if(!f.length)return;
-    if(e.shiftKey&&(document.activeElement===f[0]||document.activeElement===pmBox)){e.preventDefault();f[f.length-1].focus()}
-    else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}
-  }
-});
-// ссылка из программы («Купить Pro» → syroapps.com/#buy)
-if(pmFromHash(location.hash)&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);
-
-// стрелка наверх
-var up=document.querySelector('.totop');
-function onScroll(){up.classList.toggle('show',window.scrollY>700)}
-window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-up.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:calm?'auto':'smooth'})});
-})();
-</script>
-</body>
-</html>
+<div id="ph"><main class="white"><div class="home"><header class="wrap tp"><a class="logo" href="#top"><img src="/s/logo-black.svg" width="69" height="20" alt="SYRO"></a><button type="button" class="icb fopen" aria-label="Поиск"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg></button><a class="pro-pill" href="#pro">Pro</a></header>
+<div class="wrap" style="flex:1;display:flex;flex-direction:column;width:100%"><h1>Маленькие программы для больших целей</h1><div class="tl"></div><p class="fine facts">Бесплатно, без рекламы и регистрации. Для Windows 10 и 11.</p></div></div>
+<div class="wrap more"><section class="why" id="m-why" aria-label="Почему SYRO"><h2>Каждая программа делает одно дело — и делает его хорошо</h2><div class="w4"><article class="wc" data-w="ad"><div class="wt2"><h3>Без рекламы</h3><p>Никаких баннеров, всплывающих окон и «попробуйте ещё».</p></div><div class="ws" aria-hidden="true"></div></article><article class="wc" data-w="eye"><div class="wt2"><h3>Без слежки</h3><p>Программы не собирают сведения о вас. Настройки и файлы остаются на вашем компьютере.</p></div><div class="ws" aria-hidden="true"></div></article><article class="wc" data-w="one"><div class="wt2"><h3>Одна задача</h3><p>Маленькая программа, которая запускается мгновенно и не мешает работать.</p></div><div class="ws" aria-hidden="true"></div></article><article class="wc" data-w="ru"><div class="wt2"><h3>На русском</h3><p>Интерфейс, подсказки и поддержка — на русском языке.</p></div><div class="ws" aria-hidden="true"></div></article></div></section><section class="faq" id="m-faq" aria-label="Вопросы"><div class="fql"><h2>Перед установкой</h2><div class="fqs"><div class="fq"><h3><button type="button" aria-expanded="false">Windows пишет «Система Windows защитила ваш компьютер»</button></h3><div class="fa"><div><p>Так Windows встречает новые программы, у которых ещё мало скачиваний. Нажмите «Подробнее», затем «Выполнить в любом случае». Скоро программы SYRO появятся в Microsoft Store, и предупреждение пропадёт.</p></div></div></div><div class="fq"><h3><button type="button" aria-expanded="false">Это бесплатно?</button></h3><div class="fa"><div><p>Да. Главная функция каждой программы бесплатна навсегда — без регистрации, рекламы и ограничений по времени. Pro — дополнительные возможности за разовую оплату: <a href="#buy">что даёт Pro и сколько стоит</a>.</p></div></div></div><div class="fq"><h3><button type="button" aria-expanded="false">На каких системах работает?</button></h3><div class="fa"><div><p>Windows 10 и Windows 11. Права администратора не нужны: программы ставятся только для вашей учётной записи.</p></div></div></div><div class="fq"><h3><button type="button" aria-expanded="false">Как удалить программу?</button></h3><div class="fa"><div><p>Как любую другую: «Параметры» → «Приложения» → выберите программу SYRO → «Удалить».</p></div></div></div><div class="fq"><h3><button type="button" aria-expanded="false">Как перенести Pro на другой компьютер?</button></h3><div class="fa"><div><p>Один ключ работает на 3 компьютерах. Чтобы освободить место, на старом компьютере нажмите плашку PRO → «Ключ и компьютеры…» → «Отвязать этот компьютер». Потеряли ключ — нажмите «Мои ключи» в боте <a href="https://t.me/syroapps_bot" target="_blank" rel="noopener">@syroapps_bot</a> или напишите на <span class="mail">hello@syroapps.com</span>.</p></div></div></div><div class="fq"><h3><button type="button" aria-expanded="false">Нашёл ошибку или есть идея</button></h3><div class="fa"><div><p>Напишите на <span class="mail">hello@syroapps.com</span> — каждое письмо читаем, а лучшие идеи становятся новыми возможностями.</p></div></div></div></div></div></section><footer class="foot"></footer></div></main>
+<section class="det" hidden role="dialog" aria-modal="true"></section></div>
+<script src="/s/data.js?v=5ef62553"></script><script src="/s/base.js?v=5ef62553"></script><script src="/s/demos.js?v=5ef62553"></script><script src="/s/real.js?v=5ef62553"></script><script src="/s/search.js?v=5ef62553"></script><script src="/s/orbit.js?v=5ef62553"></script><script src="/s/velvet.js?v=5ef62553"></script><script src="/s/end.js?v=5ef62553"></script><script src="/s/pro.js?v=5ef62553"></script><script src="/s/hit.js?v=5ef62553"></script>
+<script>{
+const wide=matchMedia('(min-width:900px)');let PC,PH;
+const beh=()=>calm()?'auto':'smooth';
+/* ---------- компьютер ---------- */
+function initPC(){
+ const R=$('#pc'),feed=$('.feed',R),five=$('.five',R),rail=$('.rail',R),dot=$('.rail i',R),A={};
+ KEYS.forEach((k,i)=>{
+  five.insertAdjacentHTML('beforeend',`<a href="#${k}" style="--i:${i}" data-go="${k}"><span class="hd5"><span class="pl ${k}-m">${sign(k)}</span><b>${P[k].n}</b></span><small>${P[k].d}</small></a>`);
+  rail.insertAdjacentHTML('beforeend',`<button type="button" data-go="${k}" aria-label="${P[k].n}">${sign(k)}<span aria-hidden="true">${P[k].n}</span></button>`);
+  feed.insertAdjacentHTML('beforeend',`<section class="s sc buy" id="${k}" data-k="${k}"><div class="tt"><h2 class="nm">${P[k].n}</h2><p class="hh">${T[k].h}</p></div><div class="dmw"><div class="dm"></div></div><div class="pts"></div><p class="cap"><span class="roll wrapok"></span></p>
+   <div class="after" aria-live="polite"><h3>Файл скачивается. Что дальше</h3><ol><li>Откройте SYRO-${P[k].n}-Setup.exe.</li><li>Если Windows покажет предупреждение, нажмите «Подробнее», затем «Выполнить в любом случае».</li><li>${T[k].x}</li></ol><p class="love">Если ${P[k].n} пригодится, <a href="/support">поддержите SYRO</a>.</p><button type="button" class="link">Вернуться к описанию</button></div>
+   <div class="act">${cta(k)}<button type="button" class="prr">${P[k].n} Pro<span>${T[k].pr} ₽ один раз, навсегда</span></button></div></section>`)});
+ // значки на первом экране оживают один раз, по очереди
+ const fa=$$('a',five),alive=a=>{if(calm())return;a.classList.remove('wave');void a.offsetWidth;a.classList.add('wave')};setTimeout(()=>fa.forEach((a,i)=>setTimeout(()=>alive(a),i*170)),900);
+ fa.forEach(a=>{a.onpointerenter=()=>alive(a);a.onpointermove=e=>{const q=a.getBoundingClientRect();a.style.setProperty('--mx',e.clientX-q.left+'px');a.style.setProperty('--my',e.clientY-q.top+'px')};a.addEventListener('animationend',e=>e.target.classList.contains('m')&&a.classList.remove('wave'))});
+ Orbit($('.hero',R),five);
+ const rb=$$('button',rail);
+ $$('.sc',feed).forEach((s,i)=>{const k=s.dataset.k,cap=$('.cap .roll',s);let seen=0;
+  const make=()=>{if(A[k])return;const r=D[k]($('.dm',s),{});const api={...r,run(n){roll(cap,T[k].p[n][1]);r.run(n)}};hint($('.dmw',s),k);A[k]={api,p:points($('.pts',s),k,()=>api),seen(){seen=1}}};A['make_'+k]=make;
+  new IntersectionObserver(([e])=>e.isIntersecting&&make(),{root:document,rootMargin:'50% 0px'}).observe(s);
+  new IntersectionObserver(([e])=>{if(e.isIntersecting){make();app=k;rb.forEach((b,j)=>b.setAttribute('aria-current',i===j));dot.style.transform=`translateY(${i*46}px)`;if(!seen){seen=1;setTimeout(()=>A[k].p.go(0),calm()?0:520)}}else A[k]&&A[k].api.stop()},{root:document,threshold:.55}).observe(s);
+  $('.get',s).addEventListener('click',()=>s.classList.add('got'));$('.after .link',s).onclick=()=>s.classList.remove('got')});
+ new IntersectionObserver(([e])=>rail.classList.toggle('on',e.isIntersecting),{root:document,rootMargin:'-49% 0px -49% 0px'}).observe(feed);
+ new IntersectionObserver(([e])=>$('.hdr',R).classList.toggle('ln',!e.isIntersecting),{root:document,rootMargin:'-80px 0px 0px',threshold:0}).observe($('.slog',R));
+ const vel=Velvet(R);const to=(id,b)=>{const e=id==='top'?$('.hero',R):document.getElementById(id).closest('.s');b==='auto'?vel.jump(e):vel.glide(e)};
+ R.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();to(a.dataset.go)}});
+ const bar=$('.nav .bar',R);$$('.nav a',R).forEach(a=>a.onpointerenter=()=>{bar.style.transform=`translateX(${a.offsetLeft}px) scaleX(${a.offsetWidth})`;bar.style.opacity=1});$('.nav',R).onpointerleave=()=>bar.style.opacity=0;
+ EndPart(R,false);
+ $$('.prr',feed).forEach((b,i)=>b.onclick=()=>openPro(KEYS[i]));
+ $('.fbtn',R).onclick=e=>showFind(e.currentTarget);
+ // сцены готовятся заранее, пока человек на первом экране, чтобы прокрутка не дёргалась
+ const idle=window.requestIdleCallback||(f=>setTimeout(f,60));let q=0;const prep=()=>{const k=KEYS[q++];if(!k)return;A['make_'+k]();setTimeout(()=>idle(prep),120)};setTimeout(()=>idle(prep),1500);
+ return{sec:id=>to(id),go(k,at){const s=document.getElementById(k);s.classList.remove('got');A['make_'+k]();A[k].seen();to(k,'auto');setTimeout(()=>{at==='pro'?openPro(k):A[k].p.go(at==='all'?0:at)},calm()?0:220)}}}
+/* ---------- телефон ---------- */
+function initPH(){
+ const R=$('#ph'),tl=$('.tl',R),det=$('.det',R),M={};let open,api,pts;
+ KEYS.forEach(k=>{tl.insertAdjacentHTML('beforeend',`<button type="button" class="t" data-k="${k}"><span class="dm mini"></span><span class="lb"><b>${P[k].n}</b><span>${P[k].d}</span></span></button>`);const t=tl.lastElementChild,d=$('.dm',t);M[k]=D[k](d,{mini:true});d.setAttribute('aria-hidden','true');d.inert=true;t.onclick=()=>go(k)});
+ // окошки оживают по очереди: в каждый момент двигается только одно
+ let n=0;setInterval(()=>{if(!open&&!wide.matches&&!calm()&&!$('dialog[open]')&&document.visibilityState==='visible'&&scrollY<innerHeight*.6)M[KEYS[n++%5]].tick()},1500);
+ const vt=(f,a,b)=>{if(calm()||!document.startViewTransition)return f();if(a)a.style.viewTransitionName='card';const v=document.startViewTransition(()=>{if(a)a.style.viewTransitionName='';f();if(b)b.style.viewTransitionName='card'});v.finished.finally(()=>{if(b)b.style.viewTransitionName=''})};
+ const LENS='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg>';
+ function fill(k){app=k;det.setAttribute('aria-label',P[k].n);det.innerHTML=`<div class="dt"><button type="button" class="icb bk" aria-label="Назад"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><b>${P[k].n}</b><button type="button" class="icb fopen" aria-label="Поиск">${LENS}</button><a class="pro-pill" href="#pro">Pro</a></div><div class="ds2"><div class="dm"></div></div><div class="buy"><div class="inn"><h2>${T[k].h}</h2><div class="pts"></div>${slot(k)}<p class="fine facts">${FACT}</p></div><div class="dk">${cta(k)}</div></div>`;
+  det.hidden=false;det.scrollTop=0;document.documentElement.style.overflow='hidden';$('main',R).inert=true;
+  $('.bk',det).onclick=home;api=D[k]($('.dm',det),{});hint($('.ds2',det),k);
+  const s=$('.ds2',det),top=54+s.offsetHeight+6;pts=points($('.pts',det),k,()=>api,{follow:`-${top}px 0px -${Math.max(0,innerHeight-top-70)}px 0px`})}
+ function leave(){if(!open)return;api.stop();pts.stop();det.hidden=true;det.innerHTML='';document.documentElement.style.overflow='';$('main',R).inert=false;open=null}
+ function go(k,at='all'){if(!(history.state&&history.state.p))history.pushState({p:k},'','#'+k);else history.replaceState({p:k},'','#'+k);if(open){leave()}const t=$(`.t[data-k=${k}]`,tl);open=k;vt(()=>fill(k),t,det);
+  setTimeout(()=>{if(open!==k)return;$('.bk',det).focus({preventScroll:true});if(at==='pro'){const c=$('.pro',det);det.scrollTo({top:c.offsetTop-54-$('.ds2',det).offsetHeight-14,behavior:beh()});return}
+   const i=at==='all'?0:at,b=$$('.ptn',det)[i];if(i)det.scrollTo({top:b.offsetTop-54-$('.ds2',det).offsetHeight-14,behavior:beh()});b.click()},calm()?0:480)}
+ function back(){const t=$(`.t[data-k=${open}]`,tl);vt(leave,det,t);setTimeout(()=>t.focus({preventScroll:true}),calm()?0:420)}
+ EndPart($('.more',R),true);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&open&&!$('dialog[open]'))home()});
+ const home=()=>history.state&&history.state.p?history.back():back();
+ addEventListener('popstate',e=>{const p=e.state&&e.state.p;if(open&&!p)back();else if(p&&p!==open&&!wide.matches)go(p)});
+ R.addEventListener('click',e=>{const b=e.target.closest('.fopen');if(b)showFind(b)});
+ return{go,sec(id){if(open){leave();history.replaceState(null,'',location.pathname)}const e=id==='top'?R:document.getElementById('m-'+id);e.scrollIntoView({behavior:beh(),block:'start'})}}}
+const init=()=>wide.matches?(PC=PC||initPC()):(document.documentElement.classList.remove('snap'),PH=PH||initPH());
+window.goTo=(k,at)=>(wide.matches?PC:PH).go(k,at);
+wide.addEventListener('change',init);init();
+/* ---------- адреса: #halo … #vega, #programs, #why, #faq, #buy, #pro, #pro-halo … ---------- */
+const route=h=>{const id=h.slice(1);if(KEYS.includes(id)){goTo(id,'all');return}if(proHash(h)){history.replaceState(history.state&&history.state.pro?history.state:null,'',location.pathname+location.search);return}
+ if(/^(top|programs|why|faq)$/.test(id))(wide.matches?PC:PH).sec(id==='programs'?'top':id)};
+addEventListener('hashchange',()=>location.hash&&!(history.state&&history.state.p)&&route(location.hash));
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#ph a[href="#top"]');if(a){e.preventDefault();PH.sec('top')}});
+if(location.hash){const h=location.hash;if(!wide.matches)history.replaceState(null,'',location.pathname+location.search);route(h)}
+}</script></body></html>
