@@ -30,3 +30,4 @@
 @media(min-width:900px) and (max-width:1300px){.tail .foot .wrap{gap:0 16px;font-size:15px}}
 .pw .cta{background:var(--fg);color:var(--bg)}
 .psh img{-webkit-mask-image:linear-gradient(#0000,#000 9%,#000 91%,#0000);mask-image:linear-gradient(#0000,#000 9%,#000 91%,#0000)}
+.pb:focus{outline:0}
