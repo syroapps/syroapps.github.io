@@ -96,25 +96,34 @@ ol{text-align:left;padding-left:22px;margin:18px 0 0;color:var(--muted)}ol li{bo
 <nav class="others" aria-label="Другие программы"><a href="/buy/halo">SYRO Halo Pro · 249 ₽</a><a href="/buy/aurora">SYRO Aurora Pro · 199 ₽</a><a href="/buy/pulsar">SYRO Pulsar Pro · 249 ₽</a><a href="/buy/vega">SYRO Vega Pro · 249 ₽</a><a href="/buy/all">SYRO Pro — Все три · 490 ₽</a></nav>
 <script>
 const PRODUCT="nova",MODE="lava",API="https://api.syroapps.com";
-// Запрос к серверу с пределом ожидания (мс)
-const F=(path,ms,o)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),ms);return fetch(API+path,{cache:'no-store',...o,signal:a.signal}).then(r=>r.json()).finally(()=>clearTimeout(t))};
-// Страница на сайте: форму показываем, когда сервер ответил. Не ответил за 3 с — прямые ссылки на Lava и Boosty.
+// Запрос к серверу с пределом ожидания (мс). G=true — через посредника Google: сервер из этой сети не открывается
+let G=false;const GO="https://script.google.com/macros/s/AKfycbyALCSF9at4uKJZ8W-668XklWZ5wN8TxxV4IOQ5BZtv56HJuLBVcmuypaX6Oqd12CycQg/exec?p=";
+const R=(url,ms,o)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),ms);return fetch(url,{cache:'no-store',...o,signal:a.signal}).then(r=>r.json()).finally(()=>clearTimeout(t))};
+const viaG=(path,ms,o)=>R(GO+path,ms,o?{method:o.method,body:o.body}:{}).then(j=>{if(!j||j.error==='network')throw new TypeError('google');return j});
+const F=(path,ms,o)=>G?viaG(path,ms+12000,o):R(API+path,ms,o);
+let ready=Promise.resolve(1);
+// Страница на сайте: форму показываем, когда сервер ответил — сам или через Google (спрашиваем его через секунду).
+// Не ответил никто за 6 с — прямые ссылки на Lava и Boosty.
 const unchk=()=>document.querySelector('main').classList.remove('chk');
 const direct=t=>{unchk();document.getElementById('payform').hidden=true;document.getElementById('direct').hidden=false;document.getElementById('derr').textContent=t||''};
-F('/buy/config/'+PRODUCT,3000).then(c=>{if(!c.ok)throw 0;if(MODE==='lava'&&c.mode==='boosty'){location.replace('/buy/'+PRODUCT+'-boosty'+location.search+location.hash);return}
+const cfgPath='/buy/config/'+PRODUCT;
+const first=new Promise((ok,no)=>{let won=false,left=2;const bad=()=>{if(--left===0)no()},good=g=>c=>{if(!c||!c.ok||(c.mode!=='lava'&&c.mode!=='boosty'))return bad();if(!won){won=true;G=g;ok(c)}};
+ R(API+cfgPath,6000).then(good(false)).catch(bad);setTimeout(()=>{if(!won)viaG(cfgPath,5000).then(good(true)).catch(bad);else bad()},1000)});
+ready=first.catch(()=>{});
+first.then(c=>{if(MODE==='lava'&&c.mode==='boosty'){location.replace('/buy/'+PRODUCT+'-boosty'+location.search+location.hash);return}
  const b=document.querySelector('#payform a.btn');if(MODE==='boosty'&&b&&c.post)b.href=c.post;unchk()}).catch(()=>direct());
 let fails=0;let tok=null,payUrl=null,timer=null,tries=0;
 const $=s=>document.getElementById(s);
 function show(s){for(const x of ['form','going','wait','done','fail'])$(x).style.display=x===s?'block':'none'}
 function save(){try{if(tok){history.replaceState(null,'','#o='+tok);localStorage.setItem('syro_order_'+PRODUCT,tok);localStorage.setItem('syro_time_'+PRODUCT,Date.now());if(payUrl)localStorage.setItem('syro_pay_'+tok,payUrl)}}catch(e){}}
 async function poll(){
- if(!tok)return;tries++;
+ if(!tok)return;await ready;tries++;
  try{const j=await F('/order/'+tok,8000);fails=0;$('late').hidden=true;
   if(j.ok&&j.status==='paid'&&j.key){$('key').textContent=j.key;if(j.title)$('dtitle').textContent=j.title;show('done');try{localStorage.removeItem('syro_order_'+PRODUCT)}catch(e){}return}
   if(j.ok&&j.status==='failed'){show('fail');return}
   if(!j.ok&&j.error==='not_found'){show('form');return}
- }catch(e){if(++fails>1)$('late').hidden=false}
- timer=setTimeout(poll,MODE==='lava'?(tries<40?3000:8000):(tries<20?5000:20000));
+ }catch(e){if(++fails>1){$('late').hidden=false;if(GO)G=!G}} // не отвечает — пробуем другой путь
+ timer=setTimeout(poll,G?(tries<20?6000:20000):MODE==='lava'?(tries<40?3000:8000):(tries<20?5000:20000));
 }
 if(MODE==='lava'){const BT={};for(const id of ['go','go2'])if($(id))BT[id]=$(id).innerHTML;
 const busy=on=>{for(const id in BT){$(id).disabled=on;if(!on)$(id).innerHTML=BT[id]}};
@@ -126,7 +135,8 @@ $('f').addEventListener('submit',async e=>{
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$('err').textContent='Проверьте почту — похоже, в ней опечатка.';$('email').focus();return}
  // Оплата — в этой же вкладке: сразу видно «Переходим к оплате в Lava…», потом страница Lava; после оплаты Lava возвращает сюда
  busy(true);show('going');window.scrollTo(0,0);
- try{const j=await F('/buy/start',20000,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({product:PRODUCT,email,currency})});
+ try{const o={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({product:PRODUCT,email,currency})};let j;
+  try{j=await F('/buy/start',20000,o)}catch(x){if(G||!GO)throw x;j=await viaG('/buy/start',25000,o);G=true}
   if(!j.ok)throw new Error(j.message||'Не получилось создать оплату. Попробуйте ещё раз.');
   tok=j.token;payUrl=j.url;save();
   location.assign(payUrl);return;
@@ -152,7 +162,7 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('key').tex
 (async function(){const h=(location.hash.match(/o=([a-z0-9]{20})/)||location.search.match(/[?&]o=([a-z0-9]{20})/)||[])[1];if(h){tok=h;show('wait');poll();return}
  let t=null,age=1e12;try{t=localStorage.getItem('syro_order_'+PRODUCT);age=Date.now()-(+localStorage.getItem('syro_time_'+PRODUCT)||0)}catch(e){}
  // Есть начатый заказ: забываем его, только если сервер так сказал или прошли сутки, — иначе человек мог бы заплатить дважды
- if(t){if(age<864e5)show('wait');let j=null;try{j=await F('/order/'+t,5000)}catch(e){}
+ if(t){if(age<864e5)show('wait');let j=null;const c=await ready;if(c)try{j=await F('/order/'+t,5000)}catch(e){}
   if(j&&j.ok&&j.status==='paid'&&j.key){$('key').textContent=j.key;if(j.title)$('dtitle').textContent=j.title;show('done');return}
   if(j&&j.ok&&MODE==='boosty'&&j.status==='failed'){show('fail');return}
   const gone=j&&(j.error==='not_found'||j.status==='failed');
